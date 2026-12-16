@@ -1,0 +1,27 @@
+# Backups
+*.bak
+
+# ALP Private Configuration & Data
+config.json
+conversations.json
+mcp_schema_cache.json
+.env
+
+# Downloaded MCP Servers & Skills
+mcp_servers/
+skills/
+
+# Local Build Artifacts & Notebooks
+__pycache__/
+*.pyc
+build/
+dist/
+.build_venv/
+*.spec
+build_alp.bat
+DEVELOPER_README.md
+ChatBit_7B_FineTune.ipynb
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
