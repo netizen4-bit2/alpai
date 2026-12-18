@@ -1,7 +1,7 @@
 # ALP (Agentic Local Processing) Terminal
 
 <p align="center">
-  <strong>The Sovereign, Zero-Telemetry Desktop AI Terminal & FastMCP Client Connecting Local Ollama & Cloud LLMs Directly to Tools.</strong>
+  <strong>Open-Source Sovereign AI Agent Desktop App &amp; FastMCP Client — Zero-Telemetry Local Ollama, OpenAI-Compatible APIs &amp; Automation Terminal for Windows, macOS, and Linux.</strong>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <a href="#-architecture-comparison">Comparison</a> •
   <a href="#-key-features">Key Features</a> •
   <a href="#-installation-guide">Installation</a> •
-  <a href="#-cloud-ai-provider-setup-api-keys">Cloud AI Setup</a> •
+  <a href="#-supported-llms--byok-provider-setup-local--cloud-api-keys">Supported LLMs &amp; Setup</a> •
   <a href="#-connecting-mcp-servers">Connecting MCP Tools</a> •
   <a href="#-support-the-project">Support</a> •
   <a href="#-license">License</a>
@@ -39,21 +39,21 @@
 
 Contemporary agentic platforms (such as Hermes or OpenClaw) force users into bloated Docker containers, mandatory telemetry tracking, cloud account lock-in, and remote file processing. For confidential enterprise operations, competitive intelligence, and OSINT reconnaissance, this compromises your security.
 
-**ALP (Agentic Local Processing) Terminal** is built on a simple philosophy: **Zero setup. Zero telemetry. Absolute local sovereignty.**
+**ALP (Agentic Local Processing) Terminal** is an **open-source, self-hosted AI agent desktop app** and privacy-first **ChatGPT & Claude Desktop alternative** built on a simple philosophy: **Zero setup. Zero telemetry. Absolute local sovereignty.**
 
-- **Single Lightweight Executable (< 25 MB):** No Docker daemons, no Node.js runtime bloat, no background services.
+- **Cross-Platform Lightweight Desktop App (< 25 MB):** Native on **Windows, macOS, and Linux** — no Docker daemons, no Node.js runtime bloat, no background services.
 - **Native Host Rendering:** Powered by `pywebview`, utilizing Microsoft Edge WebView2 on Windows and WebKit on macOS for hardware-accelerated, native rendering.
-- **Offline & Air-Gapped Ready:** Run fully offline using local Ollama models (via WSL or native localhost) with automatic sliding context window optimization.
-- **Universal FastMCP Engine:** 1-Click install and bind any Model Context Protocol tool directly from GitHub or package runners (`uvx`, `npx`).
+- **100% Offline Local Models & BYOK Cloud:** Run completely offline with **local Ollama models** (WSL or native localhost) or Bring Your Own Key (**BYOK**) across **OpenAI-compatible APIs**, Google Gemini, DeepSeek, Groq, and OpenRouter.
+- **Universal FastMCP & AI Agent Automation:** 1-Click install and bind any Model Context Protocol (MCP) server directly from GitHub or package runners (`uvx`, `npx`) to power autonomous workflows.
 
 ---
 
 ## 📊 Architecture Comparison
 
-### 🏆 The Sovereign Alternative to Claude Desktop & Cloud Terminals
+### 🏆 The Open-Source Alternative to Claude Desktop, ChatGPT & Cloud Agents
 
-* **Multi-Brain & Universal (Claude Desktop Alternative):** Claude Desktop restricts you to Anthropic Claude models and requires manual JSON file editing. ALP connects seamlessly to **local Ollama models** (100% offline) or high-speed cloud providers (**Gemini 2.5 Flash, Groq, DeepSeek, OpenRouter**) with an integrated **1-Click FastMCP Auto-Installer**.
-* **Zero Telemetry & Air-Gapped Ready:** Unlike cloud-based agent platforms (Hermes, OpenClaw) that log telemetry, prompts, and tool calls, ALP is 100% sovereign. All keys, conversations, and cache stay on your local disk.
+* **Multi-Model & OpenAI-Compatible (Claude Desktop & ChatGPT Alternative):** Claude Desktop restricts you to Anthropic models and requires manual JSON file editing. ALP is an **open-source desktop app** that connects seamlessly to **local Ollama models** (100% offline) or **BYOK OpenAI-compatible & cloud providers** (**Google Gemini, DeepSeek, Groq, OpenRouter**) with an integrated **1-Click FastMCP Auto-Installer**.
+* **Zero Telemetry, Self-Hosted & Air-Gapped Ready:** Unlike cloud-based AI agent platforms (Hermes, OpenClaw) that log telemetry, prompts, and tool calls, ALP is 100% sovereign. All API keys, conversations, and local knowledge stay on your disk.
 * **Lightweight & Native (< 25 MB):** No Docker daemon, no bloated 500MB Electron containers, and zero container mount friction.
 
 | Architectural Vector | Cloud Agents (Hermes, OpenClaw, etc.) | ALP Terminal |
@@ -128,12 +128,12 @@ flowchart TD
 - **Automated Windows Path Resolution:** Handles Windows `.CMD` / `.BAT` batch script boundaries for `npx`, and auto-bootstraps missing package managers (`uv`, `uvx`) on-the-fly via pip.
 - **Scientific Cold-Start Tolerance:** Features an extended 45-second JSON-RPC handshake timeout engineered for servers importing heavy scientific C-extensions (`numpy`, `pandas`, `scipy`, `statsmodels`).
 
-### 3. Domain-Agnostic Skill Engine (`SKILL.md`)
-- Automatically discovers, ingests, and mounts `SKILL.md` instructions found inside connected repositories or the local `skills/` folder.
-- Enforces strict procedural steps on both local and cloud models (e.g., 4-Tier ATS filtering, OSINT recon workflows, academic bibliometrics).
+### 3. Domain-Agnostic Agent Skills Engine (`SKILL.md`)
+- Automatically discovers, ingests, and mounts reusable **Agent Skills** (`SKILL.md`) found inside connected repositories or the local `skills/` folder.
+- Enforces deterministic AI agent automation workflows on both local and cloud models (e.g., 4-Tier ATS filtering, OSINT recon, academic bibliometrics).
 
-### 4. Zero-Leak Document Processing
-- Native, in-memory text extraction for `.pdf`, `.docx`, `.txt`, `.csv`, and `.md` attachments directly into prompt context without external cloud parsers.
+### 4. Local Knowledge & Zero-Leak Document Processing
+- Native, in-memory text extraction for `.pdf`, `.docx`, `.txt`, `.csv`, and `.md` documents directly into your local AI workspace without external cloud parsers.
 
 ---
 
@@ -174,15 +174,17 @@ python alp.py
 
 ---
 
-## 🔑 Cloud AI Provider Setup (API Keys)
+## 🔑 Supported LLMs & BYOK Provider Setup (Local + Cloud API Keys)
 
-ALP Terminal runs local Ollama models offline and connects seamlessly to cloud LLMs. You can obtain free API keys from the following providers:
+ALP Terminal runs **local Ollama models** 100% offline and connects seamlessly to **OpenAI-compatible APIs** and frontier cloud LLMs using **BYOK (Bring Your Own Key)**:
 
-| Provider | API Key Portal | Format / Prefix |
-| :--- | :--- | :--- |
-| **Google AI Studio** | [Google AI Studio API Keys](https://aistudio.google.com/app/apikey) | `AIzaSy...` |
-| **Groq (GroqCloud)** | [Groq Console Keys](https://console.groq.com/keys) | `gsk_...` |
-| **OpenRouter** | [OpenRouter Keys](https://openrouter.ai/keys) | `sk-or-...` |
+| Provider | Mode / Protocol | API Key Portal | Format / Prefix |
+| :--- | :--- | :--- | :--- |
+| **Ollama (Local LLMs)** | 100% Offline (`localhost:11434` / WSL) | [ollama.com](https://ollama.com/) | No key required |
+| **Google AI Studio (Gemini)** | Cloud API (Free-tier Auto Rotation) | [Google AI Studio API Keys](https://aistudio.google.com/app/apikey) | `AIzaSy...` |
+| **DeepSeek** | OpenAI-Compatible API | [DeepSeek Platform](https://platform.deepseek.com/) | `sk-...` |
+| **Groq (GroqCloud)** | OpenAI-Compatible (200+ tok/s) | [Groq Console Keys](https://console.groq.com/keys) | `gsk_...` |
+| **OpenRouter** | OpenAI-Compatible (100+ Models: Claude, GPT, Llama) | [OpenRouter Keys](https://openrouter.ai/keys) | `sk-or-...` |
 
 ### Installing API Keys in ALP:
 1. Open ALP Terminal and click the **Settings (Gear Icon ⚙️)** in the top header.
@@ -241,6 +243,17 @@ If ALP saves you time, accelerates your research, or powers your confidential bu
 * 💼 **Professional & Enterprise Inquiries:** [LinkedIn (Nihat Kasim)](https://www.linkedin.com/in/nihatkasim)
 
 Your support helps fund continuous testing across Windows/macOS environments, model context optimization, and the expansion of the FastMCP ecosystem.
+
+---
+
+## 💬 Community, Contributing & Documentation
+
+Contributions, bug reports, new MCP server integrations, and reusable `SKILL.md` Agent Skills are welcome!
+* 🐛 **Issues & Feature Requests:** [Open an Issue](https://github.com/netizen4-bit2/alpai/issues)
+* 🔀 **Pull Requests:** Fork the repo, test locally with `python alp.py`, and submit a PR.
+* ⭐ **Star History:**
+
+[![Star History Chart](https://api.star-history.com/svg?repos=netizen4-bit2/alpai&type=Date)](https://star-history.com/#netizen4-bit2/alpai&Date)
 
 ---
 

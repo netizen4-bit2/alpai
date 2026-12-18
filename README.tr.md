@@ -1,7 +1,7 @@
 # ALP (Agentic Local Processing) Terminal
 
 <p align="center">
-  <strong>Yerel Ollama ve bulut yapay zeka modellerini doğrudan MCP araçlarına bağlayan, veri toplamayan (telemetrisiz) masaüstü yapay zeka terminali ve FastMCP istemcisi.</strong>
+  <strong>Açık Kaynaklı Bağımsız Yapay Zeka Ajanı Masaüstü Uygulaması ve FastMCP İstemcisi — Windows, macOS ve Linux İçin Sıfır Telemetrili Yerel Ollama, OpenAI Uyumlu API ve Otomasyon Terminali.</strong>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <a href="#-mimari-karşılaştırma">Karşılaştırma</a> •
   <a href="#-temel-özellikler">Temel Özellikler</a> •
   <a href="#-kurulum-rehberi">Kurulum</a> •
-  <a href="#-bulut-yapay-zeka-sağlayıcılarını-yapılandırma-api-anahtarları">Bulut AI Kurulumu</a> •
+  <a href="#-desteklenen-modeller-ve-byok-sağlayıcı-kurulumu-yerel--bulut-api-anahtarları">Modeller ve Kurulum</a> •
   <a href="#-mcp-sunucularını-bağlama">MCP Araçlarını Bağlama</a> •
   <a href="#-projeye-destek-olun">Destek</a> •
   <a href="#-lisans">Lisans</a>
@@ -39,21 +39,21 @@
 
 Mevcut otonom ajan platformlarının çoğu (Hermes, OpenClaw vb.) kullanıcıları ağır Docker konteynerlerine, zorunlu veri takibine (telemetri), bulut hesaplarına ve dosyaları harici sunucularda işlemeye yönlendirir. Gizlilik gerektiren iş süreçleri, şirket içi veriler ve OSINT araştırmaları için bu durum güvenlik riski oluşturur.
 
-**ALP (Agentic Local Processing) Terminal** net bir yaklaşımla geliştirilmiştir: **Sıfır kurulum karmaşası. Sıfır telemetri. Tam yerel kontrol.**
+**ALP (Agentic Local Processing) Terminal**, **açık kaynaklı, kendi cihazınızda barındırılan (self-hosted) bir yapay zeka ajanı masaüstü uygulaması** ve gizlilik odaklı **ChatGPT & Claude Desktop alternatifi** olarak net bir yaklaşımla geliştirilmiştir: **Sıfır kurulum karmaşası. Sıfır telemetri. Tam yerel kontrol.**
 
-- **Hafif Kurulum Dosyası (< 25 MB):** Docker servisine, Node.js bağımlılığına veya arka planda çalışan servislere ihtiyaç duymaz.
+- **Çapraz Platform Hafif Masaüstü Uygulaması (< 25 MB):** **Windows, macOS ve Linux** desteği — Docker servisine, Node.js bağımlılığına veya arka plan yüküne ihtiyaç duymaz.
 - **İşletim Sistemine Uygun Yerel Arayüz:** `pywebview` altyapısı ile Windows üzerinde Microsoft Edge WebView2, macOS üzerinde WebKit kullanarak donanım hızlandırmalı sade bir arayüz sunar.
-- **Çevrimdışı ve İzole Çalışma:** WSL veya yerel Ollama modelleriyle internet bağlantısına gerek kalmadan çalışır; bağlam penceresini otomatik yönetir.
-- **Evrensel FastMCP Motoru:** Model Context Protocol (MCP) araçlarını GitHub bağlantısı veya paket çalıştırıcılar (`uvx`, `npx`) üzerinden tek tıkla sisteme bağlar.
+- **%100 Çevrimdışı Yerel Modeller & BYOK Bulut:** WSL veya yerel Ollama modelleriyle tamamen çevrimdışı çalışın; ya da **OpenAI uyumlu API**, Google Gemini, DeepSeek, Groq ve OpenRouter üzerinde kendi anahtarınızı (**BYOK**) kullanın.
+- **Evrensel FastMCP & Yapay Zeka Otomasyonu:** Model Context Protocol (MCP) araçlarını GitHub bağlantısı veya paket çalıştırıcılar (`uvx`, `npx`) üzerinden tek tıkla bağlayarak otonom iş akışları çalıştırın.
 
 ---
 
 ## 📊 Mimari Karşılaştırma
 
-### 🏆 Claude Desktop ve Bulut Ajanlarına Karşı Bağımsız Alternatif
+### 🏆 Claude Desktop, ChatGPT ve Bulut Ajanlarına Karşı Açık Kaynak Alternatif
 
-* **Evrensel ve Çoklu Model (Claude Desktop Alternatifi):** Claude Desktop yalnızca Anthropic modelleri ile sınırlıdır ve elle karmaşık JSON yapılandırması gerektirir. ALP Terminal; **yerel Ollama modelleri** (tamamen çevrimdışı) ve yüksek hızlı bulut sağlayıcılarını (**Gemini 2.5 Flash, Groq, DeepSeek, OpenRouter**) destekler ve arayüz içi **Tek Tıkla FastMCP Otomatik Yükleyici** sunar.
-* **Sıfır Telemetri ve Tam Gizlilik:** İstemlerinizi ve komutlarınızı uzak sunucularda kaydeden bulut ajanlarının (Hermes, OpenClaw) aksine ALP tamamen bağımsızdır; anahtarlarınız, geçmişiniz ve verileriniz yalnızca kendi bilgisayarınızda tutulur.
+* **Çoklu Model ve OpenAI Uyumlu (Claude Desktop & ChatGPT Alternatifi):** Claude Desktop yalnızca Anthropic modelleri ile sınırlıdır ve elle karmaşık JSON yapılandırması gerektirir. ALP Terminal; **yerel Ollama modelleri** (%100 çevrimdışı) ve **BYOK / OpenAI uyumlu bulut sağlayıcılarını** (**Google Gemini, DeepSeek, Groq, OpenRouter**) destekleyen açık kaynaklı bir masaüstü uygulamasıdır ve arayüz içi **Tek Tıkla FastMCP Otomatik Yükleyici** sunar.
+* **Sıfır Telemetri, Self-Hosted ve Tam Gizlilik:** İstemlerinizi ve komutlarınızı uzak sunucularda kaydeden bulut ajanlarının (Hermes, OpenClaw) aksine ALP tamamen bağımsızdır; anahtarlarınız, geçmişiniz ve yerel belgeleriniz yalnızca kendi bilgisayarınızda tutulur.
 * **Hafif ve Yerel (< 25 MB):** Docker gerektirmez, 500 MB'lık hantal Electron uygulamalarının getirdiği gecikmeleri ortadan kaldırır.
 
 | Kriter | Bulut Tabanlı Ajanlar (Hermes, OpenClaw vb.) | ALP Terminal |
@@ -128,12 +128,12 @@ flowchart TD
 - **Windows Yol Çözümleme:** Windows üzerindeki `.CMD` / `.BAT` komut dosyalarını (`npx`) sorunsuz çalıştırır; sistemde bulunmayan paket yöneticilerini (`uv`, `uvx`) pip aracılığıyla otomatik kurar.
 - **Bilimsel Kütüphaneler İçin 45 Saniyelik Zaman Aşımı:** Ağır C-uzantıları (`numpy`, `pandas`, `scipy`, `statsmodels`) kullanan MCP sunucularının ilk açılış gecikmelerini karşılamak için 45 saniyelik JSON-RPC el sıkışma süresi tanır.
 
-### 3. Alana Özgü Yetenek Motoru (`SKILL.md`)
-- Bağlanan depolardaki veya yerel `skills/` klasöründeki `SKILL.md` yönergelerini otomatik olarak tespit eder, okur ve sisteme dahil eder.
-- Hem yerel hem de bulut modellerin belirli iş akışı adımlarına (örneğin ATS işe alım filtreleme, OSINT istihbarat adımları, akademik literatür analizi) adım adım uymasını sağlar.
+### 3. Alana Özgü Ajan Yetenek Motoru — Agent Skills (`SKILL.md`)
+- Bağlanan depolardaki veya yerel `skills/` klasöründeki yeniden kullanılabilir **Agent Skills (`SKILL.md`)** yönergelerini otomatik olarak tespit eder ve sisteme dahil eder.
+- Hem yerel hem de bulut modellerde kararlı yapay zeka otomasyonu iş akışlarını (ATS işe alım filtreleme, OSINT istihbarat adımları, akademik literatür analizi) adım adım uygular.
 
-### 4. Güvenli Belge İşleme
-- `.pdf`, `.docx`, `.txt`, `.csv` ve `.md` eklerindeki metinleri harici bulut servislerine göndermeden, doğrudan yerel bellekte çıkararak model bağlamına aktarır.
+### 4. Yerel Bilgi Tabanı ve Güvenli Belge İşleme
+- `.pdf`, `.docx`, `.txt`, `.csv` ve `.md` eklerindeki metinleri harici bulut servislerine göndermeden, doğrudan yerel bellekte çıkararak yapay zeka çalışma alanına aktarır.
 
 ---
 
@@ -174,15 +174,17 @@ python alp.py
 
 ---
 
-## 🔑 Bulut Yapay Zeka Sağlayıcılarını Yapılandırma (API Anahtarları)
+## 🔑 Desteklenen Modeller ve BYOK Sağlayıcı Kurulumu (Yerel + Bulut API Anahtarları)
 
-ALP Terminal, yerel Ollama modellerini tamamen çevrimdışı çalıştırmanın yanı sıra bulut yapay zeka sağlayıcılarını da destekler. Ücretsiz API anahtarlarınızı aşağıdaki bağlantılardan edinebilirsiniz:
+ALP Terminal, **yerel Ollama modellerini** %100 çevrimdışı çalıştırmanın yanı sıra **OpenAI uyumlu API'ler** ve bulut yapay zeka sağlayıcılarıyla **BYOK (Kendi Anahtarını Getir)** modeliyle bağlanır:
 
-| Sağlayıcı | API Anahtarı Portalı | Format / Ön Ek |
-| :--- | :--- | :--- |
-| **Google AI Studio** | [Google AI Studio API Keys](https://aistudio.google.com/app/apikey) | `AIzaSy...` |
-| **Groq (GroqCloud)** | [Groq Console Keys](https://console.groq.com/keys) | `gsk_...` |
-| **OpenRouter** | [OpenRouter Keys](https://openrouter.ai/keys) | `sk-or-...` |
+| Sağlayıcı | Mod / Protokol | API Anahtarı Portalı | Format / Ön Ek |
+| :--- | :--- | :--- | :--- |
+| **Ollama (Yerel Modeller)** | %100 Çevrimdışı (`localhost:11434` / WSL) | [ollama.com](https://ollama.com/) | Anahtar gerekmez |
+| **Google AI Studio (Gemini)** | Bulut API (Ücretsiz Kota Rotasyonu) | [Google AI Studio API Keys](https://aistudio.google.com/app/apikey) | `AIzaSy...` |
+| **DeepSeek** | OpenAI Uyumlu API | [DeepSeek Platform](https://platform.deepseek.com/) | `sk-...` |
+| **Groq (GroqCloud)** | OpenAI Uyumlu (200+ tok/s) | [Groq Console Keys](https://console.groq.com/keys) | `gsk_...` |
+| **OpenRouter** | OpenAI Uyumlu (100+ Model: Claude, GPT, Llama) | [OpenRouter Keys](https://openrouter.ai/keys) | `sk-or-...` |
 
 ### API Anahtarlarını ALP'ye Ekleme:
 1. ALP Terminal'i açın ve üst menüdeki **Ayarlar (Çark Simgesi ⚙️)** butonuna tıklayın.
@@ -241,6 +243,17 @@ ALP işlerinizi hızlandırıyor, araştırmalarınıza katkı sağlıyor veya s
 * 💼 **Kurumsal ve Profesyonel İletişim:** [LinkedIn (Nihat Kasim)](https://www.linkedin.com/in/nihatkasim)
 
 Desteğiniz; Windows ve macOS ortamlarında sürekli test yapılmasını, model bağlam optimizasyonlarını ve FastMCP ekosisteminin genişletilmesini finanse eder.
+
+---
+
+## 💬 Topluluk, Katkı ve Dokümantasyon
+
+Katkılarınız, hata bildirimleriniz, yeni MCP sunucuları ve `SKILL.md` ajan yetenekleriniz memnuniyetle karşılanır!
+* 🐛 **Hata ve Özellik Talepleri:** [Issue Açın](https://github.com/netizen4-bit2/alpai/issues)
+* 🔀 **Pull Request:** Depoyu forklayın, `python alp.py` ile yerel olarak test edin ve PR gönderin.
+* ⭐ **Yıldız Geçmişi (Star History):**
+
+[![Star History Chart](https://api.star-history.com/svg?repos=netizen4-bit2/alpai&type=Date)](https://star-history.com/#netizen4-bit2/alpai&Date)
 
 ---
 
