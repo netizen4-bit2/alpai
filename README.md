@@ -251,9 +251,6 @@ Your support helps fund continuous testing across Windows/macOS environments, mo
 Contributions, bug reports, new MCP server integrations, and reusable `SKILL.md` Agent Skills are welcome!
 * 🐛 **Issues & Feature Requests:** [Open an Issue](https://github.com/netizen4-bit2/alpai/issues)
 * 🔀 **Pull Requests:** Fork the repo, test locally with `python alp.py`, and submit a PR.
-* ⭐ **Star History:**
-
-[![Star History Chart](https://api.star-history.com/svg?repos=netizen4-bit2/alpai&type=Date)](https://star-history.com/#netizen4-bit2/alpai&Date)
 
 ---
 

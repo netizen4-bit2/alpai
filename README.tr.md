@@ -251,9 +251,6 @@ Desteğiniz; Windows ve macOS ortamlarında sürekli test yapılmasını, model 
 Katkılarınız, hata bildirimleriniz, yeni MCP sunucuları ve `SKILL.md` ajan yetenekleriniz memnuniyetle karşılanır!
 * 🐛 **Hata ve Özellik Talepleri:** [Issue Açın](https://github.com/netizen4-bit2/alpai/issues)
 * 🔀 **Pull Request:** Depoyu forklayın, `python alp.py` ile yerel olarak test edin ve PR gönderin.
-* ⭐ **Yıldız Geçmişi (Star History):**
-
-[![Star History Chart](https://api.star-history.com/svg?repos=netizen4-bit2/alpai&type=Date)](https://star-history.com/#netizen4-bit2/alpai&Date)
 
 ---
 
