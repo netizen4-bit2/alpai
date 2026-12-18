@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://netizen4-bit2.github.io/alpai/sitemap.xml

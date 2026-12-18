@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Web_Sitesi-Canl%C4%B1_Sayfa-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Web Sitesi"></a>
   <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.8-orange.svg?style=for-the-badge" alt="Sürüm"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg?style=for-the-badge" alt="Lisans"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Destekle-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
@@ -214,9 +215,9 @@ flowchart LR
 
 | Alan | Depo / Komut | Açıklama |
 | :--- | :--- | :--- |
-| **Akademik Araştırma** | `https://github.com/netizen4-bit2/scholar_direct` | Otomatik literatür taraması, bibliyometrik eksiklik analizi ve APA-7 formatlama. |
+| **Akademik Araştırma** | `https://github.com/netizen4-bit2/scholardirect-mcp` | Otomatik literatür taraması, bibliyometrik eksiklik analizi ve APA-7 formatlama. |
 | **B2B Müşteri Tespiti** | `https://github.com/netizen4-bit2/leaddirect-mcp` | DuckDuckGo dork aramaları, alan adı MX kayıtları ve e-posta SMTP doğrulama. |
-| **İş ve Kariyer Analizi** | `https://github.com/netizen4-bit2/jobs-direct` | 4 aşamalı ATS uyum değerlendirmesi, CV uyarlama ve mülakat hazırlığı. |
+| **İş ve Kariyer Analizi** | `https://github.com/netizen4-bit2/jobsdirect-mcp` | 4 aşamalı ATS uyum değerlendirmesi, CV uyarlama ve mülakat hazırlığı. |
 | **Web İçerik Kazıma** | `uvx mcp-server-fetch` | Web sayfalarını HTML'den Markdown formatına dönüştüren resmi MCP aracı. |
 | **Saat ve Zaman Dilimleri** | `uvx mcp-server-time` | IANA zaman dilimi dönüşümleri ve sistem saati sağlayan resmi araç. |
 
@@ -239,6 +240,7 @@ ALP işlerinizi hızlandırıyor, araştırmalarınıza katkı sağlıyor veya s
 </p>
 
 * 🌐 **Open Collective ile Destekleyin:** [opencollective.com/alpai](https://opencollective.com/alpai)
+* 📄 **Sponsorluk Sayfası:** [netizen4-bit2.github.io/alpai/sponsor.html](https://netizen4-bit2.github.io/alpai/sponsor.html)
 * 💖 **Patreon Üzerinden Bağımsız Geliştirmeyi Destekleyin:** [patreon.com/netizen4_bit](https://www.patreon.com/netizen4_bit)
 * 💼 **Kurumsal ve Profesyonel İletişim:** [LinkedIn (Nihat Kasim)](https://www.linkedin.com/in/nihatkasim)
 

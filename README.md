@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Website-Live_Site-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website"></a>
   <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/Release-v1.8-orange.svg?style=for-the-badge" alt="Release"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge" alt="License"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Support-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
@@ -214,9 +215,9 @@ flowchart LR
 
 | Domain | Repository / Command | Description |
 | :--- | :--- | :--- |
-| **Academic Research** | `https://github.com/netizen4-bit2/scholar_direct` | Automated literature search, bibliometric gap analysis, and APA-7 formatting. |
+| **Academic Research** | `https://github.com/netizen4-bit2/scholardirect-mcp` | Automated literature search, bibliometric gap analysis, and APA-7 formatting. |
 | **B2B Lead Hunting** | `https://github.com/netizen4-bit2/leaddirect-mcp` | DuckDuckGo dorking, domain MX recon, and zero-bounce SMTP verification. |
-| **Job Market Intelligence** | `https://github.com/netizen4-bit2/jobs-direct` | 4-Tier ATS job-fit evaluation, resume tailoring, and interview prep. |
+| **Job Market Intelligence** | `https://github.com/netizen4-bit2/jobsdirect-mcp` | 4-Tier ATS job-fit evaluation, resume tailoring, and interview prep. |
 | **Web Content Scraping** | `uvx mcp-server-fetch` | Official MCP HTML-to-Markdown web page content extractor. |
 | **Time & Timezones** | `uvx mcp-server-time` | Official IANA timezone conversion and system time tools. |
 
@@ -239,6 +240,7 @@ If ALP saves you time, accelerates your research, or powers your confidential bu
 </p>
 
 * 🌐 **Back on Open Collective:** [opencollective.com/alpai](https://opencollective.com/alpai)
+* 📄 **Sponsorship Page:** [netizen4-bit2.github.io/alpai/sponsor.html](https://netizen4-bit2.github.io/alpai/sponsor.html)
 * 💖 **Support Open Development on Patreon:** [patreon.com/netizen4_bit](https://www.patreon.com/netizen4_bit)
 * 💼 **Professional & Enterprise Inquiries:** [LinkedIn (Nihat Kasim)](https://www.linkedin.com/in/nihatkasim)
 
