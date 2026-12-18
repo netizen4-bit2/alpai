@@ -19,14 +19,15 @@
     <div class="wrap topbar-inner">
       <a href="index.html" class="brand"><span class="brand-dot"></span> ALP Terminal</a>
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="index.html#ecosystem">MCP Ecosystem</a>
-        <a href="index.html#download">Download v1.8</a>
-        <a href="sponsor.html" style="color:var(--text);font-weight:700;">Sponsor</a>
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="index.html#ecosystem" data-i18n="nav_eco">MCP Tools</a>
+        <a href="index.html#download" data-i18n="nav_dl">Download v1.8</a>
+        <a href="sponsor.html" style="color:var(--text);font-weight:700;" data-i18n="nav_sp">Sponsor</a>
       </nav>
       <div class="top-actions">
-        <button class="icon-btn" id="btnTheme" title="Toggle Theme">☀️</button>
-        <a href="index.html#download" class="btn primary sm">⬇ Download v1.8</a>
+        <button class="icon-btn" id="btnLang" title="English / Türkçe">TR</button>
+        <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
+        <a href="index.html#download" class="btn primary sm" data-i18n="cta_dl">⬇ Download v1.8</a>
       </div>
     </div>
   </header>
@@ -35,12 +36,12 @@
     <section class="hero">
       <div class="wrap">
         <div class="pill-row">
-          <span class="pill blue">💖 100% Open Source</span>
-          <span class="pill green">🔒 Zero Paywalls · Zero Telemetry</span>
+          <span class="pill blue" data-i18n="p1">💖 100% Open Source</span>
+          <span class="pill green" data-i18n="p2">🔒 No Paywalls · Zero Telemetry</span>
         </div>
-        <h1>Support <span>ALP Terminal</span> &amp;<br>Sovereign Local AI Tools.</h1>
-        <p class="lead">
-          Every tool in this ecosystem — <strong>ALP Terminal</strong>, <strong>LeadDirect-MCP</strong>, <strong>ScholarDirect-MCP</strong>, <strong>JobsDirect-MCP</strong>, and <strong>ISO 56001 GAP</strong> — is built independently and released free under Apache 2.0 / MIT licenses so individuals and small teams don't have to pay $100+/month for closed SaaS subscriptions.
+        <h1 data-i18n="h1">Support <span>ALP Terminal</span> &amp;<br>Open Local AI Tools.</h1>
+        <p class="lead" data-i18n="lead">
+          Every tool in this suite — <strong>ALP Terminal</strong>, <strong>LeadDirect-MCP</strong>, <strong>ScholarDirect-MCP</strong>, <strong>JobsDirect-MCP</strong>, and <strong>ISO 56001 GAP</strong> — is built independently and shared free under Apache 2.0 / MIT licenses so individuals and small teams aren't forced into $100+/month SaaS subscriptions.
         </p>
       </div>
     </section>
@@ -48,35 +49,35 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>Choose How to Sponsor</h2>
-          <p>Select one-time or recurring backing via Open Collective (supports credit cards, Apple Pay, Google Pay, and official receipts/invoices) or Patreon.</p>
+          <h2 data-i18n="s1_h">Ways to Support</h2>
+          <p data-i18n="s1_p">Choose one-time or monthly backing through Open Collective (credit cards, Apple Pay, Google Pay, and official invoices) or Patreon.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <span class="pill blue">Recommended for Cards &amp; Companies</span>
+            <span class="pill blue" data-i18n="c1_tag">Best for Cards &amp; Companies</span>
             <h3>🌐 Open Collective</h3>
-            <p>Transparent community funding hosted via Open Source Collective. Supports Visa/Mastercard, Apple Pay, Google Pay, PayPal, and automated corporate invoices for teams &amp; sponsors.</p>
+            <p data-i18n="c1_p">Transparent community funding hosted via Open Source Collective. Supports Visa/Mastercard, Apple Pay, Google Pay, PayPal, and automatic receipts/invoices for companies.</p>
             <div class="card-footer">
-              <a class="btn blue" href="https://opencollective.com/alpai" target="_blank" rel="noopener">Sponsor via Open Collective →</a>
+              <a class="btn blue" href="https://opencollective.com/alpai" target="_blank" rel="noopener" data-i18n="c1_btn">Sponsor on Open Collective →</a>
             </div>
           </article>
 
           <article class="card">
-            <span class="pill">Monthly Creator Support</span>
+            <span class="pill" data-i18n="c2_tag">Monthly Support</span>
             <h3>💖 Patreon</h3>
-            <p>Support ongoing monthly development, cross-platform Windows/macOS installer testing, new FastMCP tools, and community feature requests directly on Patreon.</p>
+            <p data-i18n="c2_p">Back ongoing monthly updates, Windows/macOS installer testing, new MCP server releases, and community feature requests directly on Patreon.</p>
             <div class="card-footer">
-              <a class="btn primary" href="https://www.patreon.com/netizen4_bit" target="_blank" rel="noopener">Support on Patreon →</a>
+              <a class="btn primary" href="https://www.patreon.com/netizen4_bit" target="_blank" rel="noopener" data-i18n="c2_btn">Support on Patreon →</a>
             </div>
           </article>
 
           <article class="card">
-            <span class="pill green">Custom Integrations</span>
-            <h3>💼 Enterprise &amp; Custom MCP Consulting</h3>
-            <p>Need a private MCP server, internal OSINT/B2B enrichment pipeline, local Ollama deployment, or ISO 56001 advisory? Reach out directly for tailored engineering.</p>
+            <span class="pill green" data-i18n="c3_tag">Custom Projects</span>
+            <h3 data-i18n="c3_h">💼 Enterprise &amp; Custom Consulting</h3>
+            <p data-i18n="c3_p">Need a private MCP server, custom B2B/OSINT automation pipeline, local Ollama setup, or ISO 56001 advisory? Reach out directly on LinkedIn.</p>
             <div class="card-footer">
-              <a class="btn" href="https://www.linkedin.com/in/nihatkasim" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+              <a class="btn" href="https://www.linkedin.com/in/nihatkasim" target="_blank" rel="noopener" data-i18n="c3_btn">Connect on LinkedIn →</a>
             </div>
           </article>
         </div>
@@ -86,43 +87,43 @@
     <section class="section" style="border-bottom:none;">
       <div class="wrap">
         <div class="section-head">
-          <h2>What Your Sponsorship Funds</h2>
-          <p>100% of funding goes directly into maintaining and expanding these five free open-source repositories:</p>
+          <h2 data-i18n="s2_h">Projects Supported by Your Backing</h2>
+          <p data-i18n="s2_p">All sponsorships go directly toward maintaining and improving these five free open-source repositories:</p>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Project</th>
-                <th>Purpose</th>
-                <th>Repository</th>
+                <th data-i18n="th1">Project</th>
+                <th data-i18n="th2">What It Does</th>
+                <th data-i18n="th3">Repository</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>ALP Terminal</strong></td>
-                <td>Sovereign local AI desktop app &amp; 1-click FastMCP client (Win / Mac / Linux)</td>
+                <td data-i18n="t1">Local AI desktop app &amp; 1-click FastMCP client (Win / Mac / Linux)</td>
                 <td><a href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener" style="color:var(--accent);">netizen4-bit2/alpai</a></td>
               </tr>
               <tr>
                 <td><strong>LeadDirect-MCP</strong></td>
-                <td>Local B2B distributor discovery, OSINT domain recon &amp; SMTP verification</td>
+                <td data-i18n="t2">Local B2B distributor search, OSINT domain checks &amp; SMTP verification</td>
                 <td><a href="https://github.com/netizen4-bit2/leaddirect-mcp" target="_blank" rel="noopener" style="color:var(--accent);">netizen4-bit2/leaddirect-mcp</a></td>
               </tr>
               <tr>
                 <td><strong>ScholarDirect-MCP</strong></td>
-                <td>Verified academic search (OpenAlex, Crossref, DergiPark, TR Dizin) &amp; APA-7</td>
+                <td data-i18n="t3">Verified academic search (OpenAlex, Crossref, DergiPark, TR Dizin) &amp; APA-7</td>
                 <td><a href="https://github.com/netizen4-bit2/scholardirect-mcp" target="_blank" rel="noopener" style="color:var(--accent);">netizen4-bit2/scholardirect-mcp</a></td>
               </tr>
               <tr>
                 <td><strong>JobsDirect-MCP</strong></td>
-                <td>Direct-ATS remote job search, 4-tier ATS fit scoring &amp; STAR resume tailoring</td>
+                <td data-i18n="t4">Direct-ATS remote job search, 4-tier ATS fit scoring &amp; STAR resume tailoring</td>
                 <td><a href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener" style="color:var(--accent);">netizen4-bit2/jobsdirect-mcp</a></td>
               </tr>
               <tr>
                 <td><strong>ISO 56001 GAP App</strong></td>
-                <td>Zero-server Innovation Management System self-assessment &amp; Excel roadmap</td>
+                <td data-i18n="t5">Browser-local Innovation Management System self-assessment &amp; Excel roadmap</td>
                 <td><a href="https://github.com/netizen4-bit2/iso56001-gap" target="_blank" rel="noopener" style="color:var(--accent);">netizen4-bit2/iso56001-gap</a></td>
               </tr>
             </tbody>
@@ -134,9 +135,9 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div>© 2026 <strong>netizen4-bit2</strong> · Thank you for supporting independent open-source software.</div>
+      <div data-i18n="foot">© 2026 <strong>netizen4-bit2</strong> · Thank you for supporting independent open-source software.</div>
       <div class="footer-links">
-        <a href="index.html">← Back to ALP Terminal Home</a>
+        <a href="index.html" data-i18n="back">← Back to ALP Terminal Home</a>
         <a href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -153,6 +154,62 @@
       btnTheme.textContent = isLight ? '🌙' : '☀️';
       localStorage.setItem('alp_site_theme', isLight ? 'light' : 'dark');
     });
+
+    const TR = {
+      nav_home: 'Ana Sayfa',
+      nav_eco: 'MCP Araçları',
+      nav_dl: 'v1.8 İndir',
+      nav_sp: 'Destek Ol',
+      cta_dl: '⬇ v1.8 İndir',
+      p1: '💖 %100 Açık Kaynak',
+      p2: '🔒 Ücretsiz · Sıfır Telemetri',
+      h1: '<span>ALP Terminal</span> ve Açık Yerel<br>Yapay Zekâ Araçlarını Destekleyin.',
+      lead: 'Bu ekosistemdeki tüm araçlar — <strong>ALP Terminal</strong>, <strong>LeadDirect-MCP</strong>, <strong>ScholarDirect-MCP</strong>, <strong>JobsDirect-MCP</strong> ve <strong>ISO 56001 GAP</strong> — bireylerin ve küçük ekiplerin aylık yüksek SaaS ücretleri ödemeden çalışabilmesi için bağımsız geliştirilip Apache 2.0 / MIT lisansıyla ücretsiz sunulmaktadır.',
+      s1_h: 'Destek Yöntemleri',
+      s1_p: 'Open Collective (kredi kartı, Apple Pay, Google Pay ve kurumsal fatura) veya Patreon üzerinden tek seferlik ya da aylık destek olabilirsiniz.',
+      c1_tag: 'Kart ve Şirketler İçin Uygun',
+      c1_p: 'Open Source Collective üzerinden şeffaf topluluk desteği. Visa/Mastercard, Apple Pay, Google Pay, PayPal ve şirketler için otomatik makbuz/fatura desteği sunar.',
+      c1_btn: 'Open Collective ile Destekle →',
+      c2_tag: 'Aylık Geliştirici Desteği',
+      c2_p: 'Aylık düzenli güncellemeleri, Windows/macOS kurulum testlerini, yeni MCP sunucularını ve topluluk taleplerini doğrudan Patreon üzerinden destekleyin.',
+      c2_btn: 'Patreon Üzerinden Destekle →',
+      c3_tag: 'Özel Kurumsal Çalışmalar',
+      c3_h: '💼 Kurumsal Destek ve Özel Danışmanlık',
+      c3_p: 'Şirketinize özel MCP sunucusu, B2B/OSINT otomasyonu, yerel Ollama kurulumu veya ISO 56001 danışmanlığı için LinkedIn üzerinden doğrudan iletişime geçebilirsiniz.',
+      c3_btn: 'LinkedIn\'den İletişime Geç →',
+      s2_h: 'Desteğinizin Katkı Sağladığı Projeler',
+      s2_p: 'Tüm destekler doğrudan aşağıdaki beş ücretsiz açık kaynak deponun bakım ve geliştirme sürecine aktarılır:',
+      th1: 'Proje',
+      th2: 'Ne İşe Yarar?',
+      th3: 'Depo',
+      t1: 'Yerel yapay zekâ masaüstü uygulaması ve tek tıkla FastMCP istemcisi (Win / Mac / Linux)',
+      t2: 'Yerel B2B distribütör arama, alan adı OSINT analizi ve SMTP e-posta doğrulama',
+      t3: 'Doğrulanmış akademik tarama (OpenAlex, Crossref, DergiPark, TR Dizin) ve APA-7',
+      t4: 'Doğrudan ATS iş araması, 4 aşamalı ATS uyum puanlaması ve STAR CV uyarlama',
+      t5: 'Tarayıcı içi İnovasyon Yönetim Sistemi (İYS) öz değerlendirme ve Excel yol haritası',
+      foot: '© 2026 <strong>netizen4-bit2</strong> · Bağımsız açık kaynak yazılımlara desteğiniz için teşekkürler.',
+      back: '← ALP Terminal Ana Sayfaya Dön'
+    };
+
+    const EN = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
+
+    let lang = localStorage.getItem('alp_site_lang') || 'en';
+    const btnLang = document.getElementById('btnLang');
+
+    function applyLang(target) {
+      lang = target;
+      localStorage.setItem('alp_site_lang', lang);
+      btnLang.textContent = lang === 'en' ? 'TR' : 'EN';
+      document.documentElement.lang = lang;
+      const dict = lang === 'tr' ? TR : EN;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (dict[el.dataset.i18n]) el.innerHTML = dict[el.dataset.i18n];
+      });
+    }
+
+    if (lang === 'tr') applyLang('tr');
+    btnLang.addEventListener('click', () => applyLang(lang === 'en' ? 'tr' : 'en'));
   </script>
 </body>
 </html>

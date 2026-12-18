@@ -65,14 +65,14 @@
       <a href="#top" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v1.8</span></a>
       <nav class="nav" aria-label="Primary Navigation">
         <a href="#features" data-i18n="nav_features">Features</a>
-        <a href="#ecosystem" data-i18n="nav_ecosystem">MCP Ecosystem</a>
-        <a href="#providers" data-i18n="nav_providers">LLMs</a>
+        <a href="#ecosystem" data-i18n="nav_ecosystem">MCP Tools</a>
+        <a href="#providers" data-i18n="nav_providers">Models</a>
         <a href="#download" data-i18n="nav_download">Download</a>
         <a href="sponsor.html" data-i18n="nav_sponsor">Sponsor</a>
       </nav>
       <div class="top-actions">
-        <button class="icon-btn" id="btnLang" title="Switch English / Türkçe">TR</button>
-        <button class="icon-btn" id="btnTheme" title="Toggle Light / Dark Theme">☀️</button>
+        <button class="icon-btn" id="btnLang" title="English / Türkçe">TR</button>
+        <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
         <a href="#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v1.8</a>
       </div>
     </div>
@@ -83,28 +83,28 @@
     <section class="hero">
       <div class="wrap">
         <div class="pill-row">
-          <span class="pill">⚡ Open-Source · Apache 2.0</span>
-          <span class="pill green">🔒 Zero Telemetry · 100% Local</span>
-          <span class="pill blue">🔌 Native FastMCP Client</span>
+          <span class="pill" data-i18n="pill_1">⚡ Open-Source · Apache 2.0</span>
+          <span class="pill green" data-i18n="pill_2">🔒 Zero Telemetry · 100% Local</span>
+          <span class="pill blue" data-i18n="pill_3">🔌 Built-in FastMCP Client</span>
         </div>
 
-        <h1 data-i18n="hero_title">Own Your AI Workflow.<br><span>Local AI Agent &amp; FastMCP</span> Desktop Terminal.</h1>
+        <h1 data-i18n="hero_title">Run AI Agents Locally.<br><span>Zero Telemetry, Full Control.</span></h1>
         <p class="lead" data-i18n="hero_lead">
-          The lightweight, open-source alternative to Claude Desktop and cloud AI platforms. Connect <strong>100% offline Ollama models</strong> or <strong>BYOK cloud LLMs</strong> (Gemini, DeepSeek, Groq, OpenRouter) directly to Model Context Protocol tools with a <strong>1-Click FastMCP Auto-Installer</strong> — no Docker, no accounts, no tracking.
+          A lightweight, open-source desktop alternative to Claude Desktop and cloud AI platforms. Connect <strong>offline Ollama models</strong> or your own cloud API keys (Gemini, DeepSeek, Groq, OpenRouter) to MCP tools in one click — no Docker, no account, no tracking.
         </p>
 
         <div class="hero-cta">
           <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Setup_Win64.exe" data-i18n="cta_win">⬇ Download for Windows (.exe)</a>
           <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Mac_Installer.dmg" data-i18n="cta_mac">⬇ Download for macOS (.dmg)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener">⭐ GitHub Repository</a>
-          <a class="btn blue" href="sponsor.html" data-i18n="cta_sponsor">💖 Sponsor Project</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener" data-i18n="cta_gh">⭐ GitHub Repo</a>
+          <a class="btn blue" href="sponsor.html" data-i18n="cta_sponsor">💖 Support Project</a>
         </div>
 
         <div class="stats">
           <div class="stat"><b>0%</b><span data-i18n="stat_1">Telemetry &amp; cloud tracking</span></div>
-          <div class="stat"><b>&lt; 0.05s</b><span data-i18n="stat_2">Cold startup with Lazy-Start MCP</span></div>
-          <div class="stat"><b>1-Click</b><span data-i18n="stat_3">GitHub &amp; uvx FastMCP installer</span></div>
-          <div class="stat"><b>Win · Mac · Linux</b><span data-i18n="stat_4">Installers + open Python source</span></div>
+          <div class="stat"><b>&lt; 0.05s</b><span data-i18n="stat_2">Instant start with Lazy-Start MCP</span></div>
+          <div class="stat"><b data-i18n="stat_3_val">1-Click</b><span data-i18n="stat_3">GitHub &amp; uvx MCP installer</span></div>
+          <div class="stat"><b>Win · Mac · Linux</b><span data-i18n="stat_4">Installers + open Python code</span></div>
         </div>
       </div>
     </section>
@@ -113,34 +113,34 @@
     <section id="features" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="feat_title">Built for Sovereign Local Intelligence</h2>
-          <p data-i18n="feat_sub">Designed for developers, researchers, and enterprises who want deterministic agentic automation without Docker bloat or vendor lock-in.</p>
+          <h2 data-i18n="feat_title">Why ALP Terminal?</h2>
+          <p data-i18n="feat_sub">Built for developers, researchers, and teams who want practical local AI automation without heavy Docker setups or cloud lock-in.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <h3>🔌 1-Click FastMCP Auto-Installer</h3>
-            <p>Stop hand-editing fragile JSON config files. Paste any GitHub MCP repository URL, <code>uvx</code>, or <code>npx</code> command to install, verify, and bind tools in seconds.</p>
+            <h3 data-i18n="f1_h">🔌 1-Click MCP Auto-Installer</h3>
+            <p data-i18n="f1_p">No more editing JSON configs by hand. Paste a GitHub repo link, <code>uvx</code>, or <code>npx</code> command to install and connect MCP servers in seconds.</p>
           </article>
           <article class="card">
-            <h3>⚡ Lazy-Start LRU MCP Engine</h3>
-            <p>Connect 150+ MCP tools with zero idle RAM cost. Tool schemas are cached locally and subprocesses spawn only at the exact moment your AI agent calls them (capped at 5 active).</p>
+            <h3 data-i18n="f2_h">⚡ Lazy-Start MCP Pool</h3>
+            <p data-i18n="f2_p">Keep 150+ tools ready with zero idle RAM usage. Tool schemas are cached locally and servers start only when actually called (capped at 5 active).</p>
           </article>
           <article class="card">
-            <h3>🧠 Hybrid Local + BYOK Cloud Brains</h3>
-            <p>Run 100% air-gapped with local Ollama models (Windows or WSL) using sliding context optimization, or seamlessly rotate across Gemini, DeepSeek, Groq, and OpenRouter.</p>
+            <h3 data-i18n="f3_h">🧠 Local Ollama + Cloud APIs</h3>
+            <p data-i18n="f3_p">Work completely offline with Ollama (Windows or WSL) using sliding context optimization, or switch anytime to Gemini, DeepSeek, Groq, and OpenRouter.</p>
           </article>
           <article class="card">
-            <h3>📚 Agent Skills Engine (<code>SKILL.md</code>)</h3>
-            <p>Automatically discovers and mounts reusable <code>SKILL.md</code> workflows from connected repos, enforcing repeatable research, ATS, and OSINT steps on both local and cloud LLMs.</p>
+            <h3 data-i18n="f4_h">📚 Agent Skills (<code>SKILL.md</code>)</h3>
+            <p data-i18n="f4_p">Automatically reads <code>SKILL.md</code> playbooks from connected repos so both local and cloud models follow clear, repeatable workflows.</p>
           </article>
           <article class="card">
-            <h3>📄 Zero-Leak Document Ingestion</h3>
-            <p>Attach <code>.pdf</code>, <code>.docx</code>, <code>.csv</code>, <code>.txt</code>, and <code>.md</code> files directly into context with in-memory local parsing — your confidential files never touch third-party parsers.</p>
+            <h3 data-i18n="f5_h">📄 Private Document Reading</h3>
+            <p data-i18n="f5_p">Attach <code>.pdf</code>, <code>.docx</code>, <code>.csv</code>, <code>.txt</code>, and <code>.md</code> files directly. Everything is parsed locally in memory — never uploaded to third-party servers.</p>
           </article>
           <article class="card">
-            <h3>🛡️ Auditable Open-Source Python</h3>
-            <p>Distributed under Apache License 2.0 with full inspectable Python source (<code>alp.py</code>) and native <code>pywebview</code> UI — verify zero telemetry yourself or build from source.</p>
+            <h3 data-i18n="f6_h">🛡️ Inspectable Open Source</h3>
+            <p data-i18n="f6_p">Published under Apache 2.0 with full Python source (<code>alp.py</code>) and a native <code>pywebview</code> UI — audit the code yourself or run directly from source.</p>
           </article>
         </div>
       </div>
@@ -150,47 +150,47 @@
     <section id="ecosystem" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="eco_title">Official MCP Servers Built for ALP Terminal</h2>
-          <p data-i18n="eco_sub">Paste any repository URL below into ALP's <strong>1-Click FastMCP Auto-Installer</strong> to turn your desktop terminal into an autonomous B2B, academic, or career workstation — zero paid SaaS subscriptions.</p>
+          <h2 data-i18n="eco_title">Ready-to-Use MCP Tools for ALP</h2>
+          <p data-i18n="eco_sub">Copy any repository link below and paste it into ALP's <strong>MCP Auto-Installer</strong> to add B2B prospecting, academic research, or job-search automation in seconds.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <div class="pill-row"><span class="pill">🎯 B2B &amp; OSINT</span><span class="pill green">MIT</span></div>
+            <div class="pill-row"><span class="pill" data-i18n="e1_tag">🎯 B2B &amp; OSINT</span><span class="pill green">MIT</span></div>
             <h3>LeadDirect-MCP</h3>
-            <p>Autonomous B2B lead generation and distributor discovery server. Runs precision DuckDuckGo dorking, SSL certificate transparency recon, Schema.org extraction, and zero-bounce port-25 SMTP verification locally.</p>
+            <p data-i18n="e1_p">Finds B2B distributors and decision-maker contacts locally without paid SaaS tools. Runs targeted search queries, domain &amp; MX checks, and SMTP email verification right on your machine.</p>
             <div class="copy-row">
               <code>https://github.com/netizen4-bit2/leaddirect-mcp</code>
-              <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/leaddirect-mcp">Copy</button>
+              <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/leaddirect-mcp" data-i18n="btn_copy">Copy</button>
             </div>
             <div class="card-footer">
-              <a class="btn sm primary" href="https://github.com/netizen4-bit2/leaddirect-mcp" target="_blank" rel="noopener">Explore Repo →</a>
+              <a class="btn sm primary" href="https://github.com/netizen4-bit2/leaddirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">View Repo →</a>
             </div>
           </article>
 
           <article class="card">
-            <div class="pill-row"><span class="pill blue">🎓 Academic Research</span><span class="pill green">MIT</span></div>
+            <div class="pill-row"><span class="pill blue" data-i18n="e2_tag">🎓 Academic Research</span><span class="pill green">MIT</span></div>
             <h3>ScholarDirect-MCP</h3>
-            <p>Privacy-focused academic research engine connecting to OpenAlex, Crossref, DergiPark, TR Dizin, and World Bank APIs. Eliminates fake citations with verified DOIs, bibliometric gap analysis, local regressions, and deterministic APA-7 output.</p>
+            <p data-i18n="e2_p">Searches real peer-reviewed papers from OpenAlex, Crossref, DergiPark, TR Dizin, and World Bank data. Prevents fake citations with verified DOIs, bibliometric analysis, and APA-7 formatting.</p>
             <div class="copy-row">
               <code>https://github.com/netizen4-bit2/scholardirect-mcp</code>
-              <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/scholardirect-mcp">Copy</button>
+              <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/scholardirect-mcp" data-i18n="btn_copy">Copy</button>
             </div>
             <div class="card-footer">
-              <a class="btn sm primary" href="https://github.com/netizen4-bit2/scholardirect-mcp" target="_blank" rel="noopener">Explore Repo →</a>
+              <a class="btn sm primary" href="https://github.com/netizen4-bit2/scholardirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">View Repo →</a>
             </div>
           </article>
 
           <article class="card">
-            <div class="pill-row"><span class="pill">💼 Career &amp; ATS</span><span class="pill green">MIT</span></div>
+            <div class="pill-row"><span class="pill" data-i18n="e3_tag">💼 Career &amp; ATS</span><span class="pill green">MIT</span></div>
             <h3>JobsDirect-MCP</h3>
-            <p>Autonomous career intelligence suite featuring multi-portal &amp; direct-ATS job discovery, a deterministic 4-tier ATS fit scoring gate, truthful STAR resume tailoring, Word (<code>.docx</code>) export, and hiring manager OSINT verification.</p>
+            <p data-i18n="e3_p">Searches remote and direct-ATS job boards, scores your resume fit across 4 tiers, tailors honest STAR resumes exported to Word (<code>.docx</code>), and helps verify hiring contacts.</p>
             <div class="copy-row">
               <code>https://github.com/netizen4-bit2/jobsdirect-mcp</code>
-              <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/jobsdirect-mcp">Copy</button>
+              <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/jobsdirect-mcp" data-i18n="btn_copy">Copy</button>
             </div>
             <div class="card-footer">
-              <a class="btn sm primary" href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener">Explore Repo →</a>
+              <a class="btn sm primary" href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">View Repo →</a>
             </div>
           </article>
         </div>
@@ -198,13 +198,13 @@
         <div class="card" style="margin-top: 20px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
             <div>
-              <span class="pill green" style="margin-bottom:8px;">📋 Companion Web Tool</span>
-              <h3 style="margin-top:6px;">ISO 56001:2024 GAP Analysis &amp; Self-Assessment Web App</h3>
-              <p style="margin-top:4px;">Free browser-local Innovation Management System (IMS) readiness tool covering all 94 requirements (Clauses 4–10) with radar charts, action plans, and Excel/JSON exports you can analyze locally with ALP Terminal.</p>
+              <span class="pill green" style="margin-bottom:8px;" data-i18n="iso_tag">📋 Companion Web App</span>
+              <h3 style="margin-top:6px;" data-i18n="iso_h">ISO 56001:2024 GAP Analysis &amp; Self-Assessment Tool</h3>
+              <p style="margin-top:4px;" data-i18n="iso_p">Free browser-local Innovation Management System readiness tool covering all 94 requirements (Clauses 4–10) with radar charts, action plans, and Excel/JSON exports you can analyze locally with ALP Terminal.</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn primary sm" href="https://netizen4-bit2.github.io/iso56001-gap/" target="_blank" rel="noopener">Launch Web App →</a>
-              <a class="btn sm" href="https://github.com/netizen4-bit2/iso56001-gap" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn primary sm" href="https://netizen4-bit2.github.io/iso56001-gap/" target="_blank" rel="noopener" data-i18n="iso_open">Open Web App →</a>
+              <a class="btn sm" href="https://github.com/netizen4-bit2/iso56001-gap" target="_blank" rel="noopener" data-i18n="btn_repo_plain">GitHub Repo</a>
             </div>
           </div>
         </div>
@@ -215,47 +215,47 @@
     <section id="providers" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>Supported Models &amp; OpenAI-Compatible Providers</h2>
-          <p>Switch effortlessly between 100% offline local LLMs and Bring-Your-Own-Key (BYOK) cloud models without changing your tools or losing conversation history.</p>
+          <h2 data-i18n="prov_title">Supported Models &amp; Providers</h2>
+          <p data-i18n="prov_sub">Switch freely between offline local models and your own cloud API keys without reconfiguring your tools or losing chat history.</p>
         </div>
 
         <div class="provider-grid" style="margin-bottom: 32px;">
-          <div class="provider-chip">🦙 Ollama <small>100% Offline Local / WSL</small></div>
-          <div class="provider-chip">✨ Google Gemini <small>Free-tier Auto Rotation</small></div>
-          <div class="provider-chip">🐋 DeepSeek <small>OpenAI-Compatible API</small></div>
-          <div class="provider-chip">⚡ GroqCloud <small>200+ tok/s Ultra-Fast</small></div>
-          <div class="provider-chip">🔀 OpenRouter <small>100+ Models (Claude, GPT, Llama)</small></div>
+          <div class="provider-chip">🦙 Ollama <small data-i18n="p_ollama">100% Offline Local / WSL</small></div>
+          <div class="provider-chip">✨ Google Gemini <small data-i18n="p_gemini">Free-tier Auto Rotation</small></div>
+          <div class="provider-chip">🐋 DeepSeek <small data-i18n="p_deepseek">OpenAI-Compatible API</small></div>
+          <div class="provider-chip">⚡ GroqCloud <small data-i18n="p_groq">200+ tok/s Fast Inference</small></div>
+          <div class="provider-chip">🔀 OpenRouter <small data-i18n="p_or">100+ Models (Claude, GPT, Llama)</small></div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Capability</th>
-                <th>Claude Desktop / Cloud Agents</th>
-                <th>ALP Terminal v1.8</th>
+                <th data-i18n="th_1">Feature</th>
+                <th data-i18n="th_2">Claude Desktop / Cloud Agents</th>
+                <th data-i18n="th_3">ALP Terminal v1.8</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Telemetry &amp; Privacy</strong></td>
-                <td>Cloud-synced logs &amp; vendor telemetry</td>
-                <td><strong>Zero telemetry. 100% local JSON storage.</strong></td>
+                <td><strong data-i18n="r1_c1">Privacy &amp; Telemetry</strong></td>
+                <td data-i18n="r1_c2">Cloud logs &amp; vendor telemetry</td>
+                <td><strong data-i18n="r1_c3">Zero telemetry. 100% local JSON storage.</strong></td>
               </tr>
               <tr>
-                <td><strong>Model Freedom</strong></td>
-                <td>Locked to single vendor / paid plan</td>
-                <td><strong>Local Ollama + Gemini + DeepSeek + Groq + OpenRouter</strong></td>
+                <td><strong data-i18n="r2_c1">Model Choice</strong></td>
+                <td data-i18n="r2_c2">Locked to one provider / paid plan</td>
+                <td><strong data-i18n="r2_c3">Local Ollama + Gemini + DeepSeek + Groq + OpenRouter</strong></td>
               </tr>
               <tr>
-                <td><strong>MCP Server Setup</strong></td>
-                <td>Manual JSON path editing &amp; restarts</td>
-                <td><strong>1-Click FastMCP Auto-Installer (GitHub / uvx / npx)</strong></td>
+                <td><strong data-i18n="r3_c1">Adding MCP Tools</strong></td>
+                <td data-i18n="r3_c2">Manual JSON editing &amp; app restarts</td>
+                <td><strong data-i18n="r3_c3">1-Click Installer (GitHub / uvx / npx)</strong></td>
               </tr>
               <tr>
-                <td><strong>Scaling to 150+ Tools</strong></td>
-                <td>Context bloat &amp; background RAM spikes</td>
-                <td><strong>Dynamic tool filtering + Lazy-Start LRU pool (max 5)</strong></td>
+                <td><strong data-i18n="r4_c1">150+ Tool Scaling</strong></td>
+                <td data-i18n="r4_c2">High RAM usage &amp; prompt bloat</td>
+                <td><strong data-i18n="r4_c3">Dynamic tool filter + Lazy-Start pool (max 5 active)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -267,14 +267,14 @@
     <section id="download" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>Download ALP Terminal v1.8</h2>
-          <p>Choose a pre-compiled native installer for Windows or macOS, or run directly from clean open-source Python on any OS.</p>
+          <h2 data-i18n="dl_title">Download ALP Terminal v1.8</h2>
+          <p data-i18n="dl_sub">Grab the ready-to-run installer for Windows or macOS, or run straight from Python source on any operating system.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <h3>🪟 Windows (64-bit)</h3>
-            <p>Standard setup wizard with automatic Start Menu &amp; Desktop shortcuts. Native Microsoft Edge WebView2 rendering.</p>
+            <p data-i18n="dl_win_p">Standard setup wizard with Desktop &amp; Start Menu shortcuts. Uses native Edge WebView2.</p>
             <div class="card-footer">
               <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Setup_Win64.exe">⬇ ALP_Setup_Win64.exe</a>
             </div>
@@ -282,20 +282,20 @@
 
           <div class="card">
             <h3>🍎 macOS (.dmg)</h3>
-            <p>Drag-and-drop native WebKit application. First launch tip: right-click → Open, or run <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code>.</p>
+            <p data-i18n="dl_mac_p">Drag-and-drop native WebKit app. On first launch: right-click → Open, or run <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code>.</p>
             <div class="card-footer">
               <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Mac_Installer.dmg">⬇ ALP_Mac_Installer.dmg</a>
             </div>
           </div>
 
           <div class="card">
-            <h3>🐍 Python Source (Win / Mac / Linux)</h3>
+            <h3 data-i18n="dl_src_h">🐍 Python Source (Win / Mac / Linux)</h3>
             <pre class="code-box">git clone https://github.com/netizen4-bit2/alpai.git
 cd alpai
 pip install -r requirements.txt
 python alp.py</pre>
             <div class="card-footer">
-              <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v1.8" target="_blank" rel="noopener">All v1.8 Release Notes →</a>
+              <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v1.8" target="_blank" rel="noopener" data-i18n="dl_notes">v1.8 Release Page →</a>
             </div>
           </div>
         </div>
@@ -306,15 +306,15 @@ python alp.py</pre>
     <section id="sponsor" class="section" style="border-bottom:none;">
       <div class="wrap">
         <div class="sponsor-box">
-          <div class="pill-row"><span class="pill blue">💖 Community Funded</span><span class="pill">Apache 2.0 &amp; MIT Ecosystem</span></div>
-          <h2>Sponsor Open-Source Sovereign AI</h2>
-          <p>
-            ALP Terminal, LeadDirect-MCP, ScholarDirect-MCP, JobsDirect-MCP, and ISO 56001 GAP are independently built and 100% free with zero telemetry or paywalls. Your sponsorship directly funds Windows/macOS builds, FastMCP maintenance, and new local AI tools.
+          <div class="pill-row"><span class="pill blue" data-i18n="sp_pill1">💖 Community Funded</span><span class="pill" data-i18n="sp_pill2">Apache 2.0 &amp; MIT Open Source</span></div>
+          <h2 data-i18n="sp_title">Support Free, Local-First AI Tools</h2>
+          <p data-i18n="sp_p">
+            ALP Terminal, LeadDirect-MCP, ScholarDirect-MCP, JobsDirect-MCP, and ISO 56001 GAP are developed independently and kept 100% free with no paywalls or tracking. Your support helps fund updates, macOS/Windows builds, and new open MCP tools.
           </p>
           <div class="hero-cta" style="margin-bottom:0;">
-            <a class="btn blue" href="https://opencollective.com/alpai" target="_blank" rel="noopener">🌐 Sponsor on Open Collective (Card / Invoice)</a>
-            <a class="btn primary" href="https://www.patreon.com/netizen4_bit" target="_blank" rel="noopener">💖 Back on Patreon</a>
-            <a class="btn" href="sponsor.html">📄 Full Sponsorship Details &amp; Tiers →</a>
+            <a class="btn blue" href="https://opencollective.com/alpai" target="_blank" rel="noopener" data-i18n="sp_oc">🌐 Sponsor on Open Collective (Card / Invoice)</a>
+            <a class="btn primary" href="https://www.patreon.com/netizen4_bit" target="_blank" rel="noopener" data-i18n="sp_pat">💖 Support on Patreon</a>
+            <a class="btn" href="sponsor.html" data-i18n="sp_more">📄 Sponsorship Details →</a>
           </div>
         </div>
       </div>
@@ -323,14 +323,14 @@ python alp.py</pre>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div>© 2026 <strong>netizen4-bit2</strong> · ALP Terminal is licensed under Apache License 2.0.</div>
+      <div data-i18n="footer_copy">© 2026 <strong>netizen4-bit2</strong> · ALP Terminal is licensed under Apache License 2.0.</div>
       <div class="footer-links">
         <a href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/netizen4-bit2/leaddirect-mcp" target="_blank" rel="noopener">LeadDirect</a>
         <a href="https://github.com/netizen4-bit2/scholardirect-mcp" target="_blank" rel="noopener">ScholarDirect</a>
         <a href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener">JobsDirect</a>
         <a href="https://netizen4-bit2.github.io/iso56001-gap/" target="_blank" rel="noopener">ISO 56001 GAP</a>
-        <a href="sponsor.html">Sponsor</a>
+        <a href="sponsor.html" data-i18n="nav_sponsor">Sponsor</a>
         <a href="https://www.linkedin.com/in/nihatkasim" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
@@ -349,51 +349,124 @@ python alp.py</pre>
       localStorage.setItem('alp_site_theme', isLight ? 'light' : 'dark');
     });
 
-    // Copy buttons for 1-click FastMCP URLs
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        navigator.clipboard.writeText(btn.dataset.copy).then(() => {
-          const orig = btn.textContent;
-          btn.textContent = 'Copied ✓';
-          setTimeout(() => btn.textContent = orig, 1600);
-        });
-      });
-    });
-
-    // Lightweight EN / TR toggle
+    // Complete, natural Turkish dictionary
     const TR = {
       nav_features: 'Özellikler',
-      nav_ecosystem: 'MCP Ekosistemi',
+      nav_ecosystem: 'MCP Araçları',
       nav_providers: 'Modeller',
       nav_download: 'İndir',
-      nav_sponsor: 'Sponsor Ol',
-      cta_download_short: '⬇ İndir v1.8',
-      hero_title: 'Yapay Zeka İş Akışına Sahip Ol.<br><span>Yerel AI Ajan &amp; FastMCP</span> Masaüstü Terminali.',
-      hero_lead: 'Claude Desktop ve bulut ajan platformlarına karşı hafif, açık kaynaklı ve sıfır telemetrili alternatif. <strong>%100 çevrimdışı Ollama modellerini</strong> veya <strong>BYOK bulut LLM\'lerini</strong> (Gemini, DeepSeek, Groq, OpenRouter) <strong>Tek Tıkla FastMCP Kurucu</strong> ile MCP araçlarına bağlayın.',
+      nav_sponsor: 'Destek Ol',
+      cta_download_short: '⬇ v1.8 İndir',
+      pill_1: '⚡ Açık Kaynak · Apache 2.0',
+      pill_2: '🔒 Sıfır Telemetri · %100 Yerel',
+      pill_3: '🔌 Dahili FastMCP İstemcisi',
+      hero_title: 'Yapay Zekâ Ajanlarını Bilgisayarında Çalıştır.<br><span>Verin Sende Kalsın.</span>',
+      hero_lead: 'Claude Desktop ve bulut tabanlı ajan araçlarına karşı hafif, açık kaynaklı masaüstü alternatif. <strong>Çevrimdışı Ollama modellerini</strong> veya kendi API anahtarlarınızı (Gemini, DeepSeek, Groq, OpenRouter) tek tıkla MCP araçlarına bağlayın — Docker yok, hesap yok, veri toplama yok.',
       cta_win: '⬇ Windows İçin İndir (.exe)',
       cta_mac: '⬇ macOS İçin İndir (.dmg)',
-      cta_sponsor: '💖 Projeye Sponsor Ol',
-      stat_1: 'Telemetri ve bulut takibi',
+      cta_gh: '⭐ GitHub Deposu',
+      cta_sponsor: '💖 Projeyi Destekle',
+      stat_1: 'Telemetri ve veri takibi',
       stat_2: 'Lazy-Start MCP ile anında açılış',
-      stat_3: 'GitHub & uvx FastMCP kurucu',
+      stat_3_val: 'Tek Tıkla',
+      stat_3: 'GitHub ve uvx MCP kurulumu',
       stat_4: 'Hazır kurulum + açık Python kodu',
-      feat_title: 'Bağımsız Yerel Yapay Zeka İçin Tasarlandı',
-      feat_sub: 'Docker karmaşası ve bulut bağımlılığı olmadan güvenli ajan otomasyonu isteyen geliştiriciler, araştırmacılar ve şirketler için.',
-      eco_title: 'ALP Terminal İçin Resmi MCP Sunucuları',
-      eco_sub: 'Aşağıdaki repo adreslerini ALP\'nin <strong>Tek Tıkla FastMCP Otomatik Kurucu</strong> kutusuna yapıştırın; B2B, akademik araştırma ve kariyer araçlarını saniyeler içinde devreye alın.'
+      feat_title: 'Neden ALP Terminal?',
+      feat_sub: 'Ağır Docker kurulumları ve bulut kısıtlamaları olmadan kendi bilgisayarında güvenli otomasyon kurmak isteyen geliştiriciler, araştırmacılar ve ekipler için.',
+      f1_h: '🔌 Tek Tıkla MCP Kurulumu',
+      f1_p: 'JSON dosyalarını elle düzenlemekle uğraşmayın. GitHub repo bağlantısını, <code>uvx</code> veya <code>npx</code> komutunu yapıştırın; araçlar saniyeler içinde bağlansın.',
+      f2_h: '⚡ İhtiyaç Anında Çalışan MCP Motoru',
+      f2_p: '150\'den fazla araç ekli olsa bile boşta RAM harcamaz. Araç şemaları yerel olarak önbelleğe alınır, sunucular yalnızca kullanıldığında açılır (en fazla 5 aktif süreç).',
+      f3_h: '🧠 Yerel Ollama + Bulut API Desteği',
+      f3_p: 'Windows veya WSL üzerindeki Ollama modelleriyle internet olmadan çalışın; istediğiniz anda Gemini, DeepSeek, Groq veya OpenRouter\'a geçin.',
+      f4_h: '📚 Ajan Becerileri (<code>SKILL.md</code>)',
+      f4_p: 'Bağlanan depolardaki <code>SKILL.md</code> yönergelerini otomatik okur; hem yerel hem bulut modellerin adım adım tutarlı çalışmasını sağlar.',
+      f5_h: '📄 Gizli Belge Okuma',
+      f5_p: '<code>.pdf</code>, <code>.docx</code>, <code>.csv</code>, <code>.txt</code> ve <code>.md</code> dosyalarını doğrudan sohbete ekleyin. Tüm metin çıkarma işlemi yerel bellekte yapılır, üçüncü parti sunucuya gitmez.',
+      f6_h: '🛡️ İncelenebilir Açık Kaynak Kod',
+      f6_p: 'Apache 2.0 lisanslıdır ve tüm Python kaynak kodu (<code>alp.py</code>) açıktır. Gizliliği koddan kendiniz doğrulayabilir veya doğrudan kaynak koddan çalıştırabilirsiniz.',
+      eco_title: 'ALP ile Çalışan Hazır MCP Araçları',
+      eco_sub: 'Aşağıdaki repo adreslerinden herhangi birini kopyalayıp ALP\'nin <strong>MCP Kurucu</strong> kutusuna yapıştırın; B2B müşteri bulma, akademik araştırma veya iş arama araçlarını hemen kullanmaya başlayın.',
+      e1_tag: '🎯 B2B & OSINT',
+      e1_p: 'Ücretli SaaS aboneliklerine gerek kalmadan yerel olarak B2B distribütör ve karar verici iletişim bilgilerini bulur. Arama dorkları, alan adı MX kontrolü ve SMTP e-posta doğrulamasını bilgisayarınızda çalıştırır.',
+      e2_tag: '🎓 Akademik Araştırma',
+      e2_p: 'OpenAlex, Crossref, DergiPark, TR Dizin ve Dünya Bankası verilerinden gerçek hakemli makale ve veri çeker. Doğrulanmış DOI kontrolü ile uydurma kaynakları engeller, bibliyometri ve APA-7 çıktısı üretir.',
+      e3_tag: '💼 Kariyer & ATS',
+      e3_p: 'Uzaktan çalışma ve şirket ATS ilanlarını tarar, özgeçmişinizi 4 aşamalı ATS uyum puanıyla değerlendirir, Word (<code>.docx</code>) formatında dürüst STAR CV hazırlar ve işe alım kişilerini doğrulamaya yardımcı olur.',
+      btn_copy: 'Kopyala',
+      btn_repo: 'Depoyu İncele →',
+      btn_repo_plain: 'GitHub Deposu',
+      iso_tag: '📋 Eşlikçi Web Uygulaması',
+      iso_h: 'ISO 56001:2024 GAP Analizi ve Öz Değerlendirme Aracı',
+      iso_p: 'İnovasyon Yönetim Sistemi (İYS) için 94 gerekliliğin tamamını (Madde 4–10) kapsayan ücretsiz, tarayıcı içi öz değerlendirme aracı. Radar grafik, aksiyon planı ve ALP Terminal ile analiz edebileceğiniz Excel/JSON çıktıları sunar.',
+      iso_open: 'Uygulamayı Aç →',
+      prov_title: 'Desteklenen Modeller ve Sağlayıcılar',
+      prov_sub: 'Araç ayarlarınızı veya sohbet geçmişinizi kaybetmeden çevrimdışı yerel modeller ile kendi bulut API anahtarlarınız arasında anında geçiş yapın.',
+      p_ollama: '%100 Çevrimdışı Yerel / WSL',
+      p_gemini: 'Ücretsiz Kota Rotasyonu',
+      p_deepseek: 'OpenAI Uyumlu API',
+      p_groq: '200+ token/sn Hızlı Çıkarım',
+      p_or: '100+ Model (Claude, GPT, Llama)',
+      th_1: 'Özellik',
+      th_2: 'Claude Desktop / Bulut Ajanları',
+      th_3: 'ALP Terminal v1.8',
+      r1_c1: 'Gizlilik ve Telemetri',
+      r1_c2: 'Bulut kayıtları ve kullanıcı takibi',
+      r1_c3: 'Sıfır telemetri. Tüm veriler yerel JSON dosyasında.',
+      r2_c1: 'Model Seçeneği',
+      r2_c2: 'Tek sağlayıcıya / ücretli plana bağlı',
+      r2_c3: 'Yerel Ollama + Gemini + DeepSeek + Groq + OpenRouter',
+      r3_c1: 'MCP Aracı Ekleme',
+      r3_c2: 'Elle JSON düzenleme ve yeniden başlatma',
+      r3_c3: 'Tek Tıkla Kurulum (GitHub / uvx / npx)',
+      r4_c1: '150+ Araç Ölçekleme',
+      r4_c2: 'Yüksek RAM kullanımı ve bağlam şişmesi',
+      r4_c3: 'Dinamik araç filtresi + Lazy-Start havuzu (maks. 5 süreç)',
+      dl_title: 'ALP Terminal v1.8 İndir',
+      dl_sub: 'Windows veya macOS için hazır kurulum dosyasını indirin ya da herhangi bir işletim sisteminde doğrudan Python kaynak kodundan çalıştırın.',
+      dl_win_p: 'Masaüstü ve Başlat Menüsü kısayollarını otomatik oluşturan standart kurulum sihirbazı. Yerel Edge WebView2 kullanır.',
+      dl_mac_p: 'Sürükle-bırak yerel WebKit uygulaması. İlk açılışta sağ tık → Aç seçin veya Terminal\'de <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code> çalıştırın.',
+      dl_src_h: '🐍 Python Kaynak Kodu (Win / Mac / Linux)',
+      dl_notes: 'v1.8 Sürüm Sayfası →',
+      sp_pill1: '💖 Topluluk Destekli',
+      sp_pill2: 'Apache 2.0 & MIT Açık Kaynak',
+      sp_title: 'Ücretsiz ve Yerel Yapay Zekâ Araçlarını Destekleyin',
+      sp_p: 'ALP Terminal, LeadDirect-MCP, ScholarDirect-MCP, JobsDirect-MCP ve ISO 56001 GAP araçları bağımsız olarak geliştirilmekte ve ücretsiz sunulmaktadır. Desteğiniz yeni sürümleri, Windows/macOS derlemelerini ve yeni açık MCP araçlarını finanse eder.',
+      sp_oc: '🌐 Open Collective ile Destekle (Kart / Fatura)',
+      sp_pat: '💖 Patreon Üzerinden Destekle',
+      sp_more: '📄 Sponsorluk Detayları →',
+      footer_copy: '© 2026 <strong>netizen4-bit2</strong> · ALP Terminal, Apache Lisansı 2.0 ile dağıtılmaktadır.'
     };
+
     const EN = {};
     document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
 
-    let lang = 'en';
+    let lang = localStorage.getItem('alp_site_lang') || 'en';
     const btnLang = document.getElementById('btnLang');
-    btnLang.addEventListener('click', () => {
-      lang = lang === 'en' ? 'tr' : 'en';
+
+    function applyLang(target) {
+      lang = target;
+      localStorage.setItem('alp_site_lang', lang);
       btnLang.textContent = lang === 'en' ? 'TR' : 'EN';
       document.documentElement.lang = lang;
       const dict = lang === 'tr' ? TR : EN;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         if (dict[el.dataset.i18n]) el.innerHTML = dict[el.dataset.i18n];
+      });
+    }
+
+    if (lang === 'tr') applyLang('tr');
+    btnLang.addEventListener('click', () => applyLang(lang === 'en' ? 'tr' : 'en'));
+
+    // Copy buttons with localized feedback
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+          btn.textContent = lang === 'tr' ? 'Kopyalandı ✓' : 'Copied ✓';
+          setTimeout(() => {
+            btn.textContent = lang === 'tr' ? 'Kopyala' : 'Copy';
+          }, 1600);
+        });
       });
     });
   </script>
