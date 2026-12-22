@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — ALP Terminal | Local AI Agents, FastMCP &amp; Open-Source Automation</title>
+  <meta name="description" content="Guides, comparisons, and tutorials on running local AI agents, FastMCP tools (JobsDirect-MCP, LeadDirect-MCP, ScholarDirect-MCP), Ollama offline workflows, and zero-telemetry desktop automation.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://netizen4-bit2.github.io/alpai/blog/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://netizen4-bit2.github.io/alpai/blog/">
+  <meta property="og:title" content="ALP Terminal Blog — Local AI Agents &amp; FastMCP Guides">
+  <meta property="og:description" content="Practical tutorials on FastMCP, JobsDirect-MCP ATS resume automation, LeadDirect-MCP OSINT, and zero-telemetry local Ollama agents.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "ALP Terminal Blog",
+    "url": "https://netizen4-bit2.github.io/alpai/blog/",
+    "description": "Guides and tutorials for ALP Terminal, FastMCP servers, local Ollama AI agents, and privacy-first automation.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ALP Terminal (netizen4-bit2)",
+      "url": "https://netizen4-bit2.github.io/alpai/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .blog-hero { padding: 64px 0 36px; border-bottom: 1px solid var(--border); }
+    .blog-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.15; margin: 14px 0 12px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; padding: 40px 0 64px; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .post-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .post-meta { font-size: 0.84rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+    .post-card h2 { margin: 0; font-size: 1.28rem; line-height: 1.3; }
+    .post-card p { margin: 0; color: var(--muted); font-size: 0.96rem; flex: 1; }
+    .post-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .tag.blue { background: var(--blue-soft); color: var(--blue); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../index.html" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v1.8</span></a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#ecosystem">MCP Tools</a>
+        <a href="../index.html#providers">Models</a>
+        <a href="../index.html#download">Download</a>
+        <a href="./" style="color:var(--text);font-weight:600;">Blog</a>
+        <a href="../sponsor.html">Sponsor</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
+        <a href="../index.html#download" class="btn primary sm">⬇ Download v1.8</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="blog-hero">
+      <div class="wrap">
+        <span class="pill blue">📝 Engineering &amp; FastMCP Guides</span>
+        <h1>ALP Terminal Blog</h1>
+        <p class="lead" style="max-width:720px;margin:0;color:var(--muted);">
+          Deep-dive guides on running zero-telemetry local AI agents, building with FastMCP, and automating career, research, and B2B workflows privately on your own machine.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="blog-grid">
+        <article class="post-card">
+          <div class="post-meta">
+            <span>📅 December 22, 2026</span>
+            <span>⏱ 7 min read</span>
+            <span>💼 FastMCP · Career Automation</span>
+          </div>
+          <h2>
+            <a href="jobsdirect-mcp-ats-resume-tailoring-fastmcp.html">
+              JobsDirect-MCP: Automating ATS Resume Tailoring &amp; Job Search Locally with FastMCP
+            </a>
+          </h2>
+          <p>
+            How to replace expensive cloud resume-builder subscriptions with a 100% local, zero-telemetry FastMCP workflow inside ALP Terminal—combining 4-Tier deterministic ATS scoring, truthful STAR .docx resumes, and direct hiring-manager outreach.
+          </p>
+          <div class="post-tags">
+            <span class="tag">JobsDirect-MCP</span>
+            <span class="tag blue">FastMCP</span>
+            <span class="tag green">Zero Telemetry</span>
+          </div>
+          <div style="margin-top:6px;">
+            <a href="jobsdirect-mcp-ats-resume-tailoring-fastmcp.html" class="btn primary sm">Read Article →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 <strong>netizen4-bit2</strong> · ALP Terminal is licensed under Apache License 2.0.</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="./">Blog</a>
+        <a href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener">JobsDirect</a>
+        <a href="../sponsor.html">Sponsor</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btnTheme = document.getElementById('btnTheme');
+    if (localStorage.getItem('alp_site_theme') === 'light') {
+      document.body.classList.add('light');
+      btnTheme.textContent = '🌙';
+    }
+    btnTheme.addEventListener('click', () => {
+      const isLight = document.body.classList.toggle('light');
+      btnTheme.textContent = isLight ? '🌙' : '☀️';
+      localStorage.setItem('alp_site_theme', isLight ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

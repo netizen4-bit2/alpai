@@ -1,0 +1,17 @@
+# ALP Terminal (alpai)
+
+> Free, open-source, zero-telemetry desktop AI agent terminal and FastMCP client for Windows, macOS, and Linux. Run offline Ollama models or BYOK cloud APIs (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.
+
+## Core Pages
+- [Home](https://netizen4-bit2.github.io/alpai/): Overview, features, supported models, and Windows/macOS v1.8 installers.
+- [Blog](https://netizen4-bit2.github.io/alpai/blog/): Engineering guides on local AI agents, FastMCP, and privacy-first automation.
+- [Sponsor & Funding](https://netizen4-bit2.github.io/alpai/sponsor.html): Community sponsorship via Open Collective (`alpai`) and Patreon (`netizen4_bit`), configured in `.github/FUNDING.yml` (https://github.com/netizen4-bit2/alpai/blob/main/.github/FUNDING.yml).
+
+## Blog Articles
+- [JobsDirect-MCP: Automating ATS Resume Tailoring & Job Search Locally with FastMCP](https://netizen4-bit2.github.io/alpai/blog/jobsdirect-mcp-ats-resume-tailoring-fastmcp.html): Deterministic 4-tier ATS scoring, truthful STAR Word (.docx) and Canva template resume tailoring, and OSINT hiring-contact discovery running 100% locally.
+
+## Open-Source FastMCP Ecosystem
+- [ALP Terminal Repo](https://github.com/netizen4-bit2/alpai)
+- [JobsDirect-MCP](https://github.com/netizen4-bit2/jobsdirect-mcp)
+- [LeadDirect-MCP](https://github.com/netizen4-bit2/leaddirect-mcp)
+- [ScholarDirect-MCP](https://github.com/netizen4-bit2/scholardirect-mcp)
