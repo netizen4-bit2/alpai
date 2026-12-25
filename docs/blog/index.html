@@ -12,6 +12,8 @@
   <meta property="og:url" content="https://netizen4-bit2.github.io/alpai/blog/">
   <meta property="og:title" content="ALP Terminal Blog — Local AI Agents &amp; FastMCP Guides">
   <meta property="og:description" content="Practical tutorials on FastMCP, JobsDirect-MCP ATS resume automation, LeadDirect-MCP OSINT, and zero-telemetry local Ollama agents.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
 
   <script type="application/ld+json">
   {
@@ -49,16 +51,17 @@
     <div class="wrap topbar-inner">
       <a href="../index.html" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v1.8</span></a>
       <nav class="nav" aria-label="Primary Navigation">
-        <a href="../index.html#features">Features</a>
-        <a href="../index.html#ecosystem">MCP Tools</a>
-        <a href="../index.html#providers">Models</a>
-        <a href="../index.html#download">Download</a>
-        <a href="./" style="color:var(--text);font-weight:600;">Blog</a>
-        <a href="../sponsor.html">Sponsor</a>
+        <a href="../index.html#features" data-i18n="nav_features">Features</a>
+        <a href="../index.html#ecosystem" data-i18n="nav_ecosystem">MCP Tools</a>
+        <a href="../index.html#providers" data-i18n="nav_providers">Models</a>
+        <a href="../index.html#download" data-i18n="nav_download">Download</a>
+        <a href="./" style="color:var(--text);font-weight:600;" data-i18n="nav_blog">Blog</a>
+        <a href="../sponsor.html" data-i18n="nav_sponsor">Sponsor</a>
       </nav>
       <div class="top-actions">
+        <button class="icon-btn" id="btnLang" title="English / Türkçe">TR</button>
         <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
-        <a href="../index.html#download" class="btn primary sm">⬇ Download v1.8</a>
+        <a href="../index.html#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v1.8</a>
       </div>
     </div>
   </header>
@@ -66,9 +69,9 @@
   <main>
     <section class="blog-hero">
       <div class="wrap">
-        <span class="pill blue">📝 Engineering &amp; FastMCP Guides</span>
-        <h1>ALP Terminal Blog</h1>
-        <p class="lead" style="max-width:720px;margin:0;color:var(--muted);">
+        <span class="pill blue" data-i18n="blog_pill">📝 Engineering &amp; FastMCP Guides</span>
+        <h1 data-i18n="blog_title">ALP Terminal Blog</h1>
+        <p class="lead" style="max-width:720px;margin:0;color:var(--muted);" data-i18n="blog_lead">
           Deep-dive guides on running zero-telemetry local AI agents, building with FastMCP, and automating career, research, and B2B workflows privately on your own machine.
         </p>
       </div>
@@ -76,7 +79,8 @@
 
     <section class="wrap">
       <div class="blog-grid">
-        <article class="post-card">
+        <!-- English Articles -->
+        <article class="post-card" data-lang="en">
           <div class="post-meta">
             <span>📅 December 22, 2026</span>
             <span>⏱ 7 min read</span>
@@ -100,11 +104,12 @@
           </div>
         </article>
 
-        <article class="post-card">
+        <!-- Turkish Articles (shown only when TR language is active) -->
+        <article class="post-card" data-lang="tr" style="display:none;">
           <div class="post-meta">
             <span>📅 22 Aralık 2026</span>
             <span>⏱ 7 dk okuma</span>
-            <span>🇹🇷 Türkçe · FastMCP</span>
+            <span>💼 FastMCP · Kariyer Otomasyonu</span>
           </div>
           <h2>
             <a href="jobsdirect-mcp-yerel-ats-cv-ozellestirme-fastmcp.html">
@@ -116,7 +121,7 @@
           </p>
           <div class="post-tags">
             <span class="tag">JobsDirect-MCP</span>
-            <span class="tag blue">Türkçe</span>
+            <span class="tag blue">FastMCP</span>
             <span class="tag green">Sıfır Telemetri</span>
           </div>
           <div style="margin-top:6px;">
@@ -129,13 +134,13 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div>© 2026 <strong>netizen4-bit2</strong> · ALP Terminal is licensed under Apache License 2.0.</div>
+      <div data-i18n="footer_copy">© 2026 <strong>netizen4-bit2</strong> · ALP Terminal is licensed under Apache License 2.0.</div>
       <div class="footer-links">
-        <a href="../index.html">Home</a>
-        <a href="./">Blog</a>
+        <a href="../index.html" data-i18n="foot_home">Home</a>
+        <a href="./" data-i18n="nav_blog">Blog</a>
         <a href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener">JobsDirect</a>
-        <a href="../sponsor.html">Sponsor</a>
+        <a href="../sponsor.html" data-i18n="nav_sponsor">Sponsor</a>
       </div>
     </div>
   </footer>
@@ -151,6 +156,46 @@
       btnTheme.textContent = isLight ? '🌙' : '☀️';
       localStorage.setItem('alp_site_theme', isLight ? 'light' : 'dark');
     });
+
+    const TR = {
+      nav_features: 'Özellikler',
+      nav_ecosystem: 'MCP Araçları',
+      nav_providers: 'Modeller',
+      nav_download: 'İndir',
+      nav_blog: 'Blog',
+      nav_sponsor: 'Destek Ol',
+      cta_download_short: '⬇ v1.8 İndir',
+      blog_pill: '📝 Mühendislik ve FastMCP Rehberleri',
+      blog_title: 'ALP Terminal Blog',
+      blog_lead: 'Sıfır telemetrili yerel yapay zekâ ajanları çalıştırma, FastMCP ile geliştirme ve kariyer, araştırma ve B2B iş akışlarını kendi bilgisayarınızda gizlilikle otomatikleştirme rehberleri.',
+      footer_copy: '© 2026 <strong>netizen4-bit2</strong> · ALP Terminal, Apache Lisansı 2.0 ile dağıtılmaktadır.',
+      foot_home: 'Ana Sayfa'
+    };
+
+    const EN = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
+
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    let lang = (paramLang === 'tr' || paramLang === 'en') ? paramLang : (localStorage.getItem('alp_site_lang') || 'en');
+    const btnLang = document.getElementById('btnLang');
+
+    function applyLang(target) {
+      lang = target;
+      localStorage.setItem('alp_site_lang', lang);
+      btnLang.textContent = lang === 'en' ? 'TR' : 'EN';
+      document.documentElement.lang = lang;
+      const dict = lang === 'tr' ? TR : EN;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (dict[el.dataset.i18n]) el.innerHTML = dict[el.dataset.i18n];
+      });
+      document.querySelectorAll('.post-card[data-lang]').forEach(card => {
+        card.style.display = card.dataset.lang === lang ? 'flex' : 'none';
+      });
+    }
+
+    applyLang(lang);
+    btnLang.addEventListener('click', () => applyLang(lang === 'en' ? 'tr' : 'en'));
   </script>
 </body>
 </html>
