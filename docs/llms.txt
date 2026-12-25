@@ -8,6 +8,7 @@
 - [Sponsor & Funding](https://netizen4-bit2.github.io/alpai/sponsor.html): Community sponsorship via Open Collective (`alpai`) and Patreon (`netizen4_bit`), configured in `.github/FUNDING.yml` (https://github.com/netizen4-bit2/alpai/blob/main/.github/FUNDING.yml).
 
 ## Blog Articles
+- [Why 75% of Applications Disappear in AI Search—and How Local Agentic Workflows Fix It](https://netizen4-bit2.github.io/alpai/blog/why-75-percent-applications-disappear-ai-search-agentic-mcp.html): How JobsDirect-MCP solves ghost jobs, ATS domain mismatch, LinkedIn Boolean visibility, and zero-bounce OSINT hiring outreach locally.
 - [JobsDirect-MCP: Automating ATS Resume Tailoring & Job Search Locally with FastMCP](https://netizen4-bit2.github.io/alpai/blog/jobsdirect-mcp-ats-resume-tailoring-fastmcp.html): Deterministic 4-tier ATS scoring, truthful STAR Word (.docx) and Canva template resume tailoring, and OSINT hiring-contact discovery running 100% locally.
 - [JobsDirect-MCP: FastMCP ile Yerel ATS CV Özelleştirme ve İş Arama Otomasyonu (TR)](https://netizen4-bit2.github.io/alpai/blog/jobsdirect-mcp-yerel-ats-cv-ozellestirme-fastmcp.html): Türkçe rehber — deterministik 4 aşamalı ATS puanlama, dürüst STAR Word (.docx) ve Canva şablon CV özelleştirme ve sıfır telemetri ile OSINT işe alım kişisi doğrulama.
 
