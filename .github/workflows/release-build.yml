@@ -29,13 +29,23 @@ jobs:
 
       - name: Compile macOS Application
         run: |
-          pyinstaller --noconfirm --noconsole --onefile --windowed --name=ALP_Terminal_Mac --collect-all webview alp.py
+          if [ ! -f "assets/alp.icns" ] && [ -f "assets/alp.png" ]; then
+            mkdir -p dist/alp.iconset
+            for sz in 16 32 128 256 512; do
+              sips -z $sz $sz assets/alp.png --out dist/alp.iconset/icon_${sz}x${sz}.png
+              sz2=$((sz * 2))
+              sips -z $sz2 $sz2 assets/alp.png --out dist/alp.iconset/icon_${sz}x${sz}@2x.png
+            done
+            iconutil -c icns dist/alp.iconset -o assets/alp.icns
+          fi
+          pyinstaller --noconfirm --noconsole --onefile --windowed --icon=assets/alp.icns --add-data "assets:assets" --name=ALP_Terminal_Mac --collect-all webview alp.py
 
       - name: Package Mac App into DMG Installer
         run: |
           brew install create-dmg
           create-dmg \
             --volname "ALP Terminal Installer" \
+            --volicon "assets/alp.icns" \
             --window-pos 200 120 \
             --window-size 600 400 \
             --icon-size 100 \
@@ -48,6 +58,11 @@ jobs:
               mkdir -p dist/dmg_staging
               cp -R "dist/ALP_Terminal_Mac.app" dist/dmg_staging/
               ln -s /Applications dist/dmg_staging/Applications
+              if [ -f "assets/alp.icns" ]; then
+                cp "assets/alp.icns" dist/dmg_staging/.VolumeIcon.icns
+                SetFile -c icnC dist/dmg_staging/.VolumeIcon.icns 2>/dev/null || true
+                SetFile -a C dist/dmg_staging 2>/dev/null || true
+              fi
               hdiutil create -volname "ALP Terminal Installer" -srcfolder dist/dmg_staging -ov -format UDZO "dist/ALP_Mac_Installer.dmg"
             }
 
@@ -79,7 +94,7 @@ jobs:
       - name: Compile Windows Executable
         run: |
           if (Test-Path "assets/alp.ico") {
-            pyinstaller --noconfirm --noconsole --onefile --icon=assets/alp.ico --name=ALP_Terminal_Win64 --collect-all webview alp.py
+            pyinstaller --noconfirm --noconsole --onefile --icon=assets/alp.ico --add-data "assets;assets" --name=ALP_Terminal_Win64 --collect-all webview alp.py
           } else {
             pyinstaller --noconfirm --noconsole --onefile --name=ALP_Terminal_Win64 --collect-all webview alp.py
           }

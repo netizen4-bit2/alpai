@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Website-Live_Site-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website"></a>
-  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/Release-v1.8-orange.svg?style=for-the-badge" alt="Release"></a>
+  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/Release-v1.9-orange.svg?style=for-the-badge" alt="Release"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge" alt="License"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Support-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
   <a href="https://www.patreon.com/netizen4_bit"><img src="https://img.shields.io/badge/Patreon-Support-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
@@ -32,7 +32,7 @@
 
 ## Download latest release
 
-🔗 **[Download latest Windows Setup Wizard & macOS DMG (v1.8)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.8)**
+🔗 **[Download latest Windows Setup Wizard & macOS DMG (v1.9)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**
 
 ---
 
@@ -156,12 +156,12 @@ python alp.py
 ### 📦 Option 2: Pre-Compiled Standalone Installers
 
 ### Windows (`.exe` Setup Wizard)
-1. Download **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Setup_Win64.exe)** from **[Release v1.8](https://github.com/netizen4-bit2/alpai/releases/tag/v1.8)**.
+1. Download **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Setup_Win64.exe)** from **[Release v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**.
 2. Run the installer wizard to complete installation (Desktop and Start Menu shortcuts are created automatically).
 3. *(Optional for Local AI)* Ensure [Ollama](https://ollama.com/) is running either on Windows or inside WSL (`ollama serve`).
 
 ### macOS (`.dmg` Drag-and-Drop)
-1. Download **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Mac_Installer.dmg)** from **[Release v1.8](https://github.com/netizen4-bit2/alpai/releases/tag/v1.8)**.
+1. Download **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Mac_Installer.dmg)** from **[Release v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**.
 2. Open the disk image and drag **ALP Terminal** (`ALP_Terminal_Mac.app`) into your `/Applications` directory.
 3. **First-Time Launch (Apple Gatekeeper Verification):**
    Because ALP Terminal is distributed directly without Apple's commercial developer fee certificate, macOS Gatekeeper may show a warning on first launch: *"ALP_Terminal_Mac can't be opened because Apple cannot check it for malicious software"*. You only need to approve it **once** using any of the following methods:

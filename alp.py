@@ -60,7 +60,7 @@ import webview
 # 1. CONSTANTS, PERSISTENT PATHS & COLOR PALETTE
 # ---------------------------------------------------------------------------
 
-APP_VERSION = "v1.8"
+APP_VERSION = "v1.9"
 UPDATE_REPOS = [
     "netizen4-bit2/alpai",
     "netizen4-bit/alpai",
@@ -83,69 +83,40 @@ SKILLS_DIR.mkdir(parents=True, exist_ok=True)
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
 
+ALP_ICON_B64 = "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"
+
+
 def generate_alp_bow_icon(out_path: Path) -> Path:
-    """Generates a multi-resolution (16, 24, 32, 48, 64) Windows .ico file
-    depicting a minimalist arch / bow with an arrow shooting straight up (🏹),
-    colored in vibrant Tangerine 🍊, using only Python standard library (struct, zlib).
+    """Installs the official ALP bow & blue-sky multi-resolution .ico file.
+    Prefers bundled assets/alp.ico (or assets/alp_bow.ico), and falls back to
+    writing a valid PNG-embedded .ico from the embedded ALP_ICON_B64 asset.
     """
-    def create_png_rgba(width, height):
-        raw_rows = []
-        cx = 0.5
-        shaft_thick = max(1.0 / width, 0.038)
-        arch_thick = max(1.3 / height, 0.050)
-
-        for y in range(height):
-            row_bytes = bytearray([0])
-            ny = y / float(height)
-            for x in range(width):
-                nx = x / float(width)
-                dx = nx - cx
-
-                # 1. Vertical Arrow Shaft (Vibrant Tangerine #FF6B00)
-                if abs(dx) <= shaft_thick and 0.12 <= ny <= 0.88:
-                    row_bytes.extend([255, 107, 0, 255])
-                # 2. Arrowhead pointed straight UP (Deep Tangerine Tip)
-                elif 0.08 <= ny <= 0.28 and abs(dx) <= (ny - 0.08) * 0.95:
-                    row_bytes.extend([255, 95, 0, 255])
-                # 3. Arrow Fletchings (Warm Golden Tangerine #FFA726)
-                elif 0.74 <= ny <= 0.86 and shaft_thick <= abs(dx) <= ((ny - 0.74) * 0.75 + shaft_thick):
-                    row_bytes.extend([255, 167, 38, 255])
-                # 4. Bow Arch (Rich Citrus Tangerine #FF7A00)
-                elif abs(ny - (0.47 + 2.0 * (dx * dx))) <= arch_thick and abs(dx) <= 0.38:
-                    row_bytes.extend([255, 122, 0, 255])
-                # 5. Bowstring (Sunlit Citrus Highlight #FFCC80)
-                elif abs(dx) <= 0.38 and abs(ny - (0.82 - 0.194 * abs(dx))) <= max(1.0 / height, 0.025):
-                    row_bytes.extend([255, 204, 128, 220])
-                else:
-                    row_bytes.extend([0, 0, 0, 0])
-            raw_rows.append(bytes(row_bytes))
-
-        compressed = zlib.compress(b"".join(raw_rows))
-        def chunk(tag, data):
-            crc = zlib.crc32(tag + data) & 0xffffffff
-            return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
-
-        ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
-        return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", compressed) + chunk(b"IEND", b"")
-
-    sizes = [16, 24, 32, 48, 64, 128, 256]
-    pngs = [create_png_rgba(s, s) for s in sizes]
-    header = struct.pack("<HHH", 0, 1, len(sizes))
-    offset = 6 + 16 * len(sizes)
-    entries = []
-    for s, png in zip(sizes, pngs):
-        size_byte = 0 if s == 256 else s
-        entry = struct.pack("<BBBBHHII", size_byte, size_byte, 0, 0, 1, 32, len(png), offset)
-        entries.append(entry)
-        offset += len(png)
-
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    candidate_dirs = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidate_dirs.append(Path(meipass) / "assets")
+    candidate_dirs.append(Path(__file__).resolve().parent / "assets")
+
+    for cdir in candidate_dirs:
+        for fname in ("alp.ico", "alp_bow.ico"):
+            src = cdir / fname
+            if src.exists() and src.stat().st_size > 0:
+                try:
+                    if src.resolve() != out_path.resolve():
+                        shutil.copy2(src, out_path)
+                    return out_path
+                except Exception:
+                    pass
+
+    # Standalone fallback: build valid ICO container directly from embedded blue-sky bow PNG
+    png_bytes = base64.b64decode(ALP_ICON_B64)
+    header = struct.pack("<HHH", 0, 1, 1)
+    entry = struct.pack("<BBBBHHII", 96, 96, 0, 0, 1, 32, len(png_bytes), 22)
     with open(out_path, "wb") as f:
         f.write(header)
-        for e in entries:
-            f.write(e)
-        for png in pngs:
-            f.write(png)
+        f.write(entry)
+        f.write(png_bytes)
     return out_path
 
 # Exact Minimalist Color Palette
@@ -4791,6 +4762,7 @@ HTML_UI = r"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALP — Lightweight Agentic Terminal</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,__ALP_ICON_B64__">
   <style>
     :root {
       --bg-main: #F9F9F9;
@@ -5101,11 +5073,12 @@ HTML_UI = r"""<!DOCTYPE html>
       gap: 14px;
     }
     .hero-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
       background: #FFFFFF;
       border: 1px solid var(--border-color);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -5706,6 +5679,59 @@ HTML_UI = r"""<!DOCTYPE html>
       gap: 8px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.02);
     }
+    .ui-icon {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      color: var(--text-secondary);
+    }
+    .icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-card-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary .ui-icon, #updateBtnAuto .ui-icon {
+      color: currentColor;
+    }
+    .btn-primary, .btn-verify {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .metrics-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .metrics-line .ui-icon {
+      width: 12px;
+      height: 12px;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
@@ -5715,11 +5741,8 @@ HTML_UI = r"""<!DOCTYPE html>
     <div class="sidebar-resizer" id="sidebarResizer" title="Drag to resize sidebar"></div>
     <div class="sidebar-header">
       <div class="brand-group">
-        <span class="icon">
-          <!-- ALP Spark Vector SVG -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
-          </svg>
+        <span class="icon" style="display:inline-flex; align-items:center;">
+          <img src="data:image/png;base64,__ALP_ICON_B64__" alt="ALP" style="width:24px; height:24px; border-radius:6px; object-fit:cover; display:block;">
         </span>
         <span>ALP</span>
       </div>
@@ -5758,20 +5781,20 @@ HTML_UI = r"""<!DOCTYPE html>
       <div class="top-header-right">
         <!-- Top Brain Pill -->
         <button class="status-pill" id="btnTopBrain" onclick="alpApp.toggleModelDropdown(event)">
-          <span>🧠</span>
+          <span id="topBrainIcon" class="icon-slot"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
           <span id="topBrainText">Auto Rotation</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
         <!-- Tools Pill -->
         <button class="status-pill" id="btnToolsPill" onclick="alpApp.openToolsModal()">
-          <span>⚡ Tools:</span>
+          <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Tools:</span></span>
           <span id="headerToolsCount">0</span>
         </button>
 
         <!-- Skills Pill -->
         <button class="status-pill" id="btnSkillsPill" onclick="alpApp.openSkillsModal()">
-          <span>🎯 Skills:</span>
+          <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Skills:</span></span>
           <span id="headerSkillsCount">0</span>
         </button>
 
@@ -5788,8 +5811,8 @@ HTML_UI = r"""<!DOCTYPE html>
     <!-- Update Notification Banner -->
     <div id="updateBanner" style="display:none; background: var(--brand-orange-light); border-bottom: 1px solid var(--brand-orange); padding: 8px 16px; font-size: 12px; color: var(--brand-orange-hover); text-align: center; font-weight: 600;">
       <div id="updateBannerContent" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
-        <span>🚀 A new version of ALP Terminal (<span id="updateVersionText"></span>) is available!</span>
-        <button id="updateBtnAuto" onclick="alpApp.startInAppUpdate()" style="background: var(--brand-orange); color: #fff; border: none; border-radius: 4px; padding: 3px 12px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">⚡ Update Now</button>
+        <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg><span>A new version of ALP Terminal (<span id="updateVersionText"></span>) is available!</span></span>
+        <button id="updateBtnAuto" onclick="alpApp.startInAppUpdate()" style="background: var(--brand-orange); color: #fff; border: none; border-radius: 4px; padding: 3px 12px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Update Now</span></button>
         <a href="#" id="updateLinkManual" style="color: var(--brand-orange-hover); text-decoration: underline; font-size: 11px; opacity: 0.85;" onclick="alpApp.openUpdateLink(event)">Manual Download</a>
       </div>
       <div id="updateProgressBox" style="display:none; align-items: center; justify-content: center; gap: 10px; margin-top: 6px;">
@@ -5806,24 +5829,22 @@ HTML_UI = r"""<!DOCTYPE html>
         <!-- Hero Welcome View (Shown when conversation is empty) -->
         <div id="heroView">
           <div class="hero-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
-            </svg>
+            <img src="data:image/png;base64,__ALP_ICON_B64__" alt="ALP" style="width:100%; height:100%; object-fit:cover; display:block;">
           </div>
           <div class="hero-title">What would you like to build or automate?</div>
           <div class="hero-subtitle">ALP is your autonomous agentic desktop terminal on Windows with multi-provider LLMs and native MCP execution tools.</div>
 
           <div class="hero-cards-grid">
             <div class="hero-card" onclick="alpApp.fillPrompt('Scout 5 wholesale dental equipment suppliers in California and extract their contact domains.')">
-              <div class="hero-card-title">🔍 B2B Distributor Hunter</div>
+              <div class="hero-card-title"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>B2B Distributor Hunter</span></div>
               <div class="hero-card-desc">Find local suppliers and exporters with LeadDirect MCP tools.</div>
             </div>
             <div class="hero-card" onclick="alpApp.fillPrompt('Run OSINT corporate reconnaissance on domain Stripe.com and enrich leadership contacts.')">
-              <div class="hero-card-title">🌐 Corporate OSINT Recon</div>
+              <div class="hero-card-title"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Corporate OSINT Recon</span></div>
               <div class="hero-card-desc">Extract business metadata, tech stack, and verified email patterns.</div>
             </div>
             <div class="hero-card" onclick="alpApp.fillPrompt('Ping google.com to check network round-trip latency on Windows.')">
-              <div class="hero-card-title">⚡ Autonomous Windows Ops</div>
+              <div class="hero-card-title"><svg class="ui-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Autonomous Windows Ops</span></div>
               <div class="hero-card-desc">Execute PowerShell commands and inspect system metrics safely.</div>
             </div>
           </div>
@@ -5862,14 +5883,15 @@ HTML_UI = r"""<!DOCTYPE html>
 
             <!-- Model Selector Pill -->
             <button class="toolbar-pill" id="btnModelPill" onclick="alpApp.toggleModelDropdown(event)">
-              <span>🧠</span>
+              <span id="modelPillIcon" class="icon-slot"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
               <span id="modelPillText">Auto Rotation</span>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
 
             <!-- Safety Gate Mode Pill -->
             <button class="toolbar-pill" id="btnSafetyPill" onclick="alpApp.toggleSafetyDropdown(event)">
-              <span id="safetyPillText">🛡️ Ask First</span>
+              <span id="safetyPillIcon" class="icon-slot"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span id="safetyPillText">Ask First</span>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
           </div>
@@ -5896,19 +5918,19 @@ HTML_UI = r"""<!DOCTYPE html>
   <div id="safetyDropdown" class="dropdown-menu">
     <div class="dropdown-item" onclick="alpApp.selectSafetyMode('ask_first')">
       <div>
-        <div style="font-weight:600;">🛡️ Ask First</div>
+        <div class="icon-inline" style="font-weight:600;"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Ask First</span></div>
         <div style="font-size:11px; color:var(--text-muted);">Confirm every tool or shell command</div>
       </div>
     </div>
     <div class="dropdown-item" onclick="alpApp.selectSafetyMode('turbo')">
       <div>
-        <div style="font-weight:600;">⚡ Turbo</div>
+        <div class="icon-inline" style="font-weight:600;"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Turbo</span></div>
         <div style="font-size:11px; color:var(--text-muted);">Auto-run tools; confirm shell commands</div>
       </div>
     </div>
     <div class="dropdown-item" onclick="alpApp.selectSafetyMode('full_run')">
       <div>
-        <div style="font-weight:600;">🚀 Full Run</div>
+        <div class="icon-inline" style="font-weight:600;"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Full Run</span></div>
         <div style="font-size:11px; color:var(--text-muted);">Fully autonomous continuous agentic loop</div>
       </div>
     </div>
@@ -5916,10 +5938,10 @@ HTML_UI = r"""<!DOCTYPE html>
 
   <div id="plusDropdown" class="dropdown-menu">
     <div class="dropdown-item" onclick="alpApp.attachFile()">
-      <span>📎 Attach File / Image</span>
+      <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span>Attach File / Image</span></span>
     </div>
     <div class="dropdown-item" onclick="alpApp.newConversation()">
-      <span>✨ New Clean Chat</span>
+      <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>New Clean Chat</span></span>
     </div>
   </div>
 
@@ -5935,9 +5957,9 @@ HTML_UI = r"""<!DOCTYPE html>
 
       <!-- Tab Buttons -->
       <div class="settings-tabs">
-        <button id="tabBtnLlm" class="tab-btn active" onclick="alpApp.switchSettingsTab('llm')">🤖 LLM Connections (5)</button>
-        <button id="tabBtnMcp" class="tab-btn" onclick="alpApp.switchSettingsTab('mcp')">🔌 Active MCP Servers</button>
-        <button id="tabBtnSkills" class="tab-btn" onclick="alpApp.switchSettingsTab('skills')">🎯 Skills Manager</button>
+        <button id="tabBtnLlm" class="tab-btn active" onclick="alpApp.switchSettingsTab('llm')"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span>LLM Connections (5)</span></button>
+        <button id="tabBtnMcp" class="tab-btn" onclick="alpApp.switchSettingsTab('mcp')"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span>Active MCP Servers</span></button>
+        <button id="tabBtnSkills" class="tab-btn" onclick="alpApp.switchSettingsTab('skills')"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Skills Manager</span></button>
       </div>
 
       <div class="modal-body" id="settingsBody">
@@ -5948,7 +5970,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="setting-card-title">
               <label class="enable-toggle">
                 <input type="checkbox" id="chkGeminiEnable" onchange="alpApp.onToggleProvider('gemini', this.checked)">
-                <span>☁️ Google Gemini (Google AI Studio Free/Cloud)</span>
+                <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span>Google Gemini (Google AI Studio Free/Cloud)</span></span>
               </label>
             </div>
             <div class="form-group">
@@ -5958,7 +5980,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="form-group">
               <label>Model Selection:</label>
               <select id="selectGeminiModel" class="form-input" onchange="alpApp.onModelSelectChanged('gemini', this.value)">
-                <option value="⚡ Auto (Gemini Free-Tier Rotation)">⚡ Auto (Gemini Free-Tier Rotation)</option>
+                <option value="⚡ Auto (Gemini Free-Tier Rotation)">Auto (Gemini Free-Tier Rotation)</option>
                 <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Accurate)</option>
                 <option value="gemini-2.5-pro">gemini-2.5-pro (Reasoning &amp; Coding)</option>
                 <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra Fast)</option>
@@ -5977,7 +5999,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="setting-card-title">
               <label class="enable-toggle">
                 <input type="checkbox" id="chkGroqEnable" onchange="alpApp.onToggleProvider('groq', this.checked)">
-                <span>⚡ GroqCloud (Free Tier API)</span>
+                <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>GroqCloud (Free Tier API)</span></span>
               </label>
             </div>
             <div class="form-group">
@@ -5987,7 +6009,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="form-group">
               <label>Model Selection:</label>
               <select id="selectGroqModel" class="form-input" onchange="alpApp.onModelSelectChanged('groq', this.value)">
-                <option value="⚡ Auto (Groq Free Rotation)">⚡ Auto (Groq Free Rotation)</option>
+                <option value="⚡ Auto (Groq Free Rotation)">Auto (Groq Free Rotation)</option>
                 <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
                 <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
                 <option value="mixtral-8x7b-32768">mixtral-8x7b-32768</option>
@@ -6006,7 +6028,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="setting-card-title">
               <label class="enable-toggle">
                 <input type="checkbox" id="chkOpenRouterEnable" onchange="alpApp.onToggleProvider('openrouter', this.checked)">
-                <span>🌐 OpenRouter (Free Models API)</span>
+                <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>OpenRouter (Free Models API)</span></span>
               </label>
             </div>
             <div class="form-group">
@@ -6016,7 +6038,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="form-group">
               <label>Model Selection:</label>
               <select id="selectOpenRouterModel" class="form-input" onchange="alpApp.onModelSelectChanged('openrouter', this.value)">
-                <option value="⚡ Auto (OpenRouter :free Rotation)">⚡ Auto (OpenRouter :free Rotation)</option>
+                <option value="⚡ Auto (OpenRouter :free Rotation)">Auto (OpenRouter :free Rotation)</option>
                 <option value="google/gemma-3-27b-it:free">google/gemma-3-27b-it:free</option>
                 <option value="meta-llama/llama-3.3-70b-instruct:free">meta-llama/llama-3.3-70b-instruct:free</option>
                 <option value="qwen/qwen-2.5-72b-instruct:free">qwen/qwen-2.5-72b-instruct:free</option>
@@ -6034,7 +6056,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="setting-card-title">
               <label class="enable-toggle">
                 <input type="checkbox" id="chkCustomEnable" onchange="alpApp.onToggleProvider('custom', this.checked)">
-                <span>🛠️ Custom Paid API (OpenAI / DeepSeek / Anthropic / Qwen)</span>
+                <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>Custom Paid API (OpenAI / DeepSeek / Anthropic / Qwen)</span></span>
               </label>
             </div>
             <div class="form-group">
@@ -6060,7 +6082,7 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="setting-card-title">
               <label class="enable-toggle">
                 <input type="checkbox" id="chkLocalEnable" onchange="alpApp.onToggleProvider('local', this.checked)">
-                <span>💻 WSL Local Brain (Ollama)</span>
+                <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>WSL Local Brain (Ollama)</span></span>
               </label>
             </div>
             <div class="form-group">
@@ -6078,13 +6100,13 @@ HTML_UI = r"""<!DOCTYPE html>
         <!-- TAB 2: ACTIVE MCP SERVERS & 1-CLICK INSTALLER -->
         <div id="tabMcpView" class="tab-view" style="display:none; flex-direction:column; gap:14px;">
           <div class="setting-card">
-            <div class="setting-card-title">⚡ 1-Click FastMCP Auto-Installer &amp; Binder</div>
+            <div class="setting-card-title"><span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span>1-Click FastMCP Auto-Installer &amp; Binder</span></span></div>
             <div class="form-group">
               <label>GitHub repository URL, uvx package, or local folder:</label>
               <input type="text" id="inputMcpSource" class="form-input" value="https://github.com/netizen4-bit2/leaddirect-mcp">
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <button class="btn-primary" onclick="alpApp.installMcp()">⚡ Auto-Install &amp; Bind</button>
+              <button class="btn-primary" onclick="alpApp.installMcp()"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Auto-Install &amp; Bind</span></button>
               <span id="statusMcpInstall" style="font-size:12px; color:var(--text-muted);">Ready</span>
             </div>
           </div>
@@ -6100,8 +6122,9 @@ HTML_UI = r"""<!DOCTYPE html>
           <!-- 1-Click / Browse Skill Importer Card -->
           <div class="setting-card">
             <div class="setting-card-title">
-              <span style="font-weight:600; font-size:14px; display:flex; align-items:center; gap:6px;">
-                🎯 Add / Import Agentic Skill (`SKILL.md`)
+              <span class="icon-inline" style="font-weight:600; font-size:14px;">
+                <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>Add / Import Agentic Skill (`SKILL.md`)</span>
               </span>
             </div>
             <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
@@ -6109,7 +6132,7 @@ HTML_UI = r"""<!DOCTYPE html>
             </div>
             <div style="display:flex; gap:8px; margin-bottom:10px;">
               <input type="text" id="inputSkillSource" class="form-input" style="flex:1;" placeholder="C:\path\to\SKILL.md or https://github.com/owner/repo/raw/main/SKILL.md">
-              <button class="btn-verify" style="white-space:nowrap; padding:7px 14px;" onclick="alpApp.browseSkillFile()">📁 Browse File...</button>
+              <button class="btn-verify" style="white-space:nowrap; padding:7px 14px;" onclick="alpApp.browseSkillFile()"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Browse File...</span></button>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <button class="btn-primary" onclick="alpApp.installSkill()">+ Add Skill</button>
@@ -6155,6 +6178,29 @@ HTML_UI = r"""<!DOCTYPE html>
 
   <!-- JavaScript Client Controller -->
   <script>
+    // Neutral Outline (Unfilled) Vector Icon Set
+    const ALP_ICONS = {
+      cpu: '<svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+      monitor: '<svg class="ui-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+      cloud: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
+      zap: '<svg class="ui-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      globe: '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      sliders: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+      shield: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      play: '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
+      paperclip: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+      user: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      alp: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+      thought: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      tool: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+      terminal: '<svg class="ui-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+      layers: '<svg class="ui-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      clock: '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      hash: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>',
+      settings: '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+      check: '<svg class="ui-icon" viewBox="0 0 24 24" style="color:var(--text-primary);"><polyline points="20 6 9 17 4 12"/></svg>'
+    };
+
     // Prompt Composer Auto-Expand & Shrink Resizer
     function resizeComposer() {
       const el = document.getElementById('promptInput');
@@ -6424,23 +6470,33 @@ HTML_UI = r"""<!DOCTYPE html>
         const pDisplay = pNames[activeP] || activeP;
 
         let brainPill = '';
+        let providerIcon = ALP_ICONS.cpu;
         if (activeP === 'local') {
           const meta = (st.local_models_meta || {})[activeM] || {};
           const sizeGb = meta.size_gb ? ` (${meta.size_gb} GB)` : '';
-          brainPill = `💻 Local: ${activeM || 'Ollama'}${sizeGb}`;
+          brainPill = `Local: ${activeM || 'Ollama'}${sizeGb}`;
+          providerIcon = ALP_ICONS.monitor;
         } else if (activeP === 'gemini') {
-          brainPill = '☁️ Google Gemini';
+          brainPill = 'Google Gemini';
+          providerIcon = ALP_ICONS.cloud;
         } else if (activeP === 'groq') {
-          brainPill = '⚡ GroqCloud';
+          brainPill = 'GroqCloud';
+          providerIcon = ALP_ICONS.zap;
         } else if (activeP === 'openrouter') {
-          brainPill = '🌐 OpenRouter';
+          brainPill = 'OpenRouter';
+          providerIcon = ALP_ICONS.globe;
         } else if (activeP === 'custom') {
           const custM = st.all_providers?.custom?.selected_model || st.all_providers?.custom?.current_model || 'Custom';
-          brainPill = `💼 Custom: ${custM}`;
+          brainPill = `Custom: ${custM}`;
+          providerIcon = ALP_ICONS.sliders;
         } else {
           brainPill = pDisplay;
         }
 
+        const topBrainIconEl = document.getElementById('topBrainIcon');
+        if (topBrainIconEl) topBrainIconEl.innerHTML = providerIcon;
+        const modelPillIconEl = document.getElementById('modelPillIcon');
+        if (modelPillIconEl) modelPillIconEl.innerHTML = providerIcon;
         document.getElementById('topBrainText').innerText = pDisplay;
         document.getElementById('modelPillText').innerText = brainPill;
 
@@ -6451,11 +6507,18 @@ HTML_UI = r"""<!DOCTYPE html>
         // 5. Safety Mode Pill
         const safetyMode = st.execution_mode || 'ask_first';
         const safetyLabels = {
-          ask_first: '🛡️ Ask First',
-          turbo: '⚡ Turbo',
-          full_run: '🚀 Full Run'
+          ask_first: 'Ask First',
+          turbo: 'Turbo',
+          full_run: 'Full Run'
         };
-        document.getElementById('safetyPillText').innerText = safetyLabels[safetyMode] || '🛡️ Ask First';
+        const safetyIcons = {
+          ask_first: ALP_ICONS.shield,
+          turbo: ALP_ICONS.zap,
+          full_run: ALP_ICONS.play
+        };
+        const safetyIconEl = document.getElementById('safetyPillIcon');
+        if (safetyIconEl) safetyIconEl.innerHTML = safetyIcons[safetyMode] || ALP_ICONS.shield;
+        document.getElementById('safetyPillText').innerText = safetyLabels[safetyMode] || 'Ask First';
 
         // 6. Action Button (Send vs Stop)
         const btnAction = document.getElementById('btnAction');
@@ -6464,7 +6527,7 @@ HTML_UI = r"""<!DOCTYPE html>
           btnAction.className = 'action-btn stop-mode';
           btnAction.title = 'Stop Execution';
           iconSpan.innerHTML = `
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="4" width="16" height="16" rx="2"/>
             </svg>
           `;
@@ -6485,7 +6548,7 @@ HTML_UI = r"""<!DOCTYPE html>
           const chip = document.createElement('div');
           chip.className = 'att-chip';
           chip.innerHTML = `
-            <span>📎 ${escapeHtml(fname)}</span>
+            <span class="icon-inline">${ALP_ICONS.paperclip}<span>${escapeHtml(fname)}</span></span>
             <span class="att-chip-del" onclick="window.pywebview.api.remove_attachment(${idx})">✕</span>
           `;
           attContainer.appendChild(chip);
@@ -6531,7 +6594,7 @@ HTML_UI = r"""<!DOCTYPE html>
 
           if (m.role === 'user') {
             group.innerHTML = `
-              <div class="msg-header user">👤 You</div>
+              <div class="msg-header user">${ALP_ICONS.user}<span>You</span></div>
               <div class="msg-content">${formatMarkdown(m.text)}</div>
             `;
           } else if (m.role === 'model') {
@@ -6542,7 +6605,7 @@ HTML_UI = r"""<!DOCTYPE html>
               bodyHtml += `
                 <div class="thought-card" onclick="this.classList.toggle('expanded')">
                   <div class="thought-header">
-                    <span>💭 Thought process...</span>
+                    <span class="icon-inline">${ALP_ICONS.thought}<span>Thought process...</span></span>
                     <span style="font-size:10px; margin-left:auto;">click to toggle</span>
                   </div>
                   <div class="thought-body" style="display:none;">${escapeHtml(thinkPart)}</div>
@@ -6555,11 +6618,11 @@ HTML_UI = r"""<!DOCTYPE html>
 
             let metricsHtml = '';
             if (m.metrics) {
-              metricsHtml = `<div class="metrics-line">[⏱ ${m.metrics.duration}s • 🪙 ${m.metrics.total_tokens} tokens (${m.metrics.gen_tokens} gen ${m.metrics.speed})]</div>`;
+              metricsHtml = `<div class="metrics-line">[${ALP_ICONS.clock}<span>${m.metrics.duration}s</span><span>•</span>${ALP_ICONS.hash}<span>${m.metrics.total_tokens} tokens (${m.metrics.gen_tokens} gen ${m.metrics.speed})</span>]</div>`;
             }
 
             group.innerHTML = `
-              <div class="msg-header alp">🏹 ALP</div>
+              <div class="msg-header alp">${ALP_ICONS.alp}<span>ALP</span></div>
               <div class="msg-content">${bodyHtml}</div>
               ${metricsHtml}
             `;
@@ -6568,7 +6631,7 @@ HTML_UI = r"""<!DOCTYPE html>
             group.innerHTML = `
               <div class="tool-result-card" onclick="this.classList.toggle('expanded')">
                 <div class="tool-hdr-line">
-                  <span>⚡ Tool Executed: ${escapeHtml(tm.tool_name)} (${escapeHtml(tm.arg_summary)}) — ${tm.elapsed}s</span>
+                  <span class="icon-inline">${ALP_ICONS.tool}<span>Tool Executed: ${escapeHtml(tm.tool_name)} (${escapeHtml(tm.arg_summary)}) — ${tm.elapsed}s</span></span>
                   <span class="btn-toggle-raw" style="color:var(--brand-orange); font-size:11px;">[Toggle Raw Output]</span>
                 </div>
                 <div class="tool-raw-payload">${escapeHtml(tm.raw_output)}</div>
@@ -6578,7 +6641,7 @@ HTML_UI = r"""<!DOCTYPE html>
             group.innerHTML = `
               <div class="tool-result-card" onclick="this.classList.toggle('expanded')">
                 <div class="tool-hdr-line">
-                  <span>💻 Command Executed</span>
+                  <span class="icon-inline">${ALP_ICONS.terminal}<span>Command Executed</span></span>
                 </div>
                 <div class="tool-raw-payload" style="display:block;">${escapeHtml(m.text)}</div>
               </div>
@@ -6597,7 +6660,7 @@ HTML_UI = r"""<!DOCTYPE html>
         const group = document.createElement('div');
         group.className = 'msg-group';
         group.innerHTML = `
-          <div class="msg-header alp">🏹 ALP</div>
+          <div class="msg-header alp">${ALP_ICONS.alp}<span>ALP</span></div>
           <div class="msg-content current-stream">
             <div class="thought-stream-slot"></div>
             <div class="text-stream-slot" style="white-space:pre-wrap;"></div>
@@ -6628,7 +6691,7 @@ HTML_UI = r"""<!DOCTYPE html>
         if (!this.currentStreamThought.querySelector('.thought-card')) {
           const box = document.createElement('div');
           box.className = 'thought-card';
-          box.innerHTML = `<div class="thought-header"><span>💭 Thought process...</span></div>`;
+          box.innerHTML = `<div class="thought-header"><span class="icon-inline">${ALP_ICONS.thought}<span>Thought process...</span></span></div>`;
           this.currentStreamThought.appendChild(box);
         }
       }
@@ -6779,13 +6842,13 @@ HTML_UI = r"""<!DOCTYPE html>
                 item.className = 'dropdown-item' + (isSelected ? ' active' : '');
                 item.innerHTML = `
                   <div style="display:flex; align-items:center; gap:8px;">
-                    <span>💻</span>
+                    <span class="icon-slot">${ALP_ICONS.monitor}</span>
                     <div>
                       <div style="font-weight:600;">WSL Local Brain</div>
                       <div style="font-size:11px; color:var(--text-muted);">No local models detected</div>
                     </div>
                   </div>
-                  ${isSelected ? '<span style="color:var(--brand-orange); font-weight:700;">✓</span>' : ''}
+                  ${isSelected ? `<span class="icon-slot">${ALP_ICONS.check}</span>` : ''}
                 `;
                 item.onclick = () => {
                   this.selectModel('local', null);
@@ -6801,13 +6864,13 @@ HTML_UI = r"""<!DOCTYPE html>
                   item.className = 'dropdown-item' + (isSelected ? ' active' : '');
                   item.innerHTML = `
                     <div style="display:flex; align-items:center; gap:8px;">
-                      <span>💻</span>
+                      <span class="icon-slot">${ALP_ICONS.monitor}</span>
                       <div>
                         <div style="font-weight:600;">${escapeHtml(m)}${sizeGb}</div>
                         <div style="font-size:11px; color:var(--text-muted);">WSL Local Brain</div>
                       </div>
                     </div>
-                    ${isSelected ? '<span style="color:var(--brand-orange); font-weight:700;">✓</span>' : ''}
+                    ${isSelected ? `<span class="icon-slot">${ALP_ICONS.check}</span>` : ''}
                   `;
                   item.onclick = () => {
                     this.selectModel('local', m);
@@ -6821,13 +6884,13 @@ HTML_UI = r"""<!DOCTYPE html>
               const item = document.createElement('div');
               const isSelected = (p.key === activeP);
               
-              let icon = '☁️';
+              let icon = ALP_ICONS.cloud;
               let subtitle = 'Autonomous Cloud Brain';
-              if (p.key === 'gemini') { icon = '☁️'; subtitle = 'Google Gemini'; }
-              else if (p.key === 'groq') { icon = '⚡'; subtitle = 'GroqCloud'; }
-              else if (p.key === 'openrouter') { icon = '🌐'; subtitle = 'OpenRouter'; }
+              if (p.key === 'gemini') { icon = ALP_ICONS.cloud; subtitle = 'Google Gemini'; }
+              else if (p.key === 'groq') { icon = ALP_ICONS.zap; subtitle = 'GroqCloud'; }
+              else if (p.key === 'openrouter') { icon = ALP_ICONS.globe; subtitle = 'OpenRouter'; }
               else if (p.key === 'custom') {
-                icon = '💼';
+                icon = ALP_ICONS.sliders;
                 const custM = this.state.all_providers?.custom?.selected_model || this.state.all_providers?.custom?.current_model || 'Custom Model';
                 subtitle = `Custom Model: ${custM}`;
               }
@@ -6835,13 +6898,13 @@ HTML_UI = r"""<!DOCTYPE html>
               item.className = 'dropdown-item' + (isSelected ? ' active' : '');
               item.innerHTML = `
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <span>${icon}</span>
+                  <span class="icon-slot">${icon}</span>
                   <div>
                     <div style="font-weight:600;">${escapeHtml(p.name)}</div>
                     <div style="font-size:11px; color:var(--text-muted);">${subtitle}</div>
                   </div>
                 </div>
-                ${isSelected ? '<span style="color:var(--brand-orange); font-weight:700;">✓</span>' : ''}
+                ${isSelected ? `<span class="icon-slot">${ALP_ICONS.check}</span>` : ''}
               `;
               item.onclick = () => {
                 this.selectModel(p.key, '⚡ Auto');
@@ -6859,7 +6922,7 @@ HTML_UI = r"""<!DOCTYPE html>
           manageItem.className = 'dropdown-item';
           manageItem.style.color = 'var(--text-muted)';
           manageItem.style.fontSize = '12px';
-          manageItem.innerHTML = '<span>⚙️ Manage AI Connections in Settings...</span>';
+          manageItem.innerHTML = `<span class="icon-inline">${ALP_ICONS.settings}<span>Manage AI Connections in Settings...</span></span>`;
           manageItem.onclick = () => {
             this.openSettings();
             dd.classList.remove('open');
@@ -7050,7 +7113,7 @@ HTML_UI = r"""<!DOCTYPE html>
                 <div class="skill-card" style="background:#FAFAFA; border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; margin-top:4px;">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="display:flex; align-items:center; gap:8px;">
-                      <span style="font-weight:600; font-size:13px; color:var(--text-primary);">⚡ ${escapeHtml(tName)}</span>
+                      <span class="icon-inline" style="font-weight:600; font-size:13px; color:var(--text-primary);">${ALP_ICONS.tool}<span>${escapeHtml(tName)}</span></span>
                       <label class="enable-toggle" style="font-size:12px; color:var(--text-secondary);">
                         <input type="checkbox" ${isEn ? 'checked' : ''} onchange="alpApp.toggleMcpTool('${escapeHtml(tName)}', this.checked)">
                         <span>${isEn ? 'Active' : 'Disabled'}</span>
@@ -7129,7 +7192,7 @@ HTML_UI = r"""<!DOCTYPE html>
           card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-weight:600; font-size:13.5px;">🎯 ${escapeHtml(sk.name || sk.id)}</span>
+                <span class="icon-inline" style="font-weight:600; font-size:13.5px;">${ALP_ICONS.layers}<span>${escapeHtml(sk.name || sk.id)}</span></span>
                 <label class="enable-toggle" style="font-size:12px; color:var(--text-secondary);">
                   <input type="checkbox" ${isEn ? 'checked' : ''} onchange="alpApp.toggleSkill('${escapeHtml(sk.id)}', this.checked)">
                   <span>${isEn ? 'Active' : 'Disabled'}</span>
@@ -7275,7 +7338,7 @@ HTML_UI = r"""<!DOCTYPE html>
             card.innerHTML = `
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <span style="font-weight:600; font-size:13px; color:var(--text-primary);">⚡ ${escapeHtml(t.name)}</span>
+                  <span class="icon-inline" style="font-weight:600; font-size:13px; color:var(--text-primary);">${ALP_ICONS.tool}<span>${escapeHtml(t.name)}</span></span>
                   <label class="enable-toggle" style="font-size:12px; color:var(--text-secondary);">
                     <input type="checkbox" ${isEn ? 'checked' : ''} onchange="alpApp.toggleMcpTool('${escapeHtml(t.name)}', this.checked)">
                     <span>${isEn ? 'Active' : 'Disabled'}</span>
@@ -7306,7 +7369,7 @@ HTML_UI = r"""<!DOCTYPE html>
             const en = s.enabled !== false;
             card.innerHTML = `
               <div class="setting-card-title">
-                <span>🎯 ${escapeHtml(s.name || s.id)}</span>
+                <span class="icon-inline">${ALP_ICONS.layers}<span>${escapeHtml(s.name || s.id)}</span></span>
                 <input type="checkbox" ${en ? 'checked' : ''} onchange="window.pywebview.api.toggle_skill('${escapeHtml(s.id)}', this.checked)">
               </div>
               <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(s.description || '')}</div>
@@ -7522,7 +7585,7 @@ HTML_UI = r"""<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
+""".replace("__ALP_ICON_B64__", ALP_ICON_B64)
 
 class AlpJsApi:
     """Python-to-JavaScript bridge for pywebview.
@@ -8549,7 +8612,7 @@ if exist "%CURRENT_EXE%" (
             elif active_provider == "local":
                 raw_local_model = self._llm_mgr.local_client.current_model or "alp-brain:latest"
                 clean_model = clean_local_model_name(raw_local_model) or "alp-brain:latest"
-                self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog('⏳ Local Brain ({clean_model}) is thinking...');")
+                self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog('[Local Brain ({clean_model}) is thinking...]');")
 
                 compact_system_prompt = system_prompt
 
@@ -8746,10 +8809,10 @@ if exist "%CURRENT_EXE%" (
 
         except ProviderQuotaExhaustedError as pqe:
             p_name = pqe.provider_name or active_provider.title()
-            msg = f"⚠️ [Limit Reached] Quota on {p_name} is exhausted: {pqe.detail}."
+            msg = f"[Limit Reached] Quota on {p_name} is exhausted: {pqe.detail}."
             self._eval_js(f"if (window.alpApp) alpApp.appendErrorLog({json.dumps(msg)});")
             chat_err_msg = (
-                f"⚠️ **[Rate Limit / Quota Reached on {p_name}]**\n"
+                f"**[Rate Limit / Quota Reached on {p_name}]**\n"
                 f"{pqe.detail}\n\n"
                 f"Please wait 30–60 seconds or switch to another enabled AI brain in the bottom selector menu to continue."
             )
@@ -8822,7 +8885,7 @@ if exist "%CURRENT_EXE%" (
                 if not output.strip():
                     output = "[Command exited with code 0]"
                 tokens_est = max(1, len(output.split()) * 4 // 3)
-                result_text = f"[Command Result (Exit {proc.returncode}, ⏱ {act_elapsed:.2f}s • ~{tokens_est} tokens)]:\n{output}"
+                result_text = f"[Command Result (Exit {proc.returncode}, {act_elapsed:.2f}s • ~{tokens_est} tokens)]:\n{output}"
                 cmd_meta = {
                     "tool_name": f"cmd: {cmd[:40]}",
                     "arg_summary": f"exit {proc.returncode}",
@@ -8837,11 +8900,11 @@ if exist "%CURRENT_EXE%" (
                     except Exception:
                         pass
                 act_elapsed = time.time() - act_start
-                result_text = f"[Command timed out after 120s (⏱ {act_elapsed:.2f}s)]"
+                result_text = f"[Command timed out after 120s ({act_elapsed:.2f}s)]"
                 self._conv_mgr.add_message("cmd", result_text)
             except Exception as e:
                 act_elapsed = time.time() - act_start
-                result_text = f"[Command Failed (⏱ {act_elapsed:.2f}s)]: {e}"
+                result_text = f"[Command Failed ({act_elapsed:.2f}s)]: {e}"
                 self._conv_mgr.add_message("cmd", result_text)
             finally:
                 self._active_proc = None
@@ -8867,7 +8930,7 @@ if exist "%CURRENT_EXE%" (
                 compressed_output = compress_mcp_tool_output(tool_name, output)
                 act_elapsed = time.time() - act_start
                 tokens_est = max(1, len(compressed_output.split()) * 4 // 3)
-                result_text = f"[MCP Tool '{tool_name}' Result (⏱ {act_elapsed:.2f}s • ~{tokens_est} tokens)]:\n{compressed_output}"
+                result_text = f"[MCP Tool '{tool_name}' Result ({act_elapsed:.2f}s • ~{tokens_est} tokens)]:\n{compressed_output}"
                 tool_meta = {
                     "tool_name": tool_name,
                     "arg_summary": arg_summary,
@@ -8883,7 +8946,7 @@ if exist "%CURRENT_EXE%" (
             except Exception as e:
                 is_failed = True
                 act_elapsed = time.time() - act_start
-                result_text = f"[MCP Tool '{tool_name}' Failed (⏱ {act_elapsed:.2f}s)]: {e}\n[System Guidance: Tool '{tool_name}' encountered an error. Check parameter values or call an alternative tool. Do NOT assume tools are missing from the system.]"
+                result_text = f"[MCP Tool '{tool_name}' Failed ({act_elapsed:.2f}s)]: {e}\n[System Guidance: Tool '{tool_name}' encountered an error. Check parameter values or call an alternative tool. Do NOT assume tools are missing from the system.]"
                 self._conv_mgr.add_message("tool", result_text)
 
             args_str = json.dumps(arguments, sort_keys=True) if isinstance(arguments, dict) else str(arguments)
@@ -9051,7 +9114,7 @@ def main():
 
     win.events.loaded += on_loaded
     win.events.closing += on_closing
-    webview.start(debug=False)
+    webview.start(debug=False, icon=str(ico_path) if ico_path.exists() else None)
 
 
 if __name__ == "__main__":

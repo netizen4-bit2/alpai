@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Web_Sitesi-Canl%C4%B1_Sayfa-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Web Sitesi"></a>
-  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.8-orange.svg?style=for-the-badge" alt="Sürüm"></a>
+  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.9-orange.svg?style=for-the-badge" alt="Sürüm"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg?style=for-the-badge" alt="Lisans"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Destekle-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
   <a href="https://www.patreon.com/netizen4_bit"><img src="https://img.shields.io/badge/Patreon-Destek-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
@@ -32,7 +32,7 @@
 
 ## Güncel Sürümü İndir
 
-🔗 **[En son Windows ve macOS kurulum dosyalarını indirin (v1.8)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.8)**
+🔗 **[En son Windows ve macOS kurulum dosyalarını indirin (v1.9)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**
 
 ---
 
@@ -156,12 +156,12 @@ python alp.py
 ### 📦 Seçenek 2: Derlenmiş Hazır Kurulum Paketleri
 
 ### Windows (`.exe` Kurulum Sihirbazı)
-1. **[Sürüm v1.8](https://github.com/netizen4-bit2/alpai/releases/tag/v1.8)** sayfasından **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Setup_Win64.exe)** dosyasını indirin.
+1. **[Sürüm v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)** sayfasından **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Setup_Win64.exe)** dosyasını indirin.
 2. Kurulum sihirbazını çalıştırarak kurulumu tamamlayın (Masaüstü ve Başlat Menüsü kısayolları otomatik oluşturulur).
 3. *(Yerel Model Kullanımı İçin - İsteğe Bağlı)* [Ollama](https://ollama.com/)'nın Windows üzerinde veya WSL içinde açık olduğundan emin olun (`ollama serve`).
 
 ### macOS (`.dmg` Disk İmajı)
-1. **[Sürüm v1.8](https://github.com/netizen4-bit2/alpai/releases/tag/v1.8)** sayfasından **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.8/ALP_Mac_Installer.dmg)** dosyasını indirin.
+1. **[Sürüm v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)** sayfasından **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Mac_Installer.dmg)** dosyasını indirin.
 2. İndirilen `.dmg` dosyasını açın ve **ALP Terminal** (`ALP_Terminal_Mac.app`) simgesini **Applications (Uygulamalar)** klasörüne sürükleyin.
 3. **İlk Çalıştırma ve Apple Gatekeeper Onayı:**
    ALP Terminal, Apple'ın yıllık ücretli ticari geliştirici sertifikasına tabi olmayan bağımsız bir açık kaynak projesi olarak derlendiği için macOS Gatekeeper ilk açılışta *"ALP_Terminal_Mac kötü amaçlı yazılımlara karşı kontrol edilemediği için açılamıyor"* uyarısı verebilir. Bu onay **yalnızca ilk çalıştırmada bir defaya mahsus** aşağıdaki pratik yöntemlerden biriyle verilir:
