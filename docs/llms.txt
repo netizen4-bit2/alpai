@@ -3,7 +3,7 @@
 > Free, open-source, zero-telemetry desktop AI agent terminal and FastMCP client for Windows, macOS, and Linux. Run offline Ollama models or BYOK cloud APIs (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.
 
 ## Core Pages
-- [Home](https://netizen4-bit2.github.io/alpai/): Overview, features, supported models, and Windows/macOS v1.8 installers.
+- [Home](https://netizen4-bit2.github.io/alpai/): Overview, features, supported models, and Windows/macOS v1.9 installers.
 - [Blog](https://netizen4-bit2.github.io/alpai/blog/): Engineering guides on local AI agents, FastMCP, and privacy-first automation.
 - [Sponsor & Funding](https://netizen4-bit2.github.io/alpai/sponsor.html): Community sponsorship via Open Collective (`alpai`) and Patreon (`netizen4_bit`), configured in `.github/FUNDING.yml` (https://github.com/netizen4-bit2/alpai/blob/main/.github/FUNDING.yml).
 
