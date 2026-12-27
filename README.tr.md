@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Web_Sitesi-Canl%C4%B1_Sayfa-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Web Sitesi"></a>
-  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.9-orange.svg?style=for-the-badge" alt="Sürüm"></a>
+  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v1.9.5-18181B.svg?style=for-the-badge" alt="Sürüm"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg?style=for-the-badge" alt="Lisans"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Destekle-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
   <a href="https://www.patreon.com/netizen4_bit"><img src="https://img.shields.io/badge/Patreon-Destek-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
@@ -32,7 +32,7 @@
 
 ## Güncel Sürümü İndir
 
-🔗 **[En son Windows ve macOS kurulum dosyalarını indirin (v1.9)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**
+🔗 **[En son Windows, macOS, Ubuntu Linux GUI ve WSL Terminal kurulum dosyalarını indirin (v1.9.5)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**
 
 ---
 
@@ -61,7 +61,7 @@ Mevcut otonom ajan platformlarının çoğu (Hermes, OpenClaw vb.) kullanıcıla
 | :--- | :--- | :--- |
 | **Telemetri ve Takip** | ❌ İstemler (prompt) ve kullanıcı hareketleri kaydedilir | ✅ **Sıfır telemetri.** Tamamen gizli, izole ortama uygun. |
 | **Sistem Yükü** | ❌ Ağır Docker imajları / 500 MB+ Electron uygulamaları | ✅ **Hafif kurulum dosyası (< 25 MB)** |
-| **Kurulum Modeli** | ❌ docker-compose, port yönlendirme, karmaşık ayarlar | ✅ **Standart hazır kurulum (`.exe` / `.dmg`)** |
+| **Kurulum Modeli** | ❌ docker-compose, port yönlendirme, karmaşık ayarlar | ✅ **Standart kurulum paketleri (`.exe`, `.dmg`, Ubuntu `.deb`, WSL `.deb`)** |
 | **Araç Protokolü** | ⚠️ Özel kütüphaneler veya kısıtlı ortamlar | ✅ **Evrensel Model Context Protocol (FastMCP)** |
 | **Yerel Model Performansı** | ⚠️ Uzun sohbet geçmişinde CPU kilitlenmesi | ✅ **Ollama / WSL için kayan bağlam penceresi optimizasyonu** |
 | **Dosya Entegrasyonu** | ❌ Konteyner içine dosya bağlama (mount) zorluğu | ✅ **Doğrudan yerel belge işleme (.pdf, .docx, .csv, .txt)** |
@@ -148,20 +148,21 @@ ALP Terminal derlenmiş standart kurulum dosyalarıyla dağıtılır. Python, Gi
 git clone https://github.com/netizen4-bit2/alpai.git
 cd alpai
 pip install -r requirements.txt
-python alp.py
+python alp.py        # Masaüstü Arayüzü (GUI)
+python alp.py --tui  # Terminal Arayüzü (WSL / SSH / Linux için oterm tarzı TUI)
 ```
 
 ---
 
-### 📦 Seçenek 2: Derlenmiş Hazır Kurulum Paketleri
+### 📦 Seçenek 2: Derlenmiş Endüstri Standardı Kurulum Paketleri (v1.9.5)
 
 ### Windows (`.exe` Kurulum Sihirbazı)
-1. **[Sürüm v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)** sayfasından **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Setup_Win64.exe)** dosyasını indirin.
-2. Kurulum sihirbazını çalıştırarak kurulumu tamamlayın (Masaüstü ve Başlat Menüsü kısayolları otomatik oluşturulur).
+1. **[Sürüm v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)** sayfasından **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Setup_Win64.exe)** dosyasını indirin.
+2. Inno Setup kurulum sihirbazını çalıştırarak kurulumu tamamlayın (Turkuaz Göktürk `𐰀` simgeli Masaüstü ve Başlat Menüsü kısayolları otomatik oluşturulur).
 3. *(Yerel Model Kullanımı İçin - İsteğe Bağlı)* [Ollama](https://ollama.com/)'nın Windows üzerinde veya WSL içinde açık olduğundan emin olun (`ollama serve`).
 
 ### macOS (`.dmg` Disk İmajı)
-1. **[Sürüm v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)** sayfasından **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Mac_Installer.dmg)** dosyasını indirin.
+1. **[Sürüm v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)** sayfasından **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Mac_Installer.dmg)** dosyasını indirin.
 2. İndirilen `.dmg` dosyasını açın ve **ALP Terminal** (`ALP_Terminal_Mac.app`) simgesini **Applications (Uygulamalar)** klasörüne sürükleyin.
 3. **İlk Çalıştırma ve Apple Gatekeeper Onayı:**
    ALP Terminal, Apple'ın yıllık ücretli ticari geliştirici sertifikasına tabi olmayan bağımsız bir açık kaynak projesi olarak derlendiği için macOS Gatekeeper ilk açılışta *"ALP_Terminal_Mac kötü amaçlı yazılımlara karşı kontrol edilemediği için açılamıyor"* uyarısı verebilir. Bu onay **yalnızca ilk çalıştırmada bir defaya mahsus** aşağıdaki pratik yöntemlerden biriyle verilir:
@@ -172,6 +173,41 @@ python alp.py
      xattr -cr /Applications/ALP_Terminal_Mac.app
      ```
    *İlk onayın ardından ALP Terminal sonraki tüm açılışlarda standart bir şekilde çift tıklanarak doğrudan çalışacaktır.*
+
+### Ubuntu / Debian Linux Masaüstü Arayüzü (`.deb` Paketi — `alp-gui`)
+Windows ve macOS sürümleriyle **birebir aynı masaüstü arayüzünü** sunar (yerel GTK/WebKit2GTK motoru, uygulama menüsü kısayolu ve dahili `alp` terminal arayüzü):
+1. **[Sürüm v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)** sayfasından **[`ALP_Terminal_Ubuntu_GUI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_Ubuntu_GUI.deb)** dosyasını indirin.
+2. `apt` ile kurun (gerekli GTK/WebKit2GTK kütüphanelerini otomatik kurar):
+   ```bash
+   sudo apt update
+   sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb
+   ```
+3. Ubuntu Uygulamalar menüsünden **ALP Terminal**'i açın veya terminalden çalıştırın:
+   ```bash
+   alp-gui   # Tam Masaüstü Arayüzünü (GUI) açar
+   alp       # oterm tarzı Terminal Arayüzünü (TUI) açar
+   ```
+
+### WSL, Linux Sanal Makineleri ve Sunucular (`.deb` Paketi — `alp` TUI)
+`pywebview`, GTK veya X11/Wayland gerektirmeyen, **`oterm` tarzı hafif etkileşimli terminal sürümü**. ALP'nin **tüm yeteneklerine %100 sahiptir**: 5 yapay zeka sağlayıcısı (yerel WSL Ollama, Gemini, Groq, OpenRouter, Özel API), Lazy-Start FastMCP araçları ve tek tıkla kurucu, Ajan Yetenekleri (`SKILL.md`), 4 Sütunlu Kantitatif Analiz Motoru, Güvenlik Kapısı (`Ask First` / `Turbo` / `Full Run`) ve yerel belge ekleme (`.pdf`, `.docx`, `.csv`).
+1. **WSL (Ubuntu/Debian)** veya Linux sanal makine terminalinde **[`ALP_Terminal_WSL_CLI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb)** paketini indirip kurun:
+   ```bash
+   wget https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb
+   sudo apt install ./ALP_Terminal_WSL_CLI.deb
+   ```
+2. WSL veya SSH terminalinizden doğrudan başlatın:
+   ```bash
+   alp
+   ```
+3. **Hızlı TUI Kısayolları ve Slash Komutları:**
+   - `Ctrl+M` / `/model` — Yerel WSL Ollama modelleri ve bulut API'leri arasında geçiş yapın
+   - `Ctrl+G` / `/mode` — Güvenlik Kapısı modunu değiştirin (`ask_first`, `turbo`, `full_run`)
+   - `Ctrl+S` / `/settings` — 5 LLM API anahtarı, Tek Tıkla FastMCP Kurucu ve Yetenek Yöneticisi
+   - `Ctrl+T` / `/tools` — Kayıtlı MCP araçlarını inceleyin ve açıp kapatın
+   - `Ctrl+K` / `/skills` — Yüklü `SKILL.md` yeteneklerini yönetin
+   - `Ctrl+A` / `/attach <dosya_yolu>` — Yerel PDF/DOCX/CSV/kod dosyaları ekleyin
+   - `Ctrl+B` — Sohbet kenar çubuğunu aç/kapat • `Ctrl+N` — Yeni sohbet • `Ctrl+X` — Durdur • `Ctrl+Q` — Çıkış
+   - Tüm ayarlar, sohbetler, MCP sunucuları ve yetenekler yerel `~/.alp_terminal/` klasöründe güvenle saklanır.
 
 ---
 

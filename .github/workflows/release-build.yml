@@ -12,7 +12,7 @@ permissions:
 jobs:
   build-mac:
     name: Build macOS Application
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -109,5 +109,32 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           files: dist/ALP_Setup_Win64.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-linux:
+    name: Build Ubuntu GUI & WSL Linux .deb Packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build Ubuntu GUI and WSL CLI .deb Packages
+        run: |
+          chmod +x packaging/build_linux_debs.sh
+          bash packaging/build_linux_debs.sh "${GITHUB_REF_NAME#v}"
+
+      - name: Upload Linux .deb Packages to Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: |
+            dist/ALP_Terminal_Ubuntu_GUI.deb
+            dist/ALP_Terminal_WSL_CLI.deb
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

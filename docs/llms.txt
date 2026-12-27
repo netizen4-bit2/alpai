@@ -1,9 +1,14 @@
 # ALP Terminal (alpai)
 
-> Free, open-source, zero-telemetry desktop AI agent terminal and FastMCP client for Windows, macOS, and Linux. Run offline Ollama models or BYOK cloud APIs (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.
+> Free, open-source, zero-telemetry AI agent desktop app & FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu/Debian Linux GUI (.deb), and headless WSL / Linux VM Terminal (oterm-style .deb TUI). Run offline Ollama models or BYOK cloud APIs (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.
 
-## Core Pages
-- [Home](https://netizen4-bit2.github.io/alpai/): Overview, features, supported models, and Windows/macOS v1.9 installers.
+## Core Pages & v1.9.5 Installers
+- [Home](https://netizen4-bit2.github.io/alpai/): Overview, features, supported models, and v1.9.5 installers for Windows, macOS, Ubuntu Linux GUI, and WSL CLI.
+- [Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5):
+  - Windows 64-bit Inno Setup Wizard: `ALP_Setup_Win64.exe`
+  - macOS Native Disk Image: `ALP_Mac_Installer.dmg`
+  - Ubuntu / Debian Desktop GUI (`alp-gui` + `alp` TUI): `ALP_Terminal_Ubuntu_GUI.deb` (`sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb`)
+  - Headless WSL / Linux VM / SSH Terminal (`oterm`-style `alp` TUI, zero pywebview/GTK): `ALP_Terminal_WSL_CLI.deb` (`sudo apt install ./ALP_Terminal_WSL_CLI.deb && alp`)
 - [Blog](https://netizen4-bit2.github.io/alpai/blog/): Engineering guides on local AI agents, FastMCP, and privacy-first automation.
 - [Sponsor & Funding](https://netizen4-bit2.github.io/alpai/sponsor.html): Community sponsorship via Open Collective (`alpai`) and Patreon (`netizen4_bit`), configured in `.github/FUNDING.yml` (https://github.com/netizen4-bit2/alpai/blob/main/.github/FUNDING.yml).
 

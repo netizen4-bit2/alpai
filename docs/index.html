@@ -6,9 +6,9 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
-  <title>ALP Terminal — Open-Source Local AI Agent Desktop App &amp; FastMCP Client</title>
-  <meta name="description" content="Free, open-source, zero-telemetry desktop AI agent terminal &amp; FastMCP client for Windows, macOS, and Linux. Run Ollama 100% offline or BYOK (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools: LeadDirect, ScholarDirect, and JobsDirect.">
-  <meta name="keywords" content="ALP Terminal, MCP client, FastMCP, Model Context Protocol, local AI desktop app, Ollama GUI, Claude Desktop alternative, ChatGPT alternative, open-source AI agent, zero telemetry, sovereign AI, LeadDirect MCP, ScholarDirect MCP, JobsDirect MCP, DeepSeek, Gemini, Groq">
+  <title>ALP Terminal — Open-Source Local AI Agent for Windows, macOS, Ubuntu Linux &amp; WSL</title>
+  <meta name="description" content="Free, open-source, zero-telemetry AI agent &amp; FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu Linux GUI (.deb), and headless WSL / Linux VM Terminal (oterm-style TUI). Run Ollama 100% offline or BYOK (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.">
+  <meta name="keywords" content="ALP Terminal, MCP client, FastMCP, Model Context Protocol, local AI desktop app, Ollama GUI, oterm alternative, WSL AI agent, Ubuntu .deb AI app, Linux FastMCP client, Claude Desktop alternative, ChatGPT alternative, open-source AI agent, zero telemetry, sovereign AI, LeadDirect MCP, ScholarDirect MCP, JobsDirect MCP, DeepSeek, Gemini, Groq">
   <meta name="author" content="netizen4-bit2">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://netizen4-bit2.github.io/alpai/">
@@ -16,17 +16,17 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://netizen4-bit2.github.io/alpai/">
-  <meta property="og:title" content="ALP Terminal — Open-Source Local AI Agent Desktop App &amp; FastMCP Client">
-  <meta property="og:description" content="Own your AI workflow. Zero-telemetry desktop app connecting local Ollama &amp; BYOK cloud LLMs to FastMCP tools (LeadDirect, ScholarDirect, JobsDirect) with 1-click install.">
+  <meta property="og:title" content="ALP Terminal — Local AI Agent &amp; FastMCP Client for Windows, macOS, Ubuntu &amp; WSL">
+  <meta property="og:description" content="Own your AI workflow. Zero-telemetry Desktop GUI (.exe, .dmg, Ubuntu .deb) and oterm-style WSL/Linux Terminal CLI (.deb) connecting local Ollama &amp; BYOK cloud LLMs to FastMCP tools.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ALP Terminal — Sovereign Local AI Agent &amp; FastMCP Desktop Client">
-  <meta name="twitter:description" content="Open-source Claude Desktop &amp; ChatGPT alternative. 100% offline Ollama + BYOK cloud LLMs + 1-click FastMCP installer. Windows, macOS, Linux.">
+  <meta name="twitter:title" content="ALP Terminal — Sovereign Local AI Agent &amp; FastMCP Client (Win / Mac / Ubuntu / WSL)">
+  <meta name="twitter:description" content="Open-source Claude Desktop &amp; oterm alternative. 100% offline Ollama + BYOK cloud LLMs + 1-click FastMCP installer. Windows, macOS, Ubuntu GUI .deb, and headless WSL .deb.">
 
-  <!-- Schema.org Structured Data for Google Search -->
+  <!-- Schema.org Structured Data for Google Search & AI Engines (GEO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,10 +34,10 @@
     "name": "ALP (Agentic Local Processing) Terminal",
     "alternateName": "ALP AI Agentic Terminal",
     "url": "https://netizen4-bit2.github.io/alpai/",
-    "downloadUrl": "https://github.com/netizen4-bit2/alpai/releases/tag/v1.9",
-    "softwareVersion": "1.9",
+    "downloadUrl": "https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5",
+    "softwareVersion": "1.9.5",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows, macOS, Linux",
+    "operatingSystem": "Windows 10/11, macOS, Ubuntu Linux, Debian Linux, WSL2",
     "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
@@ -46,14 +46,39 @@
     },
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "codeRepository": "https://github.com/netizen4-bit2/alpai",
-    "description": "Open-source, zero-telemetry desktop AI agent terminal and FastMCP client connecting local Ollama models and BYOK OpenAI-compatible cloud LLMs directly to Model Context Protocol tools.",
+    "description": "Open-source, zero-telemetry desktop AI agent (Windows, macOS, Ubuntu Linux GUI .deb) and oterm-style headless WSL/Linux terminal client (.deb) connecting local Ollama models and BYOK OpenAI-compatible cloud LLMs directly to Model Context Protocol tools.",
     "featureList": [
       "100% offline local Ollama support with sliding context optimization",
       "BYOK cloud LLM support for Google Gemini, DeepSeek, Groq, and OpenRouter",
       "1-Click FastMCP Auto-Installer for GitHub MCP servers, uvx, and npx",
       "Lazy-start LRU MCP subprocess manager supporting 150+ tools with zero idle overhead",
-      "Domain-agnostic SKILL.md Agent Skills engine",
-      "Zero telemetry, zero Docker, native lightweight desktop app"
+      "Native Ubuntu Desktop GUI (.deb via alp-gui) and headless WSL/VM oterm-style TUI (.deb via alp)",
+      "Domain-agnostic SKILL.md Agent Skills engine and 4-Pillar Quant Analytics Engine",
+      "Zero telemetry, zero Docker, lightweight native installers"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I install ALP Terminal Desktop GUI on Ubuntu or Debian Linux?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download ALP_Terminal_Ubuntu_GUI.deb from GitHub Release v1.9.5 and run: sudo apt update && sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb. Then launch ALP Terminal from the Applications menu or run alp-gui in your terminal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I run ALP Terminal inside WSL or a headless Linux Virtual Machine without a desktop GUI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download ALP_Terminal_WSL_CLI.deb and run: sudo apt install ./ALP_Terminal_WSL_CLI.deb, then type alp. It launches an oterm-style interactive Textual terminal UI with zero pywebview or GTK dependencies while retaining all 5 LLM brains, FastMCP 1-click installer, Skills Manager, Safety Gate, and 4-Pillar Quant Engine."
+        }
+      }
     ]
   }
   </script>
@@ -65,7 +90,7 @@
   <!-- Navigation -->
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#top" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v1.9</span></a>
+      <a href="#top" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v1.9.5</span></a>
       <nav class="nav" aria-label="Primary Navigation">
         <a href="#features" data-i18n="nav_features">Features</a>
         <a href="#ecosystem" data-i18n="nav_ecosystem">MCP Tools</a>
@@ -77,7 +102,7 @@
       <div class="top-actions">
         <button class="icon-btn" id="btnLang" title="English / Türkçe">TR</button>
         <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
-        <a href="#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v1.9</a>
+        <a href="#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v1.9.5</a>
       </div>
     </div>
   </header>
@@ -98,8 +123,10 @@
         </p>
 
         <div class="hero-cta">
-          <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Setup_Win64.exe" data-i18n="cta_win">⬇ Download for Windows (.exe)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Mac_Installer.dmg" data-i18n="cta_mac">⬇ Download for macOS (.dmg)</a>
+          <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Setup_Win64.exe" data-i18n="cta_win">⬇ Windows (.exe)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Mac_Installer.dmg" data-i18n="cta_mac">⬇ macOS (.dmg)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_Ubuntu_GUI.deb" data-i18n="cta_linux">⬇ Ubuntu GUI (.deb)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb" data-i18n="cta_wsl">⬇ WSL / VM CLI (.deb)</a>
           <a class="btn" href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener" data-i18n="cta_gh">⭐ GitHub Repo</a>
           <a class="btn blue" href="sponsor.html" data-i18n="cta_sponsor">💖 Support Project</a>
         </div>
@@ -108,7 +135,7 @@
           <div class="stat"><b>0%</b><span data-i18n="stat_1">Telemetry &amp; cloud tracking</span></div>
           <div class="stat"><b>&lt; 0.05s</b><span data-i18n="stat_2">Instant start with Lazy-Start MCP</span></div>
           <div class="stat"><b data-i18n="stat_3_val">1-Click</b><span data-i18n="stat_3">GitHub &amp; uvx MCP installer</span></div>
-          <div class="stat"><b>Win · Mac · Linux</b><span data-i18n="stat_4">Installers + open Python code</span></div>
+          <div class="stat"><b>Win · Mac · Ubuntu · WSL</b><span data-i18n="stat_4">Desktop GUI + oterm-style TUI</span></div>
         </div>
       </div>
     </section>
@@ -223,7 +250,7 @@
               <tr>
                 <th data-i18n="th_1">Feature</th>
                 <th data-i18n="th_2">Claude Desktop / Cloud Agents</th>
-                <th data-i18n="th_3">ALP Terminal v1.9</th>
+                <th data-i18n="th_3">ALP Terminal v1.9.5</th>
               </tr>
             </thead>
             <tbody>
@@ -257,16 +284,16 @@
     <section id="download" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="dl_title">Download ALP Terminal v1.9</h2>
-          <p data-i18n="dl_sub">Grab the ready-to-run installer for Windows or macOS, or run straight from Python source on any operating system.</p>
+          <h2 data-i18n="dl_title">Download ALP Terminal v1.9.5</h2>
+          <p data-i18n="dl_sub">Industry-standard installers for Windows, macOS, Ubuntu Linux Desktop GUI, and headless WSL / Linux Virtual Machine terminals.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <h3>🪟 Windows (64-bit)</h3>
-            <p data-i18n="dl_win_p">Standard setup wizard with Desktop &amp; Start Menu shortcuts. Uses native Edge WebView2.</p>
+            <h3>🪟 Windows (64-bit .exe)</h3>
+            <p data-i18n="dl_win_p">Standard Inno Setup wizard with Desktop &amp; Start Menu shortcuts. Uses native Edge WebView2.</p>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Setup_Win64.exe">⬇ ALP_Setup_Win64.exe</a>
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Setup_Win64.exe">⬇ ALP_Setup_Win64.exe</a>
             </div>
           </div>
 
@@ -274,7 +301,29 @@
             <h3>🍎 macOS (.dmg)</h3>
             <p data-i18n="dl_mac_p">Drag-and-drop native WebKit app. On first launch: right-click → Open, or run <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code>.</p>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Mac_Installer.dmg">⬇ ALP_Mac_Installer.dmg</a>
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Mac_Installer.dmg">⬇ ALP_Mac_Installer.dmg</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="dl_ubuntu_h">🐧 Ubuntu / Debian Desktop GUI (.deb)</h3>
+            <p data-i18n="dl_ubuntu_p">Identical pywebview desktop GUI (<code>alp-gui</code>) with Applications launcher icon + built-in <code>alp</code> terminal UI.</p>
+            <pre class="code-box">sudo apt update
+sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb
+alp-gui</pre>
+            <div class="card-footer">
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_Ubuntu_GUI.deb">⬇ ALP_Terminal_Ubuntu_GUI.deb</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="dl_wsl_h">💻 WSL &amp; Linux VM Terminal (.deb — oterm-style)</h3>
+            <p data-i18n="dl_wsl_p">Zero-GUI, zero-pywebview Textual TUI for WSL2, Ubuntu Server, VMs &amp; SSH with 100% of ALP's brains, FastMCP installer, Skills, Safety Gate &amp; Quant engine.</p>
+            <pre class="code-box">wget https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb
+sudo apt install ./ALP_Terminal_WSL_CLI.deb
+alp</pre>
+            <div class="card-footer">
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb">⬇ ALP_Terminal_WSL_CLI.deb</a>
             </div>
           </div>
 
@@ -283,9 +332,10 @@
             <pre class="code-box">git clone https://github.com/netizen4-bit2/alpai.git
 cd alpai
 pip install -r requirements.txt
-python alp.py</pre>
+python alp.py        # Desktop GUI
+python alp.py --tui  # Terminal UI</pre>
             <div class="card-footer">
-              <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v1.9" target="_blank" rel="noopener" data-i18n="dl_notes">v1.9 Release Page →</a>
+              <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5" target="_blank" rel="noopener" data-i18n="dl_notes">v1.9.5 Release Page →</a>
             </div>
           </div>
         </div>
@@ -347,21 +397,23 @@ python alp.py</pre>
       nav_download: 'İndir',
       nav_blog: 'Blog',
       nav_sponsor: 'Destek Ol',
-      cta_download_short: '⬇ v1.9 İndir',
+      cta_download_short: '⬇ v1.9.5 İndir',
       pill_1: '⚡ Açık Kaynak · Apache 2.0',
       pill_2: '🔒 Sıfır Telemetri · %100 Yerel',
       pill_3: '🔌 Dahili FastMCP İstemcisi',
       hero_title: 'Yapay Zekâ Ajanlarını Bilgisayarında Çalıştır.<br><span>Verin Sende Kalsın.</span>',
-      hero_lead: 'Claude Desktop ve bulut tabanlı ajan araçlarına karşı hafif, açık kaynaklı masaüstü alternatif. <strong>Çevrimdışı Ollama modellerini</strong> veya kendi API anahtarlarınızı (Gemini, DeepSeek, Groq, OpenRouter) tek tıkla MCP araçlarına bağlayın — Docker yok, hesap yok, veri toplama yok.',
-      cta_win: '⬇ Windows İçin İndir (.exe)',
-      cta_mac: '⬇ macOS İçin İndir (.dmg)',
+      hero_lead: 'Claude Desktop, oterm ve bulut tabanlı ajan araçlarına karşı hafif, açık kaynaklı masaüstü ve terminal alternatifi. <strong>Çevrimdışı Ollama modellerini</strong> veya kendi API anahtarlarınızı (Gemini, DeepSeek, Groq, OpenRouter) tek tıkla MCP araçlarına bağlayın — Docker yok, hesap yok, veri toplama yok.',
+      cta_win: '⬇ Windows (.exe)',
+      cta_mac: '⬇ macOS (.dmg)',
+      cta_linux: '⬇ Ubuntu GUI (.deb)',
+      cta_wsl: '⬇ WSL / VM CLI (.deb)',
       cta_gh: '⭐ GitHub Deposu',
       cta_sponsor: '💖 Projeyi Destekle',
       stat_1: 'Telemetri ve veri takibi',
       stat_2: 'Lazy-Start MCP ile anında açılış',
       stat_3_val: 'Tek Tıkla',
       stat_3: 'GitHub ve uvx MCP kurulumu',
-      stat_4: 'Hazır kurulum + açık Python kodu',
+      stat_4: 'Masaüstü GUI + oterm tarzı TUI',
       feat_title: 'Neden ALP Terminal?',
       feat_sub: 'Ağır Docker kurulumları ve bulut kısıtlamaları olmadan kendi bilgisayarında güvenli otomasyon kurmak isteyen geliştiriciler, araştırmacılar ve ekipler için.',
       f1_h: '🔌 Tek Tıkla MCP Kurulumu',
@@ -395,7 +447,7 @@ python alp.py</pre>
       p_or: '100+ Model (Claude, GPT, Llama)',
       th_1: 'Özellik',
       th_2: 'Claude Desktop / Bulut Ajanları',
-      th_3: 'ALP Terminal v1.9',
+      th_3: 'ALP Terminal v1.9.5',
       r1_c1: 'Gizlilik ve Telemetri',
       r1_c2: 'Bulut kayıtları ve kullanıcı takibi',
       r1_c3: 'Sıfır telemetri. Tüm veriler yerel JSON dosyasında.',
@@ -408,12 +460,16 @@ python alp.py</pre>
       r4_c1: '150+ Araç Ölçekleme',
       r4_c2: 'Yüksek RAM kullanımı ve bağlam şişmesi',
       r4_c3: 'Dinamik araç filtresi + Lazy-Start havuzu (maks. 5 süreç)',
-      dl_title: 'ALP Terminal v1.9 İndir',
-      dl_sub: 'Windows veya macOS için hazır kurulum dosyasını indirin ya da herhangi bir işletim sisteminde doğrudan Python kaynak kodundan çalıştırın.',
-      dl_win_p: 'Masaüstü ve Başlat Menüsü kısayollarını otomatik oluşturan standart kurulum sihirbazı. Yerel Edge WebView2 kullanır.',
+      dl_title: 'ALP Terminal v1.9.5 İndir',
+      dl_sub: 'Windows, macOS, Ubuntu Linux Masaüstü (GUI) ve WSL / Linux Sanal Makine terminali için endüstri standardı kurulum paketleri.',
+      dl_win_p: 'Masaüstü ve Başlat Menüsü kısayollarını otomatik oluşturan Inno Setup kurulum sihirbazı. Yerel Edge WebView2 kullanır.',
       dl_mac_p: 'Sürükle-bırak yerel WebKit uygulaması. İlk açılışta sağ tık → Aç seçin veya Terminal\'de <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code> çalıştırın.',
+      dl_ubuntu_h: '🐧 Ubuntu / Debian Masaüstü GUI (.deb)',
+      dl_ubuntu_p: 'Windows ve macOS ile birebir aynı masaüstü arayüzü (<code>alp-gui</code>), Uygulamalar menüsü simgesi ve dahili <code>alp</code> terminal arayüzü.',
+      dl_wsl_h: '💻 WSL ve Linux Sanal Makine Terminali (.deb — oterm tarzı)',
+      dl_wsl_p: 'WSL2, Ubuntu Server, sanal makineler ve SSH için pywebview/GTK gerektirmeyen Textual terminal sürümü. 5 LLM sağlayıcısı, FastMCP kurucu, Yetenekler, Güvenlik Kapısı ve Kantitatif Motorun tamamını içerir.',
       dl_src_h: '🐍 Python Kaynak Kodu (Win / Mac / Linux)',
-      dl_notes: 'v1.9 Sürüm Sayfası →',
+      dl_notes: 'v1.9.5 Sürüm Sayfası →',
       sp_pill1: '💖 Topluluk Destekli',
       sp_pill2: 'Apache 2.0 & MIT Açık Kaynak',
       sp_title: 'Ücretsiz ve Yerel Yapay Zekâ Araçlarını Destekleyin',

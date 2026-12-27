@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Website-Live_Site-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website"></a>
-  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/Release-v1.9-orange.svg?style=for-the-badge" alt="Release"></a>
+  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/Release-v1.9.5-18181B.svg?style=for-the-badge" alt="Release"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge" alt="License"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Support-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
   <a href="https://www.patreon.com/netizen4_bit"><img src="https://img.shields.io/badge/Patreon-Support-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
@@ -32,7 +32,7 @@
 
 ## Download latest release
 
-🔗 **[Download latest Windows Setup Wizard & macOS DMG (v1.9)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**
+🔗 **[Download latest Windows, macOS, Ubuntu Linux GUI & WSL Terminal installers (v1.9.5)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**
 
 ---
 
@@ -61,7 +61,7 @@ Contemporary agentic platforms (such as Hermes or OpenClaw) force users into blo
 | :--- | :--- | :--- |
 | **Telemetry & Tracking** | ❌ Continuous prompt tracking & user telemetry | ✅ **Zero telemetry.** 100% private, air-gapped ready. |
 | **Runtime Footprint** | ❌ Heavy Docker images / 500MB+ Electron containers | ✅ **Single lightweight installer (< 25 MB)** |
-| **Deployment Model** | ❌ Complex docker-compose, port forwarding, config scripts | ✅ **Standard ready-to-run installers (`.exe` wizard / `.dmg`)** |
+| **Deployment Model** | ❌ Complex docker-compose, port forwarding, config scripts | ✅ **Standard installers (`.exe`, `.dmg`, Ubuntu `.deb`, WSL `.deb`)** |
 | **Tool Protocol** | ⚠️ Proprietary wrappers or restricted sandboxes | ✅ **Universal Model Context Protocol (FastMCP)** |
 | **Local LLM Performance** | ⚠️ High CPU lag on multi-turn history | ✅ **Sliding context optimizer for Ollama / WSL** |
 | **Host System Integration** | ❌ Filesystem mount friction inside containers | ✅ **Native document ingestion (.pdf, .docx, .csv, .txt)** |
@@ -148,20 +148,21 @@ ALP Terminal is distributed as pre-compiled standalone installers. No Python env
 git clone https://github.com/netizen4-bit2/alpai.git
 cd alpai
 pip install -r requirements.txt
-python alp.py
+python alp.py        # Desktop GUI
+python alp.py --tui  # Terminal UI (oterm-style TUI for WSL / SSH / Linux)
 ```
 
 ---
 
-### 📦 Option 2: Pre-Compiled Standalone Installers
+### 📦 Option 2: Pre-Compiled Industry-Standard Installers (v1.9.5)
 
 ### Windows (`.exe` Setup Wizard)
-1. Download **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Setup_Win64.exe)** from **[Release v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**.
-2. Run the installer wizard to complete installation (Desktop and Start Menu shortcuts are created automatically).
+1. Download **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Setup_Win64.exe)** from **[Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**.
+2. Run the Inno Setup wizard to complete installation (Desktop and Start Menu shortcuts with the Turkuaz Runic `𐰀` icon are created automatically).
 3. *(Optional for Local AI)* Ensure [Ollama](https://ollama.com/) is running either on Windows or inside WSL (`ollama serve`).
 
 ### macOS (`.dmg` Drag-and-Drop)
-1. Download **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9/ALP_Mac_Installer.dmg)** from **[Release v1.9](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9)**.
+1. Download **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Mac_Installer.dmg)** from **[Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**.
 2. Open the disk image and drag **ALP Terminal** (`ALP_Terminal_Mac.app`) into your `/Applications` directory.
 3. **First-Time Launch (Apple Gatekeeper Verification):**
    Because ALP Terminal is distributed directly without Apple's commercial developer fee certificate, macOS Gatekeeper may show a warning on first launch: *"ALP_Terminal_Mac can't be opened because Apple cannot check it for malicious software"*. You only need to approve it **once** using any of the following methods:
@@ -172,6 +173,41 @@ python alp.py
      xattr -cr /Applications/ALP_Terminal_Mac.app
      ```
    *After this initial approval, ALP Terminal opens normally on every subsequent launch.*
+
+### Ubuntu / Debian Linux Desktop GUI (`.deb` Package — `alp-gui`)
+Provides the **exact same desktop GUI interface** as Windows and macOS (native GTK/WebKit2GTK rendering, application launcher icon, plus the `alp` terminal TUI):
+1. Download **[`ALP_Terminal_Ubuntu_GUI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_Ubuntu_GUI.deb)** from **[Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**.
+2. Install with `apt` (automatically resolves GTK/WebKit2GTK libraries):
+   ```bash
+   sudo apt update
+   sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb
+   ```
+3. Launch **ALP Terminal** from your Ubuntu Applications menu, or from any terminal:
+   ```bash
+   alp-gui   # Launches full Desktop GUI
+   alp       # Launches oterm-style Terminal UI
+   ```
+
+### WSL, Linux Virtual Machines & Headless Servers (`.deb` Package — `alp` TUI)
+A lightweight, `oterm`-style interactive terminal interface (**no pywebview, no GTK, no X11/Wayland required**) with **100% of ALP's capabilities**: all 5 LLM brains (native WSL Ollama, Gemini, Groq, OpenRouter, Custom API), Lazy-Start FastMCP tools & 1-click installer, Domain Skills (`SKILL.md`), 4-Pillar Quant Engine, Safety Gate (`Ask First` / `Turbo` / `Full Run`), and local file attachments (`.pdf`, `.docx`, `.csv`).
+1. Inside your **WSL (Ubuntu/Debian)** or Linux VM terminal, download and install **[`ALP_Terminal_WSL_CLI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb)**:
+   ```bash
+   wget https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb
+   sudo apt install ./ALP_Terminal_WSL_CLI.deb
+   ```
+2. Launch ALP directly inside your WSL or SSH terminal:
+   ```bash
+   alp
+   ```
+3. **Quick TUI Shortcuts & Slash Commands:**
+   - `Ctrl+M` / `/model` — Switch between local WSL Ollama models & cloud APIs
+   - `Ctrl+G` / `/mode` — Change Safety Gate (`ask_first`, `turbo`, `full_run`)
+   - `Ctrl+S` / `/settings` — Configure 5 LLM API keys, 1-Click FastMCP Installer & Skills Manager
+   - `Ctrl+T` / `/tools` — Inspect & toggle registered MCP tools
+   - `Ctrl+K` / `/skills` — Inspect & toggle `SKILL.md` playbooks
+   - `Ctrl+A` / `/attach <path>` — Attach local PDF/DOCX/CSV/code files
+   - `Ctrl+B` — Toggle Conversations sidebar • `Ctrl+N` — New chat • `Ctrl+X` — Stop generation • `Ctrl+Q` — Quit
+   - All config, conversations, MCP servers, and skills are stored locally in `~/.alp_terminal/`.
 
 ---
 
