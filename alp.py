@@ -33,6 +33,7 @@ import struct
 import zlib
 import base64
 import shutil
+import stat
 import zipfile
 import tempfile
 import threading
@@ -63,7 +64,7 @@ except ImportError:
 # 1. CONSTANTS, PERSISTENT PATHS & COLOR PALETTE
 # ---------------------------------------------------------------------------
 
-APP_VERSION = "v1.9.5"
+APP_VERSION = "v2.0"
 UPDATE_REPOS = [
     "netizen4-bit2/alpai",
     "netizen4-bit/alpai",
@@ -73,6 +74,21 @@ UPDATE_REPOS = [
 user_home = Path.home()
 BASE_DIR = user_home / ".alp_terminal"
 BASE_DIR.mkdir(parents=True, exist_ok=True)
+BROWSER_PROFILE_DIR = BASE_DIR / "browser_profile"
+BROWSER_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+
+try:
+    from alp_profile_migrator import AlpBrowserDataStore, detect_browser_profiles
+    from alp_browser_engine import AlpBrowserAgentEngine
+    from alp_browser_pane import NativeChromiumBrowserPane
+    HAS_BROWSER_PILOT = True
+except Exception as _bp_err:
+    print(f"[ALP Pilot] Browser pilot modules unavailable: {_bp_err}")
+    AlpBrowserDataStore = None
+    detect_browser_profiles = None
+    AlpBrowserAgentEngine = None
+    NativeChromiumBrowserPane = None
+    HAS_BROWSER_PILOT = False
 
 CONFIG_PATH = BASE_DIR / "config.json"
 CONVERSATIONS_PATH = BASE_DIR / "conversations.json"
@@ -179,17 +195,60 @@ def get_python_executable() -> str:
     return "python"
 
 
+def _safe_rmtree(path: Path, retries: int = 3) -> bool:
+    """Windows-safe recursive directory removal (handles read-only .git objects and brief locks)."""
+    p = Path(path)
+    if not p.exists():
+        return True
+
+    def _on_rm_error(func, fpath, exc_info):
+        try:
+            os.chmod(fpath, stat.S_IWRITE | stat.S_IREAD)
+            func(fpath)
+        except Exception:
+            pass
+
+    for attempt in range(retries):
+        try:
+            shutil.rmtree(p, onerror=_on_rm_error)
+            if not p.exists():
+                return True
+        except Exception:
+            pass
+        time.sleep(0.35 * (attempt + 1))
+    return not p.exists()
+
+
 def get_clean_subproc_env() -> dict:
-    """Returns a sanitized copy of os.environ with PyInstaller and venv overrides removed.
-    
-    This ensures that external Python processes, git, npm, uvx, and npx run in their own
-    native environment without PyInstaller's hijacked PYTHONHOME/PYTHONPATH breaking imports.
+    """Returns a sanitized copy of os.environ with PyInstaller _MEI paths and venv overrides removed.
+
+    Strips _MEIPASS / _MEI* directories from PATH so child processes (MCP servers, git, pip,
+    uvx, and the auto-updater) never inherit PyInstaller's temporary DLLs (preventing DLL load errors).
     """
     clean_env = dict(os.environ)
-    for k in ("PYTHONHOME", "PYTHONPATH", "_MEIPASS2", "VIRTUAL_ENV"):
+    meipass = getattr(sys, "_MEIPASS", None)
+    for k in ("PYTHONHOME", "PYTHONPATH", "_MEIPASS", "_MEIPASS2", "VIRTUAL_ENV", "TCL_LIBRARY", "TK_LIBRARY"):
         clean_env.pop(k, None)
     clean_env["PYTHONUNBUFFERED"] = "1"
     clean_env["PYTHONIOENCODING"] = "utf-8"
+    clean_env["PYTHONUTF8"] = "1"
+
+    # Strip any PyInstaller _MEI* temporary DLL directories from PATH
+    raw_path = clean_env.get("PATH", "")
+    if raw_path:
+        meipass_norm = os.path.normcase(os.path.abspath(meipass)) if meipass else ""
+        cleaned_entries = []
+        for entry in raw_path.split(os.pathsep):
+            e_strip = entry.strip()
+            if not e_strip:
+                continue
+            e_norm = os.path.normcase(os.path.abspath(e_strip)) if os.path.exists(e_strip) else e_strip.lower()
+            if meipass_norm and e_norm.startswith(meipass_norm):
+                continue
+            if re.search(r"[\\/]_mei\d+(?:[\\/]|$)", e_norm, re.IGNORECASE):
+                continue
+            cleaned_entries.append(e_strip)
+        clean_env["PATH"] = os.pathsep.join(cleaned_entries)
 
     try:
         extra_paths = []
@@ -2134,6 +2193,7 @@ class MCPClientProcess:
                 stderr=subprocess.PIPE,
                 text=True,
                 encoding="utf-8",
+                errors="replace",
                 cwd=str(self.cwd),
                 bufsize=1,
                 env=env,
@@ -2932,8 +2992,16 @@ class MCPManager:
         self.max_active_servers: int = 5
         self.tools_catalog: dict[str, tuple[str, dict]] = {}  # tool_name -> (server_name, tool_def)
         self.skills_text: str = ""
+        self._browser_engine = None
         self._lock = threading.RLock()
         self._start_lock = threading.Lock()
+
+    def set_browser_engine(self, engine):
+        """Registers built-in live Playwright + Crawl4AI CDP browser tools."""
+        self._browser_engine = engine
+        if engine is not None:
+            for t_name, entry in engine.get_tool_definitions().items():
+                self.tools_catalog[t_name] = entry
 
     def _load_schema_cache(self) -> dict:
         if self.cache_path.exists():
@@ -3176,6 +3244,27 @@ class MCPManager:
         owner = path_parts[0]
         repo_name = path_parts[1].removesuffix(".git")
         target_dir = MCP_SERVERS_DIR / repo_name
+
+        # Terminate any active client and wipe stale directory before clean reinstall
+        if repo_name in self.active_clients:
+            try:
+                self.active_clients.pop(repo_name).terminate()
+            except Exception:
+                pass
+        if repo_name in self.active_clients_lru:
+            try:
+                self.active_clients_lru.remove(repo_name)
+            except Exception:
+                pass
+        if target_dir.exists():
+            log(f"[MCP-Install] Cleaning previous directory: {target_dir}")
+            if not _safe_rmtree(target_dir):
+                # Fallback: rename locked folder aside so clean install never fails
+                backup_dir = MCP_SERVERS_DIR / f".old_{repo_name}_{int(time.time())}"
+                try:
+                    target_dir.rename(backup_dir)
+                except Exception:
+                    pass
         target_dir.mkdir(parents=True, exist_ok=True)
 
         log(f"[MCP-Install] Preparing target directory: {target_dir}")
@@ -3188,6 +3277,7 @@ class MCPManager:
                 capture_output=True,
                 text=True,
                 timeout=60,
+                env=get_clean_subproc_env(),
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
             )
             if res.returncode == 0:
@@ -3197,6 +3287,9 @@ class MCPManager:
             pass
 
         if not git_success:
+            if target_dir.exists():
+                _safe_rmtree(target_dir)
+                target_dir.mkdir(parents=True, exist_ok=True)
             log("[MCP-Install] Git clone unavailable. Downloading zip archive from GitHub...")
             self._download_github_zip(owner, repo_name, target_dir, log)
 
@@ -3528,15 +3621,84 @@ class MCPManager:
             if cache_modified:
                 self._save_schema_cache(cache)
 
+            if self._browser_engine is not None:
+                for t_name, entry in self._browser_engine.get_tool_definitions().items():
+                    self.tools_catalog[t_name] = entry
+
             self.skills_text = "\n\n".join(skills_accum)
             log(f"[MCP] Loaded {len(self.tools_catalog)} tool(s) from {len(mcp_servers)} server(s) (Lazy-Start enabled).")
         finally:
             self._start_lock.release()
 
+    def refresh_server(self, name: str, log_cb=None) -> tuple[list[dict], str]:
+        """Targeted single-server re-probe & cache refresh (preserves all other cached servers)."""
+        def log(msg):
+            if log_cb:
+                log_cb(msg)
+
+        with self._lock:
+            old_c = self.active_clients.pop(name, None)
+            if old_c:
+                try:
+                    old_c.terminate()
+                except Exception:
+                    pass
+            if name in self.active_clients_lru:
+                self.active_clients_lru.remove(name)
+
+            mcp_servers = self.config_mgr.get("mcpServers", {})
+            info = mcp_servers.get(name)
+            if not info:
+                return [], f"Server '{name}' is not registered in config.json."
+
+            # Remove stale catalog entries for this server only
+            for tk in [k for k, (srv, _) in self.tools_catalog.items() if srv == name]:
+                del self.tools_catalog[tk]
+
+            # Probe with 1 automatic retry for slow cold Python/FastMCP imports
+            probed_tools, probed_skill = self._probe_server_tools(name, info, log_cb=log_cb)
+            if not probed_tools:
+                log(f"[MCP-Probe] First probe for '{name}' returned 0 tools; retrying once...")
+                time.sleep(1.0)
+                probed_tools, probed_skill = self._probe_server_tools(name, info, log_cb=log_cb)
+
+            # Update cache ONLY for this server
+            cache = self._load_schema_cache()
+            if probed_tools:
+                cache[name] = {
+                    "tools": probed_tools,
+                    "skill_text": probed_skill,
+                    "updated_at": time.time(),
+                }
+            elif name in cache:
+                del cache[name]
+            self._save_schema_cache(cache)
+
+            # Clear any stale 'removed' tombstones for newly discovered tools & register them
+            tools_cfg = self.config_mgr.get("mcp_tools_config", {})
+            cfg_changed = False
+            for t in probed_tools:
+                t_name = t.get("name")
+                if not t_name:
+                    continue
+                if t_name in tools_cfg and tools_cfg[t_name].get("removed"):
+                    tools_cfg[t_name]["removed"] = False
+                    tools_cfg[t_name]["enabled"] = True
+                    cfg_changed = True
+                self.tools_catalog[t_name] = (name, t)
+            if cfg_changed:
+                self.config_mgr.set("mcp_tools_config", tools_cfg)
+
+            if self._browser_engine is not None:
+                for t_name, entry in self._browser_engine.get_tool_definitions().items():
+                    self.tools_catalog[t_name] = entry
+
+            if not probed_tools:
+                return [], f"Server '{name}' started or exited without exposing any tools."
+            return probed_tools, ""
+
     def get_or_start_client(self, name: str, log_cb=None) -> MCPClientProcess | None:
-        """On-demand (Lazy-Start) launcher with LRU pool management.
-        Maintains at most self.max_active_servers active subprocesses in memory.
-        """
+        """On-demand (Lazy-Start) launcher with LRU pool management & 1-shot cold-start retry."""
         with self._lock:
             # 1. If already active and alive, update LRU and return
             client = self.active_clients.get(name)
@@ -3545,6 +3707,14 @@ class MCPManager:
                     self.active_clients_lru.remove(name)
                 self.active_clients_lru.append(name)
                 return client
+            elif name in self.active_clients:
+                # Evict stale/dead client cleanly before respawning
+                dead = self.active_clients.pop(name, None)
+                if dead:
+                    try:
+                        dead.terminate()
+                    except Exception:
+                        pass
 
             # 2. Check server configuration
             mcp_servers = self.config_mgr.get("mcpServers", {})
@@ -3563,7 +3733,7 @@ class MCPManager:
                         except Exception:
                             pass
 
-            # 4. Spawn the target server process
+            # 4. Spawn the target server process (with 60s timeout + 1 clean retry)
             cmd = info.get("command", "python")
             if getattr(sys, "frozen", False) and (cmd == sys.executable or "ALP.exe" in cmd):
                 cmd = get_python_executable()
@@ -3577,32 +3747,38 @@ class MCPManager:
             cwd = Path(info.get("cwd", str(BASE_DIR)))
             server_env = info.get("env", {})
 
-            msg = f"[MCP-Lazy] Spawning server '{name}' on demand..."
-            if log_cb:
-                log_cb(msg)
-            else:
-                print(msg)
+            for attempt in range(2):
+                msg = f"[MCP-Lazy] Spawning server '{name}' on demand" + (" (retry)..." if attempt else "...")
+                if log_cb:
+                    log_cb(msg)
+                else:
+                    print(msg)
 
-            new_client = MCPClientProcess(name, cmd, args, cwd, env=server_env)
-            ok = new_client.start(timeout=35.0)
-            if ok:
-                self.active_clients[name] = new_client
-                if name in self.active_clients_lru:
-                    self.active_clients_lru.remove(name)
-                self.active_clients_lru.append(name)
+                new_client = MCPClientProcess(name, cmd, args, cwd, env=server_env)
+                ok = new_client.start(timeout=60.0)
+                if ok:
+                    self.active_clients[name] = new_client
+                    if name in self.active_clients_lru:
+                        self.active_clients_lru.remove(name)
+                    self.active_clients_lru.append(name)
 
-                # Update cache if tools were obtained
-                if new_client.tools:
-                    cache = self._load_schema_cache()
-                    existing = cache.get(name, {})
-                    existing["tools"] = new_client.tools
-                    existing["updated_at"] = time.time()
-                    cache[name] = existing
-                    self._save_schema_cache(cache)
+                    # Update cache if tools were obtained
+                    if new_client.tools:
+                        cache = self._load_schema_cache()
+                        existing = cache.get(name, {})
+                        existing["tools"] = new_client.tools
+                        existing["updated_at"] = time.time()
+                        cache[name] = existing
+                        self._save_schema_cache(cache)
 
-                return new_client
-            else:
-                return None
+                    return new_client
+                try:
+                    new_client.terminate()
+                except Exception:
+                    pass
+                if attempt == 0:
+                    time.sleep(0.8)
+            return None
 
     def call_tool(self, *args, **kwargs) -> str:
         """Calls an MCP tool with schema-based argument sanitization, universal enum/type coercion,
@@ -3628,6 +3804,10 @@ class MCPManager:
 
         if not isinstance(arguments, dict):
             arguments = {}
+
+        # Built-in Live Chromium Browser + Playwright + Crawl4AI Engine
+        if self._browser_engine is not None and self._browser_engine.is_browser_tool(tool_name):
+            return self._browser_engine.call_tool(tool_name, arguments)
 
         # Built-in Universal Meta-Tool: search_mcp_tools (in-memory, 0 subprocesses spawned)
         if tool_name == "search_mcp_tools":
@@ -3932,7 +4112,25 @@ class MCPManager:
             if not d or d in ("not found", "none", "null", "undefined", "n/a"):
                 return f"[Notice: Domain '{d}' is invalid or not found. Skipping OSINT reconnaissance.]"
 
-        return client.call_tool(tool_name, sanitized_args)
+        res_out = client.call_tool(tool_name, sanitized_args)
+        # Auto-heal: if subprocess died or pipe broke mid-call, respawn server once and retry
+        if isinstance(res_out, str) and (
+            not getattr(client, "is_alive", True)
+            or (client.process and client.process.poll() is not None)
+            or "no response" in res_out.lower()
+            or "write error" in res_out.lower()
+        ):
+            with self._lock:
+                dead = self.active_clients.pop(target_server, None)
+                if dead:
+                    try:
+                        dead.terminate()
+                    except Exception:
+                        pass
+            restarted = self.get_or_start_client(target_server)
+            if restarted:
+                res_out = restarted.call_tool(tool_name, sanitized_args)
+        return res_out
 
     def stop_all(self):
         with self._lock:
@@ -4045,6 +4243,17 @@ def filter_tools_for_task(active_tools: dict, task_text: str = "", conversation_
         if any(tok in target_tokens for tok in B2B_INTENT_TOKENS) or any(tok in filtered_context for tok in B2B_INTENT_TOKENS):
             if any(kw in t_name_lower for kw in ("google_maps", "distributor", "enrich", "lead")):
                 score += 35
+
+        # Boost live Chromium browser + Playwright + Crawl4AI tools for web/browser/Gmail/crawl tasks
+        BROWSER_INTENT_TOKENS = {
+            "browser", "gmail", "mail", "email", "inbox", "web", "website", "site", "url",
+            "http", "https", "crawl", "crawl4ai", "playwright", "scrape", "click", "open",
+            "tab", "tabs", "page", "login", "sign", "form", "google", "linkedin", "github", "portal"
+        }
+        if any(tok in target_tokens for tok in BROWSER_INTENT_TOKENS) or "http://" in (task_text or "").lower() or "https://" in (task_text or "").lower():
+            if s_name_lower == "alp-browser-engine" or t_name_lower.startswith("browser_"):
+                score += 45
+                has_task_overlap = True
 
         # Strongly penalize tools that have 0 semantic token overlap with task_text
         if not has_task_overlap:
@@ -5817,6 +6026,11 @@ HTML_UI = r"""<!DOCTYPE html>
           <span id="headerSkillsCount">0</span>
         </button>
 
+        <!-- Live Chromium Browser Pane Toggle Pill -->
+        <button class="status-pill" id="btnBrowserPill" title="Toggle Resizable Chromium Browser Pane" onclick="alpApp.toggleBrowserPane()">
+          <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Browser</span></span>
+        </button>
+
         <!-- Settings Gear Icon -->
         <button class="icon-btn-subtle" title="Settings" onclick="alpApp.openSettings()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -5979,6 +6193,7 @@ HTML_UI = r"""<!DOCTYPE html>
         <button id="tabBtnLlm" class="tab-btn active" onclick="alpApp.switchSettingsTab('llm')"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span>LLM Connections (5)</span></button>
         <button id="tabBtnMcp" class="tab-btn" onclick="alpApp.switchSettingsTab('mcp')"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span>Active MCP Servers</span></button>
         <button id="tabBtnSkills" class="tab-btn" onclick="alpApp.switchSettingsTab('skills')"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Skills Manager</span></button>
+        <button id="tabBtnBrowser" class="tab-btn" onclick="alpApp.switchSettingsTab('browser')"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Browser &amp; Profile</span></button>
       </div>
 
       <div class="modal-body" id="settingsBody">
@@ -6164,6 +6379,46 @@ HTML_UI = r"""<!DOCTYPE html>
             <span id="skillsCountBadge" class="tool-count-badge">0 Skills</span>
           </div>
           <div id="skillsManagerList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- TAB 4: LIVE CHROMIUM BROWSER, PROFILE IMPORT & ENCRYPTED VAULT -->
+        <div id="tabBrowserView" class="tab-view" style="display:none; flex-direction:column; gap:14px;">
+          <div class="setting-card">
+            <div class="setting-card-title" style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; font-size:14px;">Live Chromium + Playwright + Crawl4AI Engine</span>
+              <button class="btn-primary" style="padding:5px 12px; font-size:12px;" onclick="alpApp.toggleBrowserPane()">Toggle Right Browser</button>
+            </div>
+            <div id="browserEngineStatusBox" style="font-size:12px; color:var(--text-secondary); line-height:1.6;">Loading browser engine status...</div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-card-title" style="font-weight:700; font-size:14px;">1-Click Import Bookmarks &amp; History (Chrome, Edge, Firefox, Brave)</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
+              Safely imports Bookmarks and Browsing History from your installed browsers (read-only copy; never touches running browser locks).
+            </div>
+            <div id="detectedProfilesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="statusProfileImport" style="font-size:12px; color:var(--text-primary); font-weight:600; margin-top:8px;"></div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-card-title" style="font-weight:700; font-size:14px;">Safe 2-Step Password Migration &amp; DPAPI Encrypted Vault</div>
+            <div style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px;">
+              <b>Step 1:</b> In Chrome, Edge, or Firefox → Settings → Passwords → <b>Export Passwords (.csv)</b>.<br>
+              <b>Step 2:</b> Click <b>Import Passwords CSV</b> below. Passwords are encrypted locally with Windows DPAPI and <b>never</b> exposed to AI prompts. Use the <b>Key</b> button in the browser toolbar to autofill logins.
+            </div>
+            <label class="enable-toggle" style="font-size:12px; margin-bottom:10px;">
+              <input type="checkbox" id="chkShredCsv" checked>
+              <span>Securely overwrite &amp; delete the CSV file immediately after import</span>
+            </label>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <button class="btn-primary" onclick="alpApp.importPasswordsCsv()">Import Passwords CSV...</button>
+              <span id="statusVaultImport" style="font-size:12px; color:var(--text-primary); font-weight:600;"></span>
+            </div>
+            <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">
+              Saved Vault Accounts (<span id="vaultCountBadge">0</span>):
+            </div>
+            <div id="vaultAccountsList" style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto;"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -6472,6 +6727,18 @@ HTML_UI = r"""<!DOCTYPE html>
 
         // 2. Active Title
         const activeTitleEl = document.getElementById('activeConvTitle');
+        const brPill = document.getElementById('btnBrowserPill');
+        if (brPill) {
+          if (st.browser_pane_open) {
+            brPill.style.background = '#18181B';
+            brPill.style.color = '#FFFFFF';
+            brPill.style.borderColor = '#18181B';
+          } else {
+            brPill.style.background = '';
+            brPill.style.color = '';
+            brPill.style.borderColor = '';
+          }
+        }
         if (st.active_conv) {
           activeTitleEl.innerText = st.active_conv.title || 'New Conversation';
         }
@@ -7035,7 +7302,114 @@ HTML_UI = r"""<!DOCTYPE html>
           document.getElementById('tabBtnSkills').classList.add('active');
           document.getElementById('tabSkillsView').style.display = 'flex';
           this.renderSkillsManager();
+        } else if (tab === 'browser') {
+          document.getElementById('tabBtnBrowser').classList.add('active');
+          document.getElementById('tabBrowserView').style.display = 'flex';
+          this.renderBrowserProfileTab();
         }
+      }
+
+      toggleBrowserPane() {
+        if (window.pywebview && window.pywebview.api && window.pywebview.api.toggle_browser_pane) {
+          window.pywebview.api.toggle_browser_pane().then(() => {
+            window.pywebview.api.get_state().then(st => this.syncState(st));
+          });
+        }
+      }
+
+      openBrowserImportSettings() {
+        this.openSettings();
+        this.switchSettingsTab('browser');
+      }
+
+      renderBrowserProfileTab() {
+        if (!window.pywebview || !window.pywebview.api || !window.pywebview.api.get_browser_pilot_info) return;
+        window.pywebview.api.get_browser_pilot_info().then(info => {
+          const stBox = document.getElementById('browserEngineStatusBox');
+          if (stBox && info) {
+            const eng = info.engine || {};
+            const cdpBadge = eng.cdp_alive ? '<b style="color:#15803D;">LIVE</b>' : '<b style="color:#6B7280;">Standby</b>';
+            stBox.innerHTML = `
+              <div><b>Chromium Engine:</b> ${escapeHtml(eng.browser_version || 'Microsoft Edge WebView2 (Persistent Profile)')}</div>
+              <div><b>CDP Bridge:</b> ${cdpBadge} (${escapeHtml(eng.cdp_url || 'pending')})</div>
+              <div><b>Playwright + Crawl4AI:</b> ${escapeHtml(eng.crawl_engine || 'Ready')}</div>
+              <div><b>Persistent Profile:</b> <code>${escapeHtml(info.profile_dir || '')}</code></div>
+              <div><b>Imported Data:</b> ${info.bookmarks_count || 0} bookmarks • ${info.history_count || 0} history items • ${info.vault_count || 0} encrypted vault logins</div>
+            `;
+          }
+
+          const pList = document.getElementById('detectedProfilesList');
+          if (pList) {
+            const profiles = (info && info.detected_profiles) || [];
+            if (!profiles.length) {
+              pList.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">No Chrome, Edge, Brave, or Firefox profiles detected on this PC.</div>';
+            } else {
+              pList.innerHTML = profiles.map(p => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#FAFAFA; border:1px solid var(--border-subtle); border-radius:8px;">
+                  <div>
+                    <div style="font-size:13px; font-weight:600; color:var(--text-primary);">${escapeHtml(p.label)}</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${p.has_bookmarks ? 'Bookmarks' : ''}${p.has_bookmarks && p.has_history ? ' + ' : ''}${p.has_history ? 'History' : ''}</div>
+                  </div>
+                  <button class="btn-verify" onclick="alpApp.importBrowserProfile('${escapeHtml(p.id)}')">Import</button>
+                </div>
+              `).join('');
+            }
+          }
+
+          const vBadge = document.getElementById('vaultCountBadge');
+          if (vBadge) vBadge.innerText = String((info && info.vault_count) || 0);
+
+          const vList = document.getElementById('vaultAccountsList');
+          if (vList) {
+            const entries = (info && info.vault_entries) || [];
+            if (!entries.length) {
+              vList.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">No vault credentials imported yet. Passwords saved natively in Chromium also persist automatically in your profile.</div>';
+            } else {
+              vList.innerHTML = entries.map(e => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; background:#FAFAFA; border:1px solid var(--border-subtle); border-radius:6px;">
+                  <div style="font-size:12px;"><b>${escapeHtml(e.domain || e.name)}</b> — ${escapeHtml(e.username)}</div>
+                  <button class="btn-danger-subtle" style="padding:2px 8px; font-size:11px;" onclick="alpApp.deleteVaultEntry('${escapeHtml(e.id)}')">Delete</button>
+                </div>
+              `).join('');
+            }
+          }
+        });
+      }
+
+      importBrowserProfile(profileId) {
+        const st = document.getElementById('statusProfileImport');
+        if (st) st.innerText = 'Importing bookmarks & history...';
+        window.pywebview.api.import_browser_profile(profileId).then(res => {
+          if (res && res.ok) {
+            if (st) st.innerText = `Imported from ${res.source}: +${res.bookmarks_added} bookmarks, +${res.history_added} history items!`;
+            this.renderBrowserProfileTab();
+          } else {
+            if (st) st.innerText = 'Import error: ' + ((res && res.error) || 'Unknown error');
+          }
+        });
+      }
+
+      importPasswordsCsv() {
+        const shred = document.getElementById('chkShredCsv') ? document.getElementById('chkShredCsv').checked : true;
+        const st = document.getElementById('statusVaultImport');
+        if (st) st.innerText = 'Select exported passwords CSV...';
+        window.pywebview.api.import_passwords_csv_dialog(shred).then(res => {
+          if (res && res.ok) {
+            const shredNote = res.source_shredded ? ' (source CSV securely deleted)' : '';
+            if (st) st.innerText = `Encrypted & imported ${res.imported} accounts${shredNote}!`;
+            this.renderBrowserProfileTab();
+          } else if (res && res.cancelled) {
+            if (st) st.innerText = '';
+          } else {
+            if (st) st.innerText = 'Import error: ' + ((res && res.error) || 'Unknown error');
+          }
+        });
+      }
+
+      deleteVaultEntry(credId) {
+        window.pywebview.api.delete_vault_credential(credId).then(() => {
+          this.renderBrowserProfileTab();
+        });
       }
 
       openSettings() {
@@ -7653,6 +8027,29 @@ class AlpJsApi:
         if self._cfg.get_active_provider() == "local":
             self._last_loaded_local_model = self._llm_mgr.local_client.current_model
 
+        # Initialize Live Chromium Browser Pilot (Data Store + Playwright/Crawl4AI Engine + Native Pane)
+        self._browser_store = None
+        self._browser_pane = None
+        self._browser_engine = None
+        if HAS_BROWSER_PILOT:
+            try:
+                self._browser_store = AlpBrowserDataStore(BROWSER_PROFILE_DIR)
+                self._browser_pane = NativeChromiumBrowserPane(
+                    profile_dir=BROWSER_PROFILE_DIR,
+                    data_store=self._browser_store,
+                    on_open_import_settings=lambda: self._eval_js("if (window.alpApp) alpApp.openBrowserImportSettings();"),
+                    on_visibility_changed=lambda vis: self._push_state(),
+                )
+                self._browser_engine = AlpBrowserAgentEngine(
+                    get_cdp_url=self._browser_pane.get_cdp_url,
+                    ensure_pane_open=lambda: self._browser_pane.toggle_pane(True) if not self._browser_pane.is_visible() else None,
+                    open_tab_cb=lambda u: self._browser_pane.open_url(u, new_tab=True),
+                    get_active_url_cb=self._browser_pane.get_active_url,
+                )
+                self._mcp_mgr.set_browser_engine(self._browser_engine)
+            except Exception as _binit_err:
+                print(f"[ALP Pilot] Failed initializing browser pilot: {_binit_err}")
+
         # Connect configured MCP servers immediately so tools are active on launch
         try:
             self._mcp_mgr.start_servers()
@@ -7905,8 +8302,74 @@ class AlpJsApi:
                 "execution_mode": self._cfg.get("execution_mode", "ask_first"),
                 "is_running": self._is_running,
                 "pending_action": self._pending_action,
-                "attached_files": [f["name"] for f in self._active_turn_attachments]
+                "attached_files": [f["name"] for f in self._active_turn_attachments],
+                "browser_pane_open": bool(self._browser_pane and self._browser_pane.is_visible()),
             }
+
+    def _attach_browser_pane(self, start_open=True):
+        if self._browser_pane is not None and self._window is not None:
+            self._browser_pane.attach_to_window(self._window, start_open=start_open)
+
+    def toggle_browser_pane(self, visible=None):
+        """Toggles or sets visibility of the right-side resizable Chromium browser pane."""
+        if self._browser_pane is None:
+            return {"ok": False, "open": False}
+        is_open = self._browser_pane.toggle_pane(visible)
+        return {"ok": True, "open": is_open}
+
+    def browser_open_url(self, url, new_tab=False):
+        """Opens a URL directly inside ALP's right-side Chromium browser pane."""
+        if self._browser_pane is None:
+            return {"ok": False}
+        self._browser_pane.open_url(str(url or ""), new_tab=bool(new_tab))
+        return {"ok": True}
+
+    def get_browser_pilot_info(self):
+        """Returns live engine status, detected external browser profiles, and vault metadata (never passwords)."""
+        if not HAS_BROWSER_PILOT or self._browser_store is None:
+            return {"ok": False}
+        return {
+            "ok": True,
+            "profile_dir": str(BROWSER_PROFILE_DIR),
+            "engine": self._browser_engine.get_status() if self._browser_engine else {},
+            "detected_profiles": detect_browser_profiles() if detect_browser_profiles else [],
+            "bookmarks_count": len(self._browser_store.get_bookmarks()),
+            "history_count": len(self._browser_store.get_history(limit=800)),
+            "vault_entries": self._browser_store.list_vault_metadata(),
+            "vault_count": len(self._browser_store.list_vault_metadata()),
+        }
+
+    def import_browser_profile(self, profile_id):
+        """1-click read-only Bookmarks + Browsing History import from Chrome, Edge, Brave, or Firefox."""
+        if self._browser_store is None:
+            return {"ok": False, "error": "Browser store unavailable"}
+        res = self._browser_store.import_from_profile(str(profile_id or ""))
+        if res.get("ok") and self._browser_pane is not None:
+            self._browser_pane.refresh_bookmarks_bar()
+        return res
+
+    def import_passwords_csv_dialog(self, delete_after=True):
+        """Safe 2-step Password CSV import into ALP's DPAPI-encrypted local vault."""
+        if self._browser_store is None or self._window is None:
+            return {"ok": False, "error": "Browser vault unavailable"}
+        try:
+            res = self._window.create_file_dialog(
+                webview.OPEN_DIALOG,
+                allow_multiple=False,
+                file_types=("CSV Password Exports (*.csv)", "All files (*.*)"),
+            )
+            if not res:
+                return {"ok": False, "cancelled": True}
+            csv_path = res[0] if isinstance(res, (list, tuple)) else str(res)
+            return self._browser_store.import_passwords_csv(csv_path, delete_source_after=bool(delete_after))
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def delete_vault_credential(self, cred_id):
+        """Removes a saved credential from ALP's encrypted local vault."""
+        if self._browser_store is None:
+            return {"ok": False}
+        return {"ok": self._browser_store.delete_credential(str(cred_id or ""))}
 
     def toggle_provider(self, provider, enabled):
         """Toggles enable/disable state for an LLM provider."""
@@ -8032,7 +8495,7 @@ class AlpJsApi:
         return {"status": "ok"}
 
     def remove_mcp_server(self, server_name):
-        """Disconnects and removes an MCP server."""
+        """Disconnects, purges cache/tombstones, removes cloned folder, and unregisters an MCP server."""
         if server_name in self._mcp_mgr.active_clients:
             try:
                 self._mcp_mgr.active_clients[server_name].terminate()
@@ -8058,11 +8521,42 @@ class AlpJsApi:
         for t in to_del:
             del self._mcp_mgr.tools_catalog[t]
 
+        # Clear stale 'removed' tool tombstones so re-installing this server later restores all its tools
+        try:
+            tools_cfg = self._cfg.get("mcp_tools_config", {})
+            changed_tcfg = False
+            for t in to_del:
+                if t in tools_cfg:
+                    del tools_cfg[t]
+                    changed_tcfg = True
+            if changed_tcfg:
+                self._cfg.set("mcp_tools_config", tools_cfg)
+        except Exception:
+            pass
+
         servers = self._cfg.get("mcpServers", {})
+        srv_info = servers.get(server_name, {}) if isinstance(servers, dict) else {}
         if server_name in servers:
             del servers[server_name]
             self._cfg.set("mcpServers", servers)
-        self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog('[MCP] Disconnected and removed server: {server_name}');")
+
+        # Clean up managed folder under ~/.alp_terminal/mcp_servers/<server_name> so reinstalls start spotless
+        try:
+            managed_root = MCP_SERVERS_DIR.resolve()
+            candidate_dirs = [MCP_SERVERS_DIR / server_name]
+            if isinstance(srv_info, dict) and srv_info.get("cwd"):
+                candidate_dirs.append(Path(srv_info["cwd"]))
+            for cdir in candidate_dirs:
+                try:
+                    c_res = cdir.resolve()
+                    if c_res != managed_root and managed_root in c_res.parents and c_res.exists():
+                        _safe_rmtree(c_res)
+                except Exception:
+                    pass
+        except Exception:
+            pass
+
+        self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog('[MCP] Disconnected and cleanly removed server: {server_name}');")
         self._push_state()
         return {"status": "ok"}
 
@@ -8407,35 +8901,81 @@ class AlpJsApi:
                         safe_msg = msg.replace("'", "\\'")
                         self._eval_js(f"if (window.alpApp) alpApp.onUpdateProgress({pct}, '{safe_msg}');")
 
-            self._eval_js("if (window.alpApp) alpApp.onUpdateProgress(100, 'Update downloaded! Installing and restarting...');")
-            time.sleep(1.0)
+            self._eval_js("if (window.alpApp) alpApp.onUpdateProgress(98, 'Verifying downloaded package integrity...');")
+
+            # Integrity check: verify downloaded size & PE header (Windows .exe) before executing
+            if not temp_target.exists() or temp_target.stat().st_size < 1024 * 100:
+                raise RuntimeError("Downloaded update package is incomplete or empty.")
+            if total_size > 0 and temp_target.stat().st_size != total_size:
+                raise RuntimeError(
+                    f"Download size mismatch ({temp_target.stat().st_size} vs expected {total_size} bytes). Please retry."
+                )
+            if sys.platform == "win32":
+                with open(temp_target, "rb") as vf:
+                    if vf.read(2) != b"MZ":
+                        raise RuntimeError("Downloaded file is not a valid Windows executable (.exe).")
+
+            self._eval_js("if (window.alpApp) alpApp.onUpdateProgress(100, 'Verified! Installing cleanly and restarting...');")
+            time.sleep(0.8)
 
             if sys.platform == "win32":
-                bat_path = temp_dir / "alp_in_app_updater.bat"
-                current_exe = Path(sys.executable).resolve()
-                default_exe = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "ALP Terminal" / "ALP_Terminal_Win64.exe"
+                # Gracefully stop child MCP servers before exiting so no DLL/file handles remain locked
+                try:
+                    self._mcp_mgr.stop_all()
+                except Exception:
+                    pass
 
+                bat_path = temp_dir / f"alp_in_app_updater_{os.getpid()}.bat"
+                is_frozen = bool(getattr(sys, "frozen", False))
+                current_exe = Path(sys.executable).resolve() if is_frozen else None
+                default_exe = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "ALP Terminal" / "ALP_Terminal_Win64.exe"
+                launch_exe = current_exe if (current_exe and current_exe.exists()) else default_exe
+                old_pid = os.getpid()
+
+                # Industry-standard updater script:
+                # 1. Scrub PyInstaller _MEIPASS / Python env vars to prevent DLL load errors.
+                # 2. Wait until old ALP PID exits completely (releasing all EXE/DLL locks).
+                # 3. Run Inno Setup silently with /CLOSEAPPLICATIONS.
+                # 4. Relaunch via explorer.exe so Windows starts the new binary with a 100% clean system environment.
                 bat_content = f"""@echo off
 chcp 65001 >nul
 setlocal
+set "_MEIPASS="
+set "_MEIPASS2="
+set "PYTHONHOME="
+set "PYTHONPATH="
 set "SETUP_PATH={temp_target}"
-set "CURRENT_EXE={current_exe}"
+set "LAUNCH_EXE={launch_exe}"
 set "DEFAULT_EXE={default_exe}"
+set "OLD_PID={old_pid}"
 
-timeout /t 2 /nobreak >nul
+set /a WAIT_COUNT=0
+:wait_pid
+tasklist /FI "PID eq %OLD_PID%" 2>nul | find "%OLD_PID%" >nul
+if not errorlevel 1 (
+    set /a WAIT_COUNT+=1
+    if %WAIT_COUNT% LSS 30 (
+        timeout /t 1 /nobreak >nul
+        goto wait_pid
+    )
+)
+
+timeout /t 1 /nobreak >nul
 
 if exist "%SETUP_PATH%" (
-    start /wait "" "%SETUP_PATH%" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-    del "%SETUP_PATH%" 2>nul
+    start /wait "" "%SETUP_PATH%" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS
+    del /f /q "%SETUP_PATH%" 2>nul
 )
 
-if exist "%CURRENT_EXE%" (
-    start "" "%CURRENT_EXE%"
-) else if exist "%DEFAULT_EXE%" (
-    start "" "%DEFAULT_EXE%"
+timeout /t 1 /nobreak >nul
+
+if exist "%DEFAULT_EXE%" (
+    explorer.exe "%DEFAULT_EXE%"
+) else if exist "%LAUNCH_EXE%" (
+    explorer.exe "%LAUNCH_EXE%"
 )
 
-(goto) 2>nul & del "%~f0"
+(goto) 2>nul & del /f /q "%~f0"
 """
                 bat_path.write_text(bat_content, encoding="utf-8")
 
@@ -8443,10 +8983,17 @@ if exist "%CURRENT_EXE%" (
                 CREATE_NEW_PROCESS_GROUP = 0x00000200
                 subprocess.Popen(
                     ["cmd.exe", "/c", str(bat_path)],
+                    env=get_clean_subproc_env(),
                     creationflags=DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP,
                     close_fds=True
                 )
-                time.sleep(0.5)
+                # Graceful window close first so PyInstaller bootloader cleans up _MEI temp DLLs
+                try:
+                    if self._window:
+                        self._window.destroy()
+                except Exception:
+                    pass
+                time.sleep(1.5)
                 os._exit(0)
             elif sys.platform == "darwin":
                 subprocess.Popen(["open", str(temp_target)])
@@ -8459,28 +9006,58 @@ if exist "%CURRENT_EXE%" (
             self._eval_js(f"if (window.alpApp) alpApp.onUpdateError('{err_msg}');")
 
     def install_mcp(self, source):
-        """Installs MCP server from GitHub URL or package, registers tools, and returns result."""
+        """Installs or reinstalls an MCP server cleanly with targeted single-server schema refresh."""
         source = (source or "").strip()
         if not source:
             return {"status": "error", "message": "Source cannot be empty."}
         try:
             self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog('[MCP Install] Starting install: {source}...');")
-            res = self._mcp_mgr.install_from_online(source, log_cb=lambda msg: self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog({json.dumps(msg)});"))
-            srv_raw = res.get("server") if isinstance(res, dict) else "server"
-            server_name = (srv_raw.get("name") or res.get("name") or "server") if isinstance(srv_raw, dict) else (srv_raw or "server")
-            self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog('[MCP Install] Successfully installed: {server_name}');")
-            self._mcp_mgr.start_servers(force_refresh=True, log_cb=lambda m: self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog({json.dumps(m)});"))
-            tools = [t for t, (s, _) in self._mcp_mgr.tools_catalog.items() if s == server_name]
-            tool_cnt = len(tools)
+            res = self._mcp_mgr.install_from_online(
+                source,
+                log_cb=lambda msg: self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog({json.dumps(msg)});")
+            )
+            # Handle JSON snippets registering multiple servers or single-server installs
+            server_names = []
+            if isinstance(res, dict):
+                if isinstance(res.get("servers"), list):
+                    server_names = [str(s) for s in res["servers"] if s]
+                else:
+                    srv_raw = res.get("server")
+                    if isinstance(srv_raw, dict):
+                        server_names = [str(srv_raw.get("name") or res.get("name") or "server")]
+                    elif srv_raw:
+                        server_names = [str(srv_raw)]
+            if not server_names:
+                server_names = ["server"]
+
+            total_tools = 0
+            last_err = ""
+            for sname in server_names:
+                self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog('[MCP Install] Probing tools for: {sname}...');")
+                probed_tools, err_detail = self._mcp_mgr.refresh_server(
+                    sname,
+                    log_cb=lambda m: self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog({json.dumps(m)});")
+                )
+                total_tools += len(probed_tools)
+                if err_detail:
+                    last_err = err_detail
+
+            server_label = ", ".join(server_names)
             self._push_state()
-            if tool_cnt == 0:
+            if total_tools == 0:
+                detail = f" ({last_err})" if last_err else ""
                 return {
                     "status": "error",
-                    "name": server_name,
+                    "name": server_label,
                     "tool_count": 0,
-                    "message": "Server process started but 0 tools were registered. (Missing arguments like --db-path or auth tokens?)"
+                    "message": f"Server installed but 0 tools were registered{detail}."
                 }
-            return {"status": "success", "name": server_name, "tool_count": tool_cnt, "message": f"Connected ({tool_cnt} tools registered)"}
+            return {
+                "status": "success",
+                "name": server_label,
+                "tool_count": total_tools,
+                "message": f"Connected ({total_tools} tools registered)"
+            }
         except Exception as e:
             err_msg = str(e)
             self._eval_js(f"if (window.alpApp) alpApp.appendErrorLog('[MCP Install Failed] {err_msg}');")
@@ -9150,15 +9727,17 @@ def main():
         "ALP — Lightweight Agentic Terminal",
         html=HTML_UI,
         js_api=bridge,
-        width=1220,
-        height=820,
-        min_size=(900, 600),
+        width=1460,
+        height=860,
+        min_size=(960, 620),
         background_color="#F9F9F9"
     )
     bridge.set_window(win)
 
     def on_loaded():
-        time.sleep(0.3)
+        time.sleep(0.35)
+        bridge._attach_browser_pane(start_open=True)
+        time.sleep(0.25)
         bridge._push_state()
 
     def on_closing():

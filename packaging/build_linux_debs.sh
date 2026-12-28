@@ -4,7 +4,7 @@
 #   2. dist/ALP_Terminal_WSL_CLI.deb     (Headless WSL / Linux VM / SSH oterm-style TUI only)
 set -euo pipefail
 
-VERSION="${1:-1.9.5}"
+VERSION="${1:-2.0}"
 VERSION="${VERSION#v}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_DIR="${ROOT_DIR}/dist"
@@ -38,6 +38,9 @@ find "${WSL_LIB}/vendor" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/nu
 
 cp "${ROOT_DIR}/alp.py" "${WSL_LIB}/alp.py"
 cp "${ROOT_DIR}/alp_tui.py" "${WSL_LIB}/alp_tui.py"
+cp "${ROOT_DIR}/alp_browser_pane.py" "${WSL_LIB}/alp_browser_pane.py"
+cp "${ROOT_DIR}/alp_browser_engine.py" "${WSL_LIB}/alp_browser_engine.py"
+cp "${ROOT_DIR}/alp_profile_migrator.py" "${WSL_LIB}/alp_profile_migrator.py"
 cp "${ROOT_DIR}/LICENSE" "${WSL_LIB}/LICENSE"
 if [ -f "${ROOT_DIR}/assets/alp.png" ]; then
     cp "${ROOT_DIR}/assets/alp.png" "${WSL_LIB}/assets/alp.png"
@@ -63,12 +66,12 @@ Conflicts: alp-terminal
 Replaces: alp-terminal
 Maintainer: netizen4-bit2 <https://github.com/netizen4-bit2/alpai>
 Homepage: https://netizen4-bit2.github.io/alpai/
-Description: ALP Terminal (WSL & Linux CLI Edition) — Sovereign AI Agent & FastMCP TUI
+Description: ALP Terminal (WSL & Linux CLI Edition) — Sovereign AI Agent, Browser Engine & FastMCP TUI
  Open-source, zero-telemetry oterm-style terminal AI agent for WSL, Ubuntu VMs,
  and headless Linux servers. Connects local Ollama and BYOK cloud LLMs
- (Gemini, Groq, OpenRouter, DeepSeek/Custom) with Lazy-Start FastMCP tools,
- Agent Skills (SKILL.md), Safety Gate, and 4-Pillar Quant Engine.
- No GTK or pywebview desktop dependencies required.
+ (Gemini, Groq, OpenRouter, DeepSeek/Custom) with Playwright + Crawl4AI CDP
+ browser tools, Lazy-Start FastMCP, Agent Skills (SKILL.md), Safety Gate,
+ and 4-Pillar Quant Engine. No GTK or pywebview desktop dependencies required.
 EOF
 
 chmod 755 "${WSL_PKG}/DEBIAN"
@@ -96,6 +99,9 @@ find "${GUI_LIB}/vendor" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/nu
 
 cp "${ROOT_DIR}/alp.py" "${GUI_LIB}/alp.py"
 cp "${ROOT_DIR}/alp_tui.py" "${GUI_LIB}/alp_tui.py"
+cp "${ROOT_DIR}/alp_browser_pane.py" "${GUI_LIB}/alp_browser_pane.py"
+cp "${ROOT_DIR}/alp_browser_engine.py" "${GUI_LIB}/alp_browser_engine.py"
+cp "${ROOT_DIR}/alp_profile_migrator.py" "${GUI_LIB}/alp_profile_migrator.py"
 cp "${ROOT_DIR}/LICENSE" "${GUI_LIB}/LICENSE"
 cp "${ROOT_DIR}/assets/"* "${GUI_LIB}/assets/" 2>/dev/null || true
 
@@ -173,11 +179,12 @@ Conflicts: alp-terminal-wsl
 Replaces: alp-terminal-wsl
 Maintainer: netizen4-bit2 <https://github.com/netizen4-bit2/alpai>
 Homepage: https://netizen4-bit2.github.io/alpai/
-Description: ALP Terminal (Ubuntu Desktop GUI + TUI) — Sovereign AI Agent & FastMCP Client
+Description: ALP Terminal (Ubuntu Desktop GUI + TUI) — Sovereign AI Agent, Browser Engine & FastMCP Client
  Open-source, zero-telemetry desktop AI agent terminal & FastMCP client for
  Ubuntu & Debian Linux. Includes both the full desktop GUI (alp-gui) and the
  oterm-style terminal UI (alp) sharing local Ollama, BYOK cloud LLMs,
- Lazy-Start FastMCP tools, Agent Skills, Safety Gate, and 4-Pillar Quant Engine.
+ Chromium + Playwright + Crawl4AI CDP browser automation, Browser Profile
+ Importer, Lazy-Start FastMCP, Agent Skills, Safety Gate, and 4-Pillar Quant Engine.
 EOF
 
 chmod 755 "${GUI_PKG}/DEBIAN"

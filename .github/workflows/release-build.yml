@@ -38,7 +38,7 @@ jobs:
             done
             iconutil -c icns dist/alp.iconset -o assets/alp.icns
           fi
-          pyinstaller --noconfirm --noconsole --onefile --windowed --icon=assets/alp.icns --add-data "assets:assets" --name=ALP_Terminal_Mac --collect-all webview alp.py
+          pyinstaller --noconfirm --noconsole --onefile --windowed --icon=assets/alp.icns --add-data "assets:assets" --name=ALP_Terminal_Mac --collect-all webview --hidden-import=alp_browser_pane --hidden-import=alp_browser_engine --hidden-import=alp_profile_migrator --hidden-import=cryptography --hidden-import=cryptography.fernet --hidden-import=playwright --hidden-import=playwright.sync_api alp.py
 
       - name: Package Mac App into DMG Installer
         run: |
@@ -94,9 +94,9 @@ jobs:
       - name: Compile Windows Executable
         run: |
           if (Test-Path "assets/alp.ico") {
-            pyinstaller --noconfirm --noconsole --onefile --icon=assets/alp.ico --add-data "assets;assets" --name=ALP_Terminal_Win64 --collect-all webview alp.py
+            pyinstaller --noconfirm --noconsole --onefile --icon=assets/alp.ico --add-data "assets;assets" --name=ALP_Terminal_Win64 --collect-all webview --hidden-import=alp_browser_pane --hidden-import=alp_browser_engine --hidden-import=alp_profile_migrator --hidden-import=cryptography --hidden-import=cryptography.fernet --hidden-import=playwright --hidden-import=playwright.sync_api alp.py
           } else {
-            pyinstaller --noconfirm --noconsole --onefile --name=ALP_Terminal_Win64 --collect-all webview alp.py
+            pyinstaller --noconfirm --noconsole --onefile --name=ALP_Terminal_Win64 --collect-all webview --hidden-import=alp_browser_pane --hidden-import=alp_browser_engine --hidden-import=alp_profile_migrator --hidden-import=cryptography --hidden-import=cryptography.fernet --hidden-import=playwright --hidden-import=playwright.sync_api alp.py
           }
 
       - name: Build Windows Installer (Inno Setup)

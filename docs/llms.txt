@@ -1,12 +1,12 @@
 # ALP Terminal (alpai)
 
-> Free, open-source, zero-telemetry AI agent desktop app & FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu/Debian Linux GUI (.deb), and headless WSL / Linux VM Terminal (oterm-style .deb TUI). Run offline Ollama models or BYOK cloud APIs (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.
+> Free, open-source, zero-telemetry AI agent desktop app with built-in resizable Chromium browser, Playwright + Crawl4AI live CDP automation engine, safe Chrome/Edge/Firefox profile & vault migration, and FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu/Debian Linux GUI (.deb), and headless WSL / Linux VM Terminal (oterm-style .deb TUI). Run offline Ollama models or BYOK cloud APIs (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.
 
-## Core Pages & v1.9.5 Installers
-- [Home](https://netizen4-bit2.github.io/alpai/): Overview, features, supported models, and v1.9.5 installers for Windows, macOS, Ubuntu Linux GUI, and WSL CLI.
-- [Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5):
-  - Windows 64-bit Inno Setup Wizard: `ALP_Setup_Win64.exe`
-  - macOS Native Disk Image: `ALP_Mac_Installer.dmg`
+## Core Pages & v2.0 Installers
+- [Home](https://netizen4-bit2.github.io/alpai/): Overview, built-in Chromium + Playwright + Crawl4AI browser engine, supported models, and v2.0 installers for Windows, macOS, Ubuntu Linux GUI, and WSL CLI.
+- [Release v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0):
+  - Windows 64-bit Inno Setup Wizard (with native resizable Chromium browser pane): `ALP_Setup_Win64.exe`
+  - macOS Native Disk Image (with Chromium CDP bridge): `ALP_Mac_Installer.dmg`
   - Ubuntu / Debian Desktop GUI (`alp-gui` + `alp` TUI): `ALP_Terminal_Ubuntu_GUI.deb` (`sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb`)
   - Headless WSL / Linux VM / SSH Terminal (`oterm`-style `alp` TUI, zero pywebview/GTK): `ALP_Terminal_WSL_CLI.deb` (`sudo apt install ./ALP_Terminal_WSL_CLI.deb && alp`)
 - [Blog](https://netizen4-bit2.github.io/alpai/blog/): Engineering guides on local AI agents, FastMCP, and privacy-first automation.

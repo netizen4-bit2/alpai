@@ -1,7 +1,7 @@
 # ALP (Agentic Local Processing) Terminal
 
 <p align="center">
-  <strong>Open-Source Sovereign AI Agent Desktop App &amp; FastMCP Client — Zero-Telemetry Local Ollama, OpenAI-Compatible APIs &amp; Automation Terminal for Windows, macOS, and Linux.</strong>
+  <strong>Open-Source Sovereign AI Agent Desktop App, Built-In Chromium Browser (Playwright + Crawl4AI) &amp; FastMCP Client — Zero-Telemetry Local Ollama, OpenAI-Compatible APIs &amp; Automation Terminal for Windows, macOS, Linux, and WSL.</strong>
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Website-Live_Site-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Website"></a>
-  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/Release-v1.9.5-18181B.svg?style=for-the-badge" alt="Release"></a>
+  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/Release-v2.0-18181B.svg?style=for-the-badge" alt="Release"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge" alt="License"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Support-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
   <a href="https://www.patreon.com/netizen4_bit"><img src="https://img.shields.io/badge/Patreon-Support-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
@@ -32,7 +32,7 @@
 
 ## Download latest release
 
-🔗 **[Download latest Windows, macOS, Ubuntu Linux GUI & WSL Terminal installers (v1.9.5)](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**
+🔗 **[Download latest Windows, macOS, Ubuntu Linux GUI & WSL Terminal installers (v2.0)](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)**
 
 ---
 
@@ -133,8 +133,15 @@ flowchart TD
 - Automatically discovers, ingests, and mounts reusable **Agent Skills** (`SKILL.md`) found inside connected repositories or the local `skills/` folder.
 - Enforces deterministic AI agent automation workflows on both local and cloud models (e.g., 4-Tier ATS filtering, OSINT recon, academic bibliometrics).
 
-### 4. Local Knowledge & Zero-Leak Document Processing
+### 4. Built-In Resizable Chromium Browser + Playwright + Crawl4AI Engine *(New in v2.0)*
+- **Live Split-Pane Real Chromium Browser:** Open a resizable multi-tab Chromium browser directly on the right side of ALP Terminal (native Edge WebView2 split pane on Windows; persistent Chromium CDP sidecar on macOS & Linux). Log into Gmail, GitHub, LinkedIn, and real web portals with persistent cookies, sessions, and native Chromium password autosave stored locally in `~/.alp_terminal/browser_profile/`.
+- **Playwright + Crawl4AI Live CDP Bridge (`127.0.0.1:9222`):** Watch ALP navigate, click, fill forms, list tabs, and extract clean Crawl4AI-grade Markdown directly inside your live authenticated browser session—with zero duplicate browser RAM overhead and `<untrusted_web_content>` prompt-injection isolation.
+- **Safe Browser Profile Migration & DPAPI Encrypted Vault:** 1-click read-only **Bookmarks & Browsing History** import from Chrome, Edge, Brave, and Firefox, plus a safe 2-step **Passwords CSV** importer encrypted locally with Windows DPAPI + AES/Fernet (with automatic secure source-file shredding and toolbar autofill—passwords are never exposed to LLM prompts).
+
+### 5. Local Knowledge, Bulletproof MCP & DLL-Free Auto-Updater
 - Native, in-memory text extraction for `.pdf`, `.docx`, `.txt`, `.csv`, and `.md` documents directly into your local AI workspace without external cloud parsers.
+- **Self-Healing MCP Connections & Clean Reinstalls:** UTF-8 safe pipes, 60-second cold-start tolerance with automatic retry/respawn, targeted single-server schema refresh, and clean read-only `.git` directory cleanup on remove/reinstall.
+- **Industry-Standard Auto-Updater:** Download integrity & PE header verification, PyInstaller `_MEI` PATH scrubbing, PID exit wait loop, and clean environment relaunch with zero DLL conflicts.
 
 ---
 
@@ -154,15 +161,15 @@ python alp.py --tui  # Terminal UI (oterm-style TUI for WSL / SSH / Linux)
 
 ---
 
-### 📦 Option 2: Pre-Compiled Industry-Standard Installers (v1.9.5)
+### 📦 Option 2: Pre-Compiled Industry-Standard Installers (v2.0)
 
 ### Windows (`.exe` Setup Wizard)
-1. Download **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Setup_Win64.exe)** from **[Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**.
+1. Download **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Setup_Win64.exe)** from **[Release v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)**.
 2. Run the Inno Setup wizard to complete installation (Desktop and Start Menu shortcuts with the Turkuaz Runic `𐰀` icon are created automatically).
 3. *(Optional for Local AI)* Ensure [Ollama](https://ollama.com/) is running either on Windows or inside WSL (`ollama serve`).
 
 ### macOS (`.dmg` Drag-and-Drop)
-1. Download **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Mac_Installer.dmg)** from **[Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**.
+1. Download **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Mac_Installer.dmg)** from **[Release v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)**.
 2. Open the disk image and drag **ALP Terminal** (`ALP_Terminal_Mac.app`) into your `/Applications` directory.
 3. **First-Time Launch (Apple Gatekeeper Verification):**
    Because ALP Terminal is distributed directly without Apple's commercial developer fee certificate, macOS Gatekeeper may show a warning on first launch: *"ALP_Terminal_Mac can't be opened because Apple cannot check it for malicious software"*. You only need to approve it **once** using any of the following methods:
@@ -176,7 +183,7 @@ python alp.py --tui  # Terminal UI (oterm-style TUI for WSL / SSH / Linux)
 
 ### Ubuntu / Debian Linux Desktop GUI (`.deb` Package — `alp-gui`)
 Provides the **exact same desktop GUI interface** as Windows and macOS (native GTK/WebKit2GTK rendering, application launcher icon, plus the `alp` terminal TUI):
-1. Download **[`ALP_Terminal_Ubuntu_GUI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_Ubuntu_GUI.deb)** from **[Release v1.9.5](https://github.com/netizen4-bit2/alpai/releases/tag/v1.9.5)**.
+1. Download **[`ALP_Terminal_Ubuntu_GUI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_Ubuntu_GUI.deb)** from **[Release v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)**.
 2. Install with `apt` (automatically resolves GTK/WebKit2GTK libraries):
    ```bash
    sudo apt update
@@ -190,9 +197,9 @@ Provides the **exact same desktop GUI interface** as Windows and macOS (native G
 
 ### WSL, Linux Virtual Machines & Headless Servers (`.deb` Package — `alp` TUI)
 A lightweight, `oterm`-style interactive terminal interface (**no pywebview, no GTK, no X11/Wayland required**) with **100% of ALP's capabilities**: all 5 LLM brains (native WSL Ollama, Gemini, Groq, OpenRouter, Custom API), Lazy-Start FastMCP tools & 1-click installer, Domain Skills (`SKILL.md`), 4-Pillar Quant Engine, Safety Gate (`Ask First` / `Turbo` / `Full Run`), and local file attachments (`.pdf`, `.docx`, `.csv`).
-1. Inside your **WSL (Ubuntu/Debian)** or Linux VM terminal, download and install **[`ALP_Terminal_WSL_CLI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb)**:
+1. Inside your **WSL (Ubuntu/Debian)** or Linux VM terminal, download and install **[`ALP_Terminal_WSL_CLI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_WSL_CLI.deb)**:
    ```bash
-   wget https://github.com/netizen4-bit2/alpai/releases/download/v1.9.5/ALP_Terminal_WSL_CLI.deb
+   wget https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_WSL_CLI.deb
    sudo apt install ./ALP_Terminal_WSL_CLI.deb
    ```
 2. Launch ALP directly inside your WSL or SSH terminal:
