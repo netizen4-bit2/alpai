@@ -31,6 +31,41 @@ DEFAULT_BOOKMARKS = [
     {"title": "GitHub", "url": "https://github.com/", "folder": "Bar"},
 ]
 
+SENSITIVE_AI_SHIELD_DOMAINS = (
+    "accounts.google.com",
+    "mail.google.com",
+    "myaccount.google.com",
+    "drive.google.com",
+    "colab.research.google.com",
+    "paypal.com",
+    "stripe.com",
+    "binance.com",
+    "coinbase.com",
+    "wise.com",
+    "revolut.com",
+    "1password.com",
+    "bitwarden.com",
+    "lastpass.com",
+    "login.microsoftonline.com",
+    "login.live.com",
+    "appleid.apple.com",
+)
+
+
+def is_sensitive_url(url: str) -> bool:
+    u = (url or "").lower()
+    if not u:
+        return False
+    try:
+        host = (urllib.parse.urlparse(u).hostname or "").lower()
+    except Exception:
+        host = u
+    if any(host == d or host.endswith("." + d) for d in SENSITIVE_AI_SHIELD_DOMAINS):
+        return True
+    if any(kw in host for kw in ("bank", "ebanking", "onlinebanking")):
+        return True
+    return False
+
 
 def _pick_free_cdp_port(preferred: int = 9222) -> int:
     for port in [preferred, 9223, 9224, 9225, 9226, 9229]:
@@ -135,6 +170,9 @@ class _SidecarChromiumBrowserPane:
     def get_active_url(self) -> str:
         return self._active_url
 
+    def is_active_tab_shielded(self) -> tuple[bool, str]:
+        return is_sensitive_url(self._active_url), self._active_url
+
     def get_tabs_info(self) -> list[dict[str, Any]]:
         return [{"index": 0, "id": 1, "title": "Chromium", "url": self._active_url, "active": True}] if self.is_visible() else []
 
@@ -228,6 +266,8 @@ class _BrowserTab:
         self.webview = None
         self.ready = False
         self.pending_url: str | None = initial_url
+        self.ai_shielded: bool = is_sensitive_url(initial_url)
+        self.user_override_host: str = ""
 
 
 if _WIN_WEBVIEW2_OK:
@@ -266,6 +306,7 @@ if _WIN_WEBVIEW2_OK:
             self._content_host = None
             self._cdp_badge = None
             self._vault_btn = None
+            self._shield_btn = None
 
         def get_cdp_url(self) -> str | None:
             if not self._attached:
@@ -279,6 +320,12 @@ if _WIN_WEBVIEW2_OK:
             if 0 <= self._active_tab_idx < len(self._tabs):
                 return self._tabs[self._active_tab_idx].url or ""
             return ""
+
+        def is_active_tab_shielded(self) -> tuple[bool, str]:
+            if 0 <= self._active_tab_idx < len(self._tabs):
+                t = self._tabs[self._active_tab_idx]
+                return bool(t.ai_shielded), (t.url or "")
+            return False, ""
 
         def get_tabs_info(self) -> list[dict[str, Any]]:
             return [
@@ -484,19 +531,23 @@ if _WIN_WEBVIEW2_OK:
 
             right_nav = WinForms.FlowLayoutPanel()
             right_nav.Dock = WinForms.DockStyle.Right
-            right_nav.Width = 148
+            right_nav.Width = 268
             right_nav.WrapContents = False
             right_nav.BackColor = Color.White
 
             btn_star = self._make_flat_btn("★", 28, 28, font_size=10.5)
             btn_star.Click += lambda s, e: self._bookmark_current_page()
 
-            btn_vault = self._make_flat_btn("Key", 38, 28, font_size=8.5)
+            btn_shield = self._make_flat_btn("AI Open", 82, 28, font_size=8.0)
+            btn_shield.Click += lambda s, e: self._toggle_active_tab_shield()
+            self._shield_btn = btn_shield
+
+            btn_vault = self._make_flat_btn("Key", 48, 28, font_size=8.5)
             btn_vault.ForeColor = Color.FromArgb(24, 24, 27)
             btn_vault.Click += lambda s, e: self._show_vault_menu()
             self._vault_btn = btn_vault
 
-            btn_imp = self._make_flat_btn("Import", 48, 28, font_size=8.5)
+            btn_imp = self._make_flat_btn("Import", 68, 28, font_size=8.5)
             btn_imp.Click += lambda s, e: self._trigger_import_modal()
 
             cdp_lbl = WinForms.Label()
@@ -508,6 +559,7 @@ if _WIN_WEBVIEW2_OK:
             self._cdp_badge = cdp_lbl
 
             right_nav.Controls.Add(btn_star)
+            right_nav.Controls.Add(btn_shield)
             right_nav.Controls.Add(btn_vault)
             right_nav.Controls.Add(btn_imp)
             right_nav.Controls.Add(cdp_lbl)
@@ -628,8 +680,17 @@ if _WIN_WEBVIEW2_OK:
                     try:
                         new_u = str(core.Source or "")
                         tab.url = new_u
-                        if self._is_active_tab(tab) and self._url_box is not None and not self._url_box.Focused:
-                            self._url_box.Text = new_u
+                        host = (urllib.parse.urlparse(new_u).hostname or "").lower()
+                        if is_sensitive_url(new_u):
+                            if tab.user_override_host != host:
+                                tab.ai_shielded = True
+                        else:
+                            if tab.user_override_host != host:
+                                tab.ai_shielded = False
+                        if self._is_active_tab(tab):
+                            if self._url_box is not None and not self._url_box.Focused:
+                                self._url_box.Text = new_u
+                            self._update_shield_btn_ui()
                         self.data_store.record_visit(new_u, tab.title)
                     except Exception:
                         pass
@@ -683,7 +744,32 @@ if _WIN_WEBVIEW2_OK:
             active = self._tabs[idx]
             if self._url_box is not None:
                 self._url_box.Text = active.url or ""
+            self._update_shield_btn_ui()
             self._rebuild_tab_strip_ui()
+
+        def _update_shield_btn_ui(self):
+            if self._shield_btn is None:
+                return
+            shielded, _ = self.is_active_tab_shielded()
+            if shielded:
+                self._shield_btn.Text = "Shield ON"
+                self._shield_btn.BackColor = Color.FromArgb(220, 252, 231)
+                self._shield_btn.ForeColor = Color.FromArgb(21, 128, 61)
+            else:
+                self._shield_btn.Text = "AI Open"
+                self._shield_btn.BackColor = Color.Transparent
+                self._shield_btn.ForeColor = Color.FromArgb(75, 85, 99)
+
+        def _toggle_active_tab_shield(self):
+            if not (0 <= self._active_tab_idx < len(self._tabs)):
+                return
+            tab = self._tabs[self._active_tab_idx]
+            tab.ai_shielded = not tab.ai_shielded
+            try:
+                tab.user_override_host = (urllib.parse.urlparse(tab.url or "").hostname or "").lower()
+            except Exception:
+                tab.user_override_host = ""
+            self._update_shield_btn_ui()
 
         def _close_tab_ui(self, idx: int):
             if not (0 <= idx < len(self._tabs)):

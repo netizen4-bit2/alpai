@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="favicon.png?v=2.0">
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.0">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.0">
-  <link rel="apple-touch-icon" href="favicon.png?v=2.0">
-  <title>ALP Terminal v2.0 — Open-Source Local AI Agent, Built-In Chromium Browser (Playwright + Crawl4AI) &amp; FastMCP Client</title>
-  <meta name="description" content="Free, open-source, zero-telemetry AI agent with built-in resizable Chromium browser, Playwright + Crawl4AI CDP engine, safe browser profile import, and FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu Linux GUI (.deb), and headless WSL / Linux VM Terminal (.deb).">
-  <meta name="keywords" content="ALP Terminal, built-in Chromium AI browser, Playwright AI agent, Crawl4AI desktop app, MCP client, FastMCP, Model Context Protocol, local AI desktop app, Ollama GUI, oterm alternative, WSL AI agent, Ubuntu .deb AI app, Claude Desktop alternative, open-source AI agent, zero telemetry, sovereign AI, LeadDirect MCP, ScholarDirect MCP, JobsDirect MCP, DeepSeek, Gemini, Groq">
+  <link rel="icon" type="image/png" href="favicon.png?v=2.5">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.5">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.5">
+  <link rel="apple-touch-icon" href="favicon.png?v=2.5">
+  <title>ALP Terminal v2.5 — Open-Source Local AI Agent, Free Colab GPU Brain, Built-In Chromium Browser &amp; FastMCP Client</title>
+  <meta name="description" content="Free, open-source, zero-telemetry AI agent with 1-click model-agnostic Google Colab T4/L4 GPU connection (Hugging Face GGUF), built-in resizable Chromium browser (Playwright + Crawl4AI + Per-Tab AI Shield), and FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu Linux GUI (.deb), and WSL (.deb).">
+  <meta name="keywords" content="ALP Terminal, Google Colab GPU LLM, Hugging Face GGUF Colab, Gradio tunnel Ollama, built-in Chromium AI browser, Playwright AI agent, Crawl4AI desktop app, AI Shield browser privacy, MCP client, FastMCP, local AI desktop app, Ollama GUI, oterm alternative, WSL AI agent, Ubuntu .deb AI app, Claude Desktop alternative, open-source AI agent, zero telemetry, sovereign AI">
   <meta name="author" content="netizen4-bit2">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://netizen4-bit2.github.io/alpai/">
@@ -17,15 +17,15 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://netizen4-bit2.github.io/alpai/">
-  <meta property="og:title" content="ALP Terminal v2.0 — Local AI Agent, Built-In Chromium Browser (Playwright + Crawl4AI) &amp; FastMCP Client">
-  <meta property="og:description" content="Own your AI workflow. Zero-telemetry Desktop GUI with built-in resizable Chromium browser (Playwright + Crawl4AI CDP), safe profile migration, and oterm-style WSL/Linux CLI (.exe, .dmg, .deb).">
+  <meta property="og:title" content="ALP Terminal v2.5 — Local AI Agent, Free Colab GPU Brain (Hugging Face GGUF) &amp; Built-In Chromium Browser">
+  <meta property="og:description" content="Run any Hugging Face GGUF model on Google Colab T4/L4 GPU in 1 click, browse with Per-Tab AI Shield + Playwright &amp; Crawl4AI, and connect FastMCP tools on Windows, macOS, Ubuntu &amp; WSL.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ALP Terminal v2.0 — Local AI Agent + Built-In Chromium Browser (Playwright + Crawl4AI)">
-  <meta name="twitter:description" content="Open-source Claude Desktop &amp; oterm alternative with resizable real Chromium browser, Playwright + Crawl4AI live CDP automation, 100% offline Ollama, BYOK LLMs &amp; 1-click FastMCP.">
+  <meta name="twitter:title" content="ALP Terminal v2.5 — Local AI Agent + Free Colab GPU (HF GGUF) + Built-In Chromium Browser">
+  <meta name="twitter:description" content="Open-source Claude Desktop &amp; oterm alternative with 1-click Google Colab T4/L4 GPU Hugging Face GGUF runner, resizable Chromium browser with AI Shield, Playwright + Crawl4AI &amp; 1-click FastMCP.">
 
   <!-- Schema.org Structured Data for Google Search & AI Engines (GEO) -->
   <script type="application/ld+json">
@@ -35,8 +35,8 @@
     "name": "ALP (Agentic Local Processing) Terminal",
     "alternateName": "ALP AI Agentic Terminal",
     "url": "https://netizen4-bit2.github.io/alpai/",
-    "downloadUrl": "https://github.com/netizen4-bit2/alpai/releases/tag/v2.0",
-    "softwareVersion": "2.0",
+    "downloadUrl": "https://github.com/netizen4-bit2/alpai/releases/tag/v2.5",
+    "softwareVersion": "2.5",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows 10/11, macOS, Ubuntu Linux, Debian Linux, WSL2",
     "isAccessibleForFree": true,
@@ -47,18 +47,16 @@
     },
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "codeRepository": "https://github.com/netizen4-bit2/alpai",
-    "description": "Open-source, zero-telemetry desktop AI agent with built-in resizable Chromium browser, Playwright + Crawl4AI CDP automation engine, safe Chrome/Edge/Firefox profile migration, and oterm-style headless WSL/Linux terminal client connecting local Ollama models and BYOK cloud LLMs to Model Context Protocol tools.",
+    "description": "Open-source, zero-telemetry desktop AI agent with 1-click model-agnostic Google Colab T4/L4 GPU runner (Hugging Face GGUF + Gradio FRP tunnel), built-in resizable Chromium browser with Per-Tab AI Shield, Playwright + Crawl4AI CDP engine, safe Chrome/Edge/Firefox profile migration, and oterm-style WSL/Linux CLI.",
     "featureList": [
-      "Built-in resizable multi-tab Chromium browser with persistent Gmail/account sessions and native password autosave",
+      "1-Click Model-Agnostic Google Colab GPU Brain (T4 / L4) running any public Hugging Face GGUF model with VRAM fit check, hot-swap, and auto-sync",
+      "Built-in resizable multi-tab Chromium browser with Per-Tab AI Shield lock, persistent Gmail/account sessions, and native password autosave",
       "Playwright + Crawl4AI live CDP automation engine with prompt-injection isolation",
       "1-click Chrome, Edge, Brave, and Firefox bookmarks & history import plus DPAPI-encrypted CSV password vault",
-      "100% offline local Ollama support with sliding context optimization",
-      "BYOK cloud LLM support for Google Gemini, DeepSeek, Groq, and OpenRouter",
-      "1-Click FastMCP Auto-Installer with self-healing reconnect and clean reinstalls",
-      "Lazy-start LRU MCP subprocess manager supporting 150+ tools with zero idle overhead",
-      "Native Ubuntu Desktop GUI (.deb via alp-gui) and headless WSL/VM oterm-style TUI (.deb via alp)",
-      "Domain-agnostic SKILL.md Agent Skills engine and 4-Pillar Quant Analytics Engine",
-      "Zero telemetry, zero Docker, lightweight native installers with DLL-safe auto-updater"
+      "Size-aware prompt engine (compact for 1B-4B models, full rich prompt for 7B+ models) and repetition-loop circuit breaker",
+      "100% offline local Ollama support and BYOK cloud LLMs (Google Gemini, DeepSeek, Groq, OpenRouter)",
+      "1-Click FastMCP Auto-Installer with self-healing reconnect, 240s scraping timeout, and instant Stop abort",
+      "Native Ubuntu Desktop GUI (.deb via alp-gui) and headless WSL/VM oterm-style TUI (.deb via alp)"
     ]
   }
   </script>
@@ -72,7 +70,7 @@
         "name": "How do I install ALP Terminal Desktop GUI on Ubuntu or Debian Linux?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Download ALP_Terminal_Ubuntu_GUI.deb from GitHub Release v2.0 and run: sudo apt update && sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb. Then launch ALP Terminal from the Applications menu or run alp-gui in your terminal."
+          "text": "Download ALP_Terminal_Ubuntu_GUI.deb from GitHub Release v2.5 and run: sudo apt update && sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb. Then launch ALP Terminal from the Applications menu or run alp-gui in your terminal."
         }
       },
       {
@@ -80,15 +78,15 @@
         "name": "How do I run ALP Terminal inside WSL or a headless Linux Virtual Machine without a desktop GUI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Download ALP_Terminal_WSL_CLI.deb and run: sudo apt install ./ALP_Terminal_WSL_CLI.deb, then type alp. It launches an oterm-style interactive Textual terminal UI with zero pywebview or GTK dependencies while retaining all 5 LLM brains, FastMCP 1-click installer, Skills Manager, Safety Gate, and 4-Pillar Quant Engine."
+          "text": "Download ALP_Terminal_WSL_CLI.deb and run: sudo apt install ./ALP_Terminal_WSL_CLI.deb, then type alp. It launches an oterm-style interactive Textual terminal UI with zero pywebview or GTK dependencies while retaining all 6 LLM brains, FastMCP 1-click installer, Skills Manager, Safety Gate, and 4-Pillar Quant Engine."
         }
       },
       {
         "@type": "Question",
-        "name": "Does ALP Terminal v2.0 include a real Chromium browser with Playwright and Crawl4AI?",
+        "name": "How does ALP Terminal v2.5 connect to free Google Colab GPUs for Hugging Face GGUF models?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. ALP Terminal v2.0 includes a resizable multi-tab Chromium browser pane with persistent sessions (Gmail, GitHub, LinkedIn), 1-click Chrome/Edge/Firefox bookmarks & history import, a DPAPI-encrypted CSV password vault, and a live Playwright + Crawl4AI CDP automation engine."
+          "text": "Open Settings -> LLM Connections (6) -> Google Colab GPU, pick any Hugging Face GGUF model (default: netizen4-bit/Chat-bit-1.7B-Quant, or type any public repo), and click Launch & Connect Colab GPU. ALP opens colab/ALP_Colab_Brain.ipynb inside its built-in browser, starts Ollama CUDA + a token-protected Gradio FRP tunnel (*.gradio.live) with GPU pre-warm, and connects automatically—supporting 1-click model hot-swap and self-healing auto-sync."
         }
       }
     ]
@@ -102,7 +100,7 @@
   <!-- Navigation -->
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#top" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v2.0</span></a>
+      <a href="#top" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v2.5</span></a>
       <nav class="nav" aria-label="Primary Navigation">
         <a href="#features" data-i18n="nav_features">Features</a>
         <a href="#ecosystem" data-i18n="nav_ecosystem">MCP Tools</a>
@@ -114,7 +112,7 @@
       <div class="top-actions">
         <button class="icon-btn" id="btnLang" title="English / Türkçe">TR</button>
         <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
-        <a href="#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v2.0</a>
+        <a href="#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v2.5</a>
       </div>
     </div>
   </header>
@@ -125,20 +123,20 @@
       <div class="wrap">
         <div class="pill-row">
           <span class="pill" data-i18n="pill_1">⚡ Open-Source · Apache 2.0</span>
-          <span class="pill green" data-i18n="pill_2">🔒 Zero Telemetry · 100% Local</span>
-          <span class="pill blue" data-i18n="pill_3">🌐 Built-in Chromium + Playwright + Crawl4AI</span>
+          <span class="pill green" data-i18n="pill_2">🚀 Free Colab T4/L4 GPU · HF GGUF</span>
+          <span class="pill blue" data-i18n="pill_3">🌐 Built-in Chromium + AI Shield + Playwright</span>
         </div>
 
-        <h1 data-i18n="hero_title">Run AI Agents Locally.<br><span>Live Browser + Zero Telemetry.</span></h1>
+        <h1 data-i18n="hero_title">Run AI Agents Locally or on Colab GPU.<br><span>Live Browser + Zero Telemetry.</span></h1>
         <p class="lead" data-i18n="hero_lead">
-          A lightweight, open-source alternative to Claude Desktop, oterm, and cloud AI agents — now with a <strong>built-in resizable Chromium browser powered by Playwright &amp; Crawl4AI</strong>. Connect <strong>offline Ollama models</strong> or your own API keys (Gemini, DeepSeek, Groq, OpenRouter) to live authenticated web sessions and 1-click FastMCP tools.
+          An open-source alternative to Claude Desktop, oterm, and cloud agents — now with a <strong>1-click model-agnostic Google Colab GPU Brain (any Hugging Face GGUF)</strong> and a <strong>built-in resizable Chromium browser powered by Playwright, Crawl4AI &amp; Per-Tab AI Shield</strong>. Connect offline Ollama, Colab T4/L4 GPU, or BYOK APIs to 1-click FastMCP tools.
         </p>
 
         <div class="hero-cta">
-          <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Setup_Win64.exe" data-i18n="cta_win">⬇ Windows (.exe)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Mac_Installer.dmg" data-i18n="cta_mac">⬇ macOS (.dmg)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_Ubuntu_GUI.deb" data-i18n="cta_linux">⬇ Ubuntu GUI (.deb)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_WSL_CLI.deb" data-i18n="cta_wsl">⬇ WSL / VM CLI (.deb)</a>
+          <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Setup_Win64.exe" data-i18n="cta_win">⬇ Windows (.exe)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Mac_Installer.dmg" data-i18n="cta_mac">⬇ macOS (.dmg)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_Ubuntu_GUI.deb" data-i18n="cta_linux">⬇ Ubuntu GUI (.deb)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb" data-i18n="cta_wsl">⬇ WSL / VM CLI (.deb)</a>
           <a class="btn" href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener" data-i18n="cta_gh">⭐ GitHub Repo</a>
           <a class="btn blue" href="sponsor.html" data-i18n="cta_sponsor">💖 Support Project</a>
         </div>
@@ -162,8 +160,12 @@
 
         <div class="grid-3">
           <article class="card">
-            <h3 data-i18n="f0_h">🌐 Resizable Chromium + Playwright + Crawl4AI</h3>
-            <p data-i18n="f0_p">A real multi-tab Chromium browser right next to your terminal. Sign into Gmail &amp; real accounts with persistent sessions, while Playwright &amp; Crawl4AI read, click, and extract Markdown live over CDP.</p>
+            <h3 data-i18n="f_colab_h">🚀 1-Click Free Google Colab GPU Brain</h3>
+            <p data-i18n="f_colab_p">Run any public Hugging Face GGUF model on Colab's T4 (15GB) or L4 (24GB) GPU — zero local GPU required. Auto-discovers models with VRAM fit badges, connects over a token-protected Gradio FRP tunnel, supports 1-click Hot-Swap &amp; self-healing auto-sync.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f0_h">🌐 Resizable Chromium + AI Shield + Playwright</h3>
+            <p data-i18n="f0_p">A real multi-tab Chromium browser right next to your terminal with Per-Tab <code>Shield ON</code> protection (auto-locking Gmail, Colab, banking &amp; vaults from AI), plus Playwright &amp; Crawl4AI over live CDP.</p>
           </article>
           <article class="card">
             <h3 data-i18n="f0b_h">🔑 Safe Profile Transfer &amp; Encrypted Vault</h3>
@@ -171,19 +173,15 @@
           </article>
           <article class="card">
             <h3 data-i18n="f1_h">🔌 1-Click Self-Healing MCP Installer</h3>
-            <p data-i18n="f1_p">Paste a GitHub repo link, <code>uvx</code>, or <code>npx</code> command to connect MCP servers in seconds — with automatic cold-start retry, clean reinstalls, and zero idle RAM usage via Lazy-Start.</p>
+            <p data-i18n="f1_p">Paste a GitHub repo link, <code>uvx</code>, or <code>npx</code> command to connect MCP servers in seconds — with 240s scraping timeout, instant Stop abort, clean reinstalls, and zero idle RAM via Lazy-Start.</p>
           </article>
           <article class="card">
-            <h3 data-i18n="f3_h">🧠 Local Ollama + Cloud APIs</h3>
-            <p data-i18n="f3_p">Work completely offline with Ollama (Windows or WSL) using sliding context optimization, or switch anytime to Gemini, DeepSeek, Groq, and OpenRouter.</p>
+            <h3 data-i18n="f3_h">🧠 Size-Aware Local Ollama + Cloud APIs</h3>
+            <p data-i18n="f3_p">Automatically sends compact prompts to 1B–4B models and full rich prompts to 7B+ models across Ollama, Colab GPU, Gemini, DeepSeek, Groq, and OpenRouter.</p>
           </article>
           <article class="card">
-            <h3 data-i18n="f4_h">📚 Agent Skills &amp; Private Document Reading</h3>
-            <p data-i18n="f4_p">Auto-loads <code>SKILL.md</code> playbooks and parses local <code>.pdf</code>, <code>.docx</code>, <code>.csv</code>, and <code>.md</code> files in memory with a built-in 4-Pillar Quant Analytics Engine.</p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="f6_h">🛡️ Inspectable Open Source</h3>
-            <p data-i18n="f6_p">Published under Apache 2.0 with full Python source (<code>alp.py</code>) and DLL-safe auto-updates — audit every line yourself or run directly from source.</p>
+            <h3 data-i18n="f6_h">🛡️ Inspectable Open Source &amp; Quant Engine</h3>
+            <p data-i18n="f6_p">Apache 2.0 Python source with <code>SKILL.md</code> playbooks, local <code>.pdf/.docx/.csv</code> reading, 4-Pillar Quant Analytics Engine, and a DLL-safe auto-updater.</p>
           </article>
         </div>
       </div>
@@ -249,6 +247,7 @@
         </div>
 
         <div class="provider-grid" style="margin-bottom: 32px;">
+          <div class="provider-chip">🚀 Google Colab GPU <small data-i18n="p_colab">Free T4 / L4 • Any HF GGUF</small></div>
           <div class="provider-chip">🦙 Ollama <small data-i18n="p_ollama">100% Offline Local / WSL</small></div>
           <div class="provider-chip">✨ Google Gemini <small data-i18n="p_gemini">Free-tier Auto Rotation</small></div>
           <div class="provider-chip">🐋 DeepSeek <small data-i18n="p_deepseek">OpenAI-Compatible API</small></div>
@@ -262,7 +261,7 @@
               <tr>
                 <th data-i18n="th_1">Feature</th>
                 <th data-i18n="th_2">Claude Desktop / Cloud Agents</th>
-                <th data-i18n="th_3">ALP Terminal v2.0</th>
+                <th data-i18n="th_3">ALP Terminal v2.5</th>
               </tr>
             </thead>
             <tbody>
@@ -301,46 +300,46 @@
     <section id="download" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="dl_title">Download ALP Terminal v2.0</h2>
+          <h2 data-i18n="dl_title">Download ALP Terminal v2.5</h2>
           <p data-i18n="dl_sub">Industry-standard installers for Windows, macOS, Ubuntu Linux Desktop GUI, and headless WSL / Linux Virtual Machine terminals.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <h3>🪟 Windows (64-bit .exe)</h3>
-            <p data-i18n="dl_win_p">Standard Inno Setup wizard with Desktop &amp; Start Menu shortcuts. Includes built-in resizable Edge Chromium browser pane + Playwright &amp; Crawl4AI CDP engine.</p>
+            <p data-i18n="dl_win_p">Standard Inno Setup wizard with Desktop &amp; Start Menu shortcuts. Includes built-in resizable Edge Chromium browser pane + Per-Tab AI Shield + 1-Click Colab GPU Brain.</p>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Setup_Win64.exe">⬇ ALP_Setup_Win64.exe</a>
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Setup_Win64.exe">⬇ ALP_Setup_Win64.exe</a>
             </div>
           </div>
 
           <div class="card">
             <h3>🍎 macOS (.dmg)</h3>
-            <p data-i18n="dl_mac_p">Drag-and-drop native WebKit app with persistent Chromium CDP sidecar. On first launch: right-click → Open, or run <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code>.</p>
+            <p data-i18n="dl_mac_p">Drag-and-drop native WebKit app with persistent Chromium CDP sidecar + 1-Click Colab GPU Brain. On first launch: right-click → Open, or run <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code>.</p>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Mac_Installer.dmg">⬇ ALP_Mac_Installer.dmg</a>
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Mac_Installer.dmg">⬇ ALP_Mac_Installer.dmg</a>
             </div>
           </div>
 
           <div class="card">
             <h3 data-i18n="dl_ubuntu_h">🐧 Ubuntu / Debian Desktop GUI (.deb)</h3>
-            <p data-i18n="dl_ubuntu_p">Identical pywebview desktop GUI (<code>alp-gui</code>) with Applications launcher icon, Chromium CDP bridge + built-in <code>alp</code> terminal UI.</p>
+            <p data-i18n="dl_ubuntu_p">Identical pywebview desktop GUI (<code>alp-gui</code>) with Applications launcher icon, Colab GPU &amp; Chromium CDP bridge + built-in <code>alp</code> terminal UI.</p>
             <pre class="code-box">sudo apt update
 sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb
 alp-gui</pre>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_Ubuntu_GUI.deb">⬇ ALP_Terminal_Ubuntu_GUI.deb</a>
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_Ubuntu_GUI.deb">⬇ ALP_Terminal_Ubuntu_GUI.deb</a>
             </div>
           </div>
 
           <div class="card">
             <h3 data-i18n="dl_wsl_h">💻 WSL &amp; Linux VM Terminal (.deb — oterm-style)</h3>
-            <p data-i18n="dl_wsl_p">Zero-GUI, zero-pywebview Textual TUI for WSL2, Ubuntu Server, VMs &amp; SSH with 100% of ALP's brains, Playwright/Crawl4AI tools, FastMCP installer, Skills, Safety Gate &amp; Quant engine.</p>
-            <pre class="code-box">wget https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_WSL_CLI.deb
+            <p data-i18n="dl_wsl_p">Zero-GUI, zero-pywebview Textual TUI for WSL2, Ubuntu Server, VMs &amp; SSH with 100% of ALP's brains (incl. Colab GPU), Playwright/Crawl4AI tools, FastMCP installer, Skills, Safety Gate &amp; Quant engine.</p>
+            <pre class="code-box">wget https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb
 sudo apt install ./ALP_Terminal_WSL_CLI.deb
 alp</pre>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_WSL_CLI.deb">⬇ ALP_Terminal_WSL_CLI.deb</a>
+              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb">⬇ ALP_Terminal_WSL_CLI.deb</a>
             </div>
           </div>
 
@@ -352,7 +351,7 @@ pip install -r requirements.txt
 python alp.py        # Desktop GUI
 python alp.py --tui  # Terminal UI</pre>
             <div class="card-footer">
-              <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v2.0" target="_blank" rel="noopener" data-i18n="dl_notes">v2.0 Release Page →</a>
+              <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v2.5" target="_blank" rel="noopener" data-i18n="dl_notes">v2.5 Release Page →</a>
             </div>
           </div>
         </div>
@@ -414,12 +413,12 @@ python alp.py --tui  # Terminal UI</pre>
       nav_download: 'İndir',
       nav_blog: 'Blog',
       nav_sponsor: 'Destek Ol',
-      cta_download_short: '⬇ v2.0 İndir',
+      cta_download_short: '⬇ v2.5 İndir',
       pill_1: '⚡ Açık Kaynak · Apache 2.0',
-      pill_2: '🔒 Sıfır Telemetri · %100 Yerel',
-      pill_3: '🌐 Dahili Chromium + Playwright + Crawl4AI',
-      hero_title: 'Yapay Zekâ Ajanlarını Bilgisayarında Çalıştır.<br><span>Canlı Tarayıcı + Sıfır Telemetri.</span>',
-      hero_lead: 'Claude Desktop, oterm ve bulut ajanlarına karşı açık kaynaklı alternatif — artık <strong>Playwright ve Crawl4AI destekli boyutlandırılabilir dahili Chromium tarayıcıyla</strong>. Çevrimdışı Ollama veya kendi API anahtarlarınızı canlı oturumlarınıza ve MCP araçlarına tek tıkla bağlayın.',
+      pill_2: '🚀 Ücretsiz Colab T4/L4 GPU · HF GGUF',
+      pill_3: '🌐 Dahili Chromium + AI Shield + Playwright',
+      hero_title: 'Yapay Zekâyı Yerelde veya Colab GPU\'da Çalıştır.<br><span>Canlı Tarayıcı + Sıfır Telemetri.</span>',
+      hero_lead: 'Claude Desktop, oterm ve bulut ajanlarına karşı açık kaynaklı alternatif — artık <strong>tek tıkla model-bağımsız Google Colab GPU Motoru (herhangi bir Hugging Face GGUF)</strong> ve <strong>AI Shield korumalı boyutlandırılabilir dahili Chromium tarayıcıyla</strong>. Çevrimdışı Ollama, Colab T4/L4 GPU veya kendi API anahtarlarınızı MCP araçlarına tek tıkla bağlayın.',
       cta_win: '⬇ Windows (.exe)',
       cta_mac: '⬇ macOS (.dmg)',
       cta_linux: '⬇ Ubuntu GUI (.deb)',
@@ -433,18 +432,18 @@ python alp.py --tui  # Terminal UI</pre>
       stat_4: 'Masaüstü GUI + oterm tarzı TUI',
       feat_title: 'Neden ALP Terminal?',
       feat_sub: 'Ağır Docker kurulumları ve bulut kısıtlamaları olmadan kendi bilgisayarında güvenli otomasyon kurmak isteyen geliştiriciler, araştırmacılar ve ekipler için.',
-      f0_h: '🌐 Boyutlandırılabilir Chromium + Playwright + Crawl4AI',
-      f0_p: 'Terminalin hemen yanında gerçek çok sekmeli Chromium tarayıcı. Gmail ve gerçek hesaplarınızda oturumunuz açık kalırken Playwright ve Crawl4AI canlı CDP üzerinden sayfaları okur, tıklar ve Markdown çıkarır.',
+      f_colab_h: '🚀 Tek Tıkla Ücretsiz Google Colab GPU Motoru',
+      f_colab_p: 'Yerel GPU olmadan herhangi bir açık Hugging Face GGUF modelini Colab T4 (15 GB) veya L4 (24 GB) GPU üzerinde çalıştırın. Modelleri VRAM uyum kontrolüyle otomatik listeler, gizli anahtarlı Gradio FRP tüneliyle bağlanır, Hot-Swap ve otomatik senkronizasyon sunar.',
+      f0_h: '🌐 Boyutlandırılabilir Chromium + AI Shield + Playwright',
+      f0_p: 'Terminalin hemen yanında gerçek çok sekmeli Chromium tarayıcı. Sekme bazlı <code>Shield ON</code> kilidi Gmail, Colab, bankacılık ve şifre kasalarını yapay zekâdan tamamen gizler; izin verdiğiniz sekmelerde Playwright ve Crawl4AI canlı çalışır.',
       f0b_h: '🔑 Güvenli Profil Aktarımı ve Şifreli Kasa',
       f0b_p: 'Chrome, Edge, Brave veya Firefox yer imleri ve geçmişini tek tıkla aktarın; şifrelerinizi güvenli 2 adımlı CSV içe aktarımıyla yerel DPAPI şifreli kasaya taşıyın (asla LLM istemlerine verilmez).',
       f1_h: '🔌 Tek Tıkla Kendini Onaran MCP Kurucu',
-      f1_p: 'GitHub repo bağlantısını, <code>uvx</code> veya <code>npx</code> komutunu yapıştırın — otomatik yeniden bağlanma, temiz yeniden kurulum ve Lazy-Start sayesinde boşta sıfır RAM tüketimi.',
-      f3_h: '🧠 Yerel Ollama + Bulut API Desteği',
-      f3_p: 'Windows veya WSL üzerindeki Ollama modelleriyle internet olmadan çalışın; istediğiniz anda Gemini, DeepSeek, Groq veya OpenRouter\'a geçin.',
-      f4_h: '📚 Ajan Becerileri ve Gizli Belge Okuma',
-      f4_p: '<code>SKILL.md</code> yönergelerini otomatik yükler; yerel <code>.pdf</code>, <code>.docx</code>, <code>.csv</code> ve <code>.md</code> dosyalarını dahili 4 Sütunlu Kantitatif Motorla bellek içinde analiz eder.',
-      f6_h: '🛡️ İncelenebilir Açık Kaynak Kod',
-      f6_p: 'Apache 2.0 lisanslıdır, tüm Python kaynak kodu (<code>alp.py</code>) açıktır ve DLL hatasız otomatik güncelleyici içerir.',
+      f1_p: 'GitHub repo bağlantısını, <code>uvx</code> veya <code>npx</code> komutunu yapıştırın — 240 sn kazıma toleransı, anında Durdurma, temiz yeniden kurulum ve Lazy-Start sayesinde boşta sıfır RAM.',
+      f3_h: '🧠 Boyuta Duyarlı Ollama + Colab GPU + Bulut API',
+      f3_p: '1B–4B modellerde kompakt istem, 7B+ modellerde tam zengin istem gönderir; Ollama, Colab GPU, Gemini, DeepSeek, Groq veya OpenRouter arasında anında geçiş yapın.',
+      f6_h: '🛡️ İncelenebilir Açık Kaynak ve Kantitatif Motor',
+      f6_p: 'Apache 2.0 Python kaynak kodu, <code>SKILL.md</code> becerileri, yerel <code>.pdf/.docx/.csv</code> okuma, 4 Sütunlu Kantitatif Motor ve DLL hatasız güncelleyici.',
       eco_title: 'ALP ile Çalışan Hazır MCP Araçları',
       eco_sub: 'Aşağıdaki repo adreslerinden herhangi birini kopyalayıp ALP\'nin <strong>MCP Kurucu</strong> kutusuna yapıştırın; B2B müşteri bulma, akademik araştırma veya iş arama araçlarını hemen kullanmaya başlayın.',
       e1_tag: '🎯 B2B & OSINT',
@@ -457,6 +456,7 @@ python alp.py --tui  # Terminal UI</pre>
       btn_repo: 'Depoyu İncele →',
       prov_title: 'Desteklenen Modeller ve Sağlayıcılar',
       prov_sub: 'Araç ayarlarınızı veya sohbet geçmişinizi kaybetmeden çevrimdışı yerel modeller ile kendi bulut API anahtarlarınız arasında anında geçiş yapın.',
+      p_colab: 'Ücretsiz T4 / L4 • Herhangi Bir HF GGUF',
       p_ollama: '%100 Çevrimdışı Yerel / WSL',
       p_gemini: 'Ücretsiz Kota Rotasyonu',
       p_deepseek: 'OpenAI Uyumlu API',
@@ -464,7 +464,7 @@ python alp.py --tui  # Terminal UI</pre>
       p_or: '100+ Model (Claude, GPT, Llama)',
       th_1: 'Özellik',
       th_2: 'Claude Desktop / Bulut Ajanları',
-      th_3: 'ALP Terminal v2.0',
+      th_3: 'ALP Terminal v2.5',
       r1_c1: 'Gizlilik ve Telemetri',
       r1_c2: 'Bulut kayıtları ve kullanıcı takibi',
       r1_c3: 'Sıfır telemetri. Tüm veriler yerel JSON dosyasında.',
@@ -480,16 +480,16 @@ python alp.py --tui  # Terminal UI</pre>
       r5_c1: 'Canlı Tarayıcı Otomasyonu',
       r5_c2: 'Gmail ve gerçek oturumlarda engellenen bulut botları',
       r5_c3: 'Canlı CDP üzerinde Dahili Chromium + Playwright + Crawl4AI',
-      dl_title: 'ALP Terminal v2.0 İndir',
+      dl_title: 'ALP Terminal v2.5 İndir',
       dl_sub: 'Windows, macOS, Ubuntu Linux Masaüstü (GUI) ve WSL / Linux Sanal Makine terminali için endüstri standardı kurulum paketleri.',
-      dl_win_p: 'Masaüstü ve Başlat Menüsü kısayollarını otomatik oluşturan Inno Setup kurulum sihirbazı. Boyutlandırılabilir dahili Edge Chromium tarayıcı + Playwright & Crawl4AI CDP motorunu içerir.',
-      dl_mac_p: 'Kalıcı Chromium CDP köprülü sürükle-bırak yerel WebKit uygulaması. İlk açılışta sağ tık → Aç seçin veya Terminal\'de <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code> çalıştırın.',
+      dl_win_p: 'Masaüstü ve Başlat Menüsü kısayollarını otomatik oluşturan Inno Setup kurulum sihirbazı. Boyutlandırılabilir dahili Edge Chromium tarayıcı + AI Shield + Tek Tıkla Colab GPU Motorunu içerir.',
+      dl_mac_p: 'Kalıcı Chromium CDP köprülü ve Tek Tıkla Colab GPU destekli yerel WebKit uygulaması. İlk açılışta sağ tık → Aç seçin veya Terminal\'de <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code> çalıştırın.',
       dl_ubuntu_h: '🐧 Ubuntu / Debian Masaüstü GUI (.deb)',
-      dl_ubuntu_p: 'Windows ve macOS ile birebir aynı masaüstü arayüzü (<code>alp-gui</code>), Uygulamalar menüsü simgesi, Chromium CDP köprüsü ve dahili <code>alp</code> terminal arayüzü.',
+      dl_ubuntu_p: 'Windows ve macOS ile birebir aynı masaüstü arayüzü (<code>alp-gui</code>), Uygulamalar menüsü simgesi, Colab GPU ve Chromium CDP köprüsü ile dahili <code>alp</code> terminal arayüzü.',
       dl_wsl_h: '💻 WSL ve Linux Sanal Makine Terminali (.deb — oterm tarzı)',
-      dl_wsl_p: 'WSL2, Ubuntu Server, sanal makineler ve SSH için pywebview/GTK gerektirmeyen Textual terminal sürümü. 5 LLM sağlayıcısı, Playwright/Crawl4AI araçları, FastMCP kurucu, Yetenekler, Güvenlik Kapısı ve Kantitatif Motorun tamamını içerir.',
+      dl_wsl_p: 'WSL2, Ubuntu Server, sanal makineler ve SSH için pywebview/GTK gerektirmeyen Textual terminal sürümü. 6 LLM sağlayıcısı (Colab GPU dahil), Playwright/Crawl4AI araçları, FastMCP kurucu, Yetenekler, Güvenlik Kapısı ve Kantitatif Motorun tamamını içerir.',
       dl_src_h: '🐍 Python Kaynak Kodu (Win / Mac / Linux)',
-      dl_notes: 'v2.0 Sürüm Sayfası →',
+      dl_notes: 'v2.5 Sürüm Sayfası →',
       sp_pill1: '💖 Topluluk Destekli',
       sp_pill2: 'Apache 2.0 & MIT Açık Kaynak',
       sp_title: 'Ücretsiz ve Yerel Yapay Zekâ Araçlarını Destekleyin',

@@ -1,14 +1,15 @@
 # ALP Terminal (alpai)
 
-> Free, open-source, zero-telemetry AI agent desktop app with built-in resizable Chromium browser, Playwright + Crawl4AI live CDP automation engine, safe Chrome/Edge/Firefox profile & vault migration, and FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu/Debian Linux GUI (.deb), and headless WSL / Linux VM Terminal (oterm-style .deb TUI). Run offline Ollama models or BYOK cloud APIs (Gemini, DeepSeek, Groq, OpenRouter) with 1-click MCP tools.
+> Free, open-source, zero-telemetry AI agent desktop app with 1-click model-agnostic Google Colab GPU Brain (T4/L4 + any Hugging Face GGUF via Gradio FRP tunnel), built-in resizable Chromium browser with Per-Tab AI Shield, Playwright + Crawl4AI live CDP automation, safe Chrome/Edge/Firefox profile & vault migration, and FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu/Debian Linux GUI (.deb), and headless WSL / Linux VM Terminal (.deb TUI).
 
-## Core Pages & v2.0 Installers
-- [Home](https://netizen4-bit2.github.io/alpai/): Overview, built-in Chromium + Playwright + Crawl4AI browser engine, supported models, and v2.0 installers for Windows, macOS, Ubuntu Linux GUI, and WSL CLI.
-- [Release v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0):
-  - Windows 64-bit Inno Setup Wizard (with native resizable Chromium browser pane): `ALP_Setup_Win64.exe`
-  - macOS Native Disk Image (with Chromium CDP bridge): `ALP_Mac_Installer.dmg`
+## Core Pages & v2.5 Installers
+- [Home](https://netizen4-bit2.github.io/alpai/): Overview, 1-click Google Colab GPU Brain, built-in Chromium + AI Shield + Playwright + Crawl4AI browser engine, supported models, and v2.5 installers for Windows, macOS, Ubuntu Linux GUI, and WSL CLI.
+- [Release v2.5](https://github.com/netizen4-bit2/alpai/releases/tag/v2.5):
+  - Windows 64-bit Inno Setup Wizard (with native resizable Chromium browser pane & Colab GPU launcher): `ALP_Setup_Win64.exe`
+  - macOS Native Disk Image (with Chromium CDP bridge & Colab GPU launcher): `ALP_Mac_Installer.dmg`
   - Ubuntu / Debian Desktop GUI (`alp-gui` + `alp` TUI): `ALP_Terminal_Ubuntu_GUI.deb` (`sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb`)
   - Headless WSL / Linux VM / SSH Terminal (`oterm`-style `alp` TUI, zero pywebview/GTK): `ALP_Terminal_WSL_CLI.deb` (`sudo apt install ./ALP_Terminal_WSL_CLI.deb && alp`)
+- [Official Colab GPU Notebook](https://github.com/netizen4-bit2/alpai/blob/main/colab/ALP_Colab_Brain.ipynb): Runs any public Hugging Face GGUF model on Google Colab T4/L4 GPU via Ollama CUDA + token-protected Gradio FRP tunnel (`*.gradio.live`) with VRAM pre-warm & 1-click model hot-swap.
 - [Blog](https://netizen4-bit2.github.io/alpai/blog/): Engineering guides on local AI agents, FastMCP, and privacy-first automation.
 - [Sponsor & Funding](https://netizen4-bit2.github.io/alpai/sponsor.html): Community sponsorship via Open Collective (`alpai`) and Patreon (`netizen4_bit`), configured in `.github/FUNDING.yml` (https://github.com/netizen4-bit2/alpai/blob/main/.github/FUNDING.yml).
 

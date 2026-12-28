@@ -1,6 +1,6 @@
 [Setup]
 AppName=ALP Terminal
-AppVersion=2.0
+AppVersion=2.5
 DefaultDirName={autopf}\ALP Terminal
 DefaultGroupName=ALP Terminal
 OutputDir=dist

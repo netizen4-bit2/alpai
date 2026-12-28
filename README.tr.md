@@ -1,7 +1,7 @@
 # ALP (Agentic Local Processing) Terminal
 
 <p align="center">
-  <strong>Açık Kaynaklı Bağımsız Yapay Zeka Ajanı Masaüstü Uygulaması, Dahili Chromium Tarayıcı (Playwright + Crawl4AI) ve FastMCP İstemcisi — Windows, macOS, Linux ve WSL İçin Sıfır Telemetrili Yerel Ollama, OpenAI Uyumlu API ve Otomasyon Terminali.</strong>
+  <strong>Açık Kaynaklı Bağımsız Yapay Zeka Ajanı Masaüstü Uygulaması, Dahili Chromium Tarayıcı (Playwright + Crawl4AI), Ücretsiz Google Colab GPU Motoru ve FastMCP İstemcisi — Windows, macOS, Linux ve WSL İçin Sıfır Telemetrili Yerel Ollama, Colab T4/L4 GPU ve Otomasyon Terminali.</strong>
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://netizen4-bit2.github.io/alpai/"><img src="https://img.shields.io/badge/Web_Sitesi-Canl%C4%B1_Sayfa-16A34A?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Web Sitesi"></a>
-  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v2.0-18181B.svg?style=for-the-badge" alt="Sürüm"></a>
+  <a href="https://github.com/netizen4-bit2/alpai/releases"><img src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-v2.5-18181B.svg?style=for-the-badge" alt="Sürüm"></a>
   <a href="https://github.com/netizen4-bit2/alpai/blob/main/LICENSE"><img src="https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg?style=for-the-badge" alt="Lisans"></a>
   <a href="https://opencollective.com/alpai"><img src="https://img.shields.io/badge/Open_Collective-Destekle-3385FF?style=for-the-badge&logo=open-collective&logoColor=white" alt="Open Collective"></a>
   <a href="https://www.patreon.com/netizen4_bit"><img src="https://img.shields.io/badge/Patreon-Destek-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon"></a>
@@ -32,7 +32,7 @@
 
 ## Güncel Sürümü İndir
 
-🔗 **[En son Windows, macOS, Ubuntu Linux GUI ve WSL Terminal kurulum dosyalarını indirin (v2.0)](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)**
+🔗 **[En son Windows, macOS, Ubuntu Linux GUI ve WSL Terminal kurulum dosyalarını indirin (v2.5)](https://github.com/netizen4-bit2/alpai/releases/tag/v2.5)**
 
 ---
 
@@ -133,14 +133,21 @@ flowchart TD
 - Bağlanan depolardaki veya yerel `skills/` klasöründeki yeniden kullanılabilir **Agent Skills (`SKILL.md`)** yönergelerini otomatik olarak tespit eder ve sisteme dahil eder.
 - Hem yerel hem de bulut modellerde kararlı yapay zeka otomasyonu iş akışlarını (ATS işe alım filtreleme, OSINT istihbarat adımları, akademik literatür analizi) adım adım uygular.
 
-### 4. Dahili Boyutlandırılabilir Chromium Tarayıcı + Playwright + Crawl4AI Motoru *(v2.0 ile Yeni)*
+### 4. Dahili Boyutlandırılabilir Chromium Tarayıcı + Playwright + Crawl4AI + Sekme Bazlı AI Shield
 - **Canlı Bölünmüş Ekran Gerçek Chromium Tarayıcı:** ALP Terminal'in sağ tarafında boyutlandırılabilir çok sekmeli gerçek Chromium tarayıcı açın (Windows'ta yerleşik Edge WebView2 bölünmüş panel; macOS ve Linux'ta kalıcı Chromium CDP köprüsü). Gmail, GitHub, LinkedIn ve gerçek hesaplarınıza giriş yapın; oturumlar, çerezler ve kayıtlı şifreler yerel `~/.alp_terminal/browser_profile/` klasöründe kalıcı olarak saklanır.
-- **Playwright + Crawl4AI Canlı CDP Köprüsü (`127.0.0.1:9222`):** ALP'nin doğrudan açık olan oturumunuzda gezinmesini, tıklamasını, form doldurmasını ve Crawl4AI uyumlu temiz Markdown çıkarmasını canlı izleyin — ikinci bir ağır tarayıcı açmadan, `<untrusted_web_content>` istem-enjeksiyon korumasıyla.
+- **Sekme Bazlı `AI Shield` Gizlilik Kilidi:** Hassas sekmeler (Gmail, Google Oturum Açma, Google Drive, Colab, bankacılık, PayPal, kripto, şifre yöneticileri) otomatik olarak **`Shield ON`** konumuna kilitlenir — siz özellikle açmadıkça hiçbir yapay zeka modeli bu sekmeleri göremez veya tıklayamaz.
+- **Playwright + Crawl4AI Canlı CDP Köprüsü (`127.0.0.1:9222`):** ALP'nin doğrudan tarayıcı sekmenizde gezinmesini, tıklamasını, form doldurmasını ve Crawl4AI uyumlu temiz Markdown çıkarmasını canlı izleyin — `<untrusted_web_content>` istem-enjeksiyon korumasıyla.
 - **Güvenli Tarayıcı Profil Aktarımı & DPAPI Şifreli Kasa:** Chrome, Edge, Brave ve Firefox'tan tek tıkla salt-okunur **Yer İmleri ve Tarama Geçmişi** aktarımı + güvenli 2 adımlı **Şifre CSV** içe aktarma (Windows DPAPI + AES/Fernet ile yerel şifreleme, kaynak CSV'yi otomatik güvenli silme ve araç çubuğundan otomatik doldurma — şifreler asla LLM istemlerine verilmez).
 
-### 5. Yerel Belge İşleme, Kendini Onaran MCP ve DLL Hatasız Otomatik Güncelleme
+### 5. Tek Tıkla Ücretsiz Google Colab GPU Bağlantısı (Model-Bağımsız Hugging Face GGUF) *(v2.5 ile Yeni)*
+- **Yerel GPU Gerektirmez:** Eski bir dizüstü bilgisayar veya GPU'suz PC üzerinde bile **Ayarlar → `LLM Connections (6)` → `Google Colab GPU`** kartından ücretsiz **Tesla T4 (15 GB)** veya **NVIDIA L4 (24 GB)** üzerinde yüksek hızda model çalıştırın.
+- **%100 Model-Bağımsız Hugging Face Keşfi:** Varsayılan olarak `netizen4-bit/Chat-bit-1.7B-Quant` hazır gelir; ancak dilediğiniz **herhangi bir Hugging Face geliştiricisindeki modelleri** otomatik listeleyebilir veya **herhangi bir açık Hugging Face GGUF deposunu** elle yazabilirsiniz (otomatik `.gguf` boyutu ve T4 15 GB VRAM uyum göstergesiyle).
+- **LLM Gerektirmeyen Saf Python Başlatıcı & Kendini Onaran Senkronizasyon:** **`▶ Launch & Connect Colab GPU`** butonuna tıkladığınızda [`colab/ALP_Colab_Brain.ipynb`](colab/ALP_Colab_Brain.ipynb) doğrudan ALP'nin sağ tarayıcı panelinde açılır, Google girişi veya CAPTCHA gerekirse temizce sizi bekler, Ollama CUDA + tek kullanımlık gizli anahtarlı **Gradio FRP HTTPS tünelini (`*.gradio.live`)** GPU VRAM ön-ısıtmayla başlatır ve ALP'ye otomatik bağlanır. Colab'ı yeniden başlatmadan **Tek Tıkla Model Değiştirme (Hot-Swap)** ve otomatik URL senkronizasyonu sunar.
+- **Model Boyutuna Duyarlı İstem Motoru:** Küçük modeller (`1B`–`4B`) otomatik olarak kompakt ~500 token araç istemi + `/no_think` + tekrar döngüsü kesicisi alır; büyük modeller (`7B+`) ise tam kapsamlı akıl yürütme istemiyle çalışır.
+
+### 6. Yerel Belge İşleme, Kendini Onaran MCP ve DLL Hatasız Otomatik Güncelleme
 - `.pdf`, `.docx`, `.txt`, `.csv` ve `.md` eklerindeki metinleri harici bulut servislerine göndermeden, doğrudan yerel bellekte çıkararak yapay zeka çalışma alanına aktarır.
-- **Kararlı MCP Bağlantısı ve Temiz Yeniden Kurulum:** UTF-8 güvenli borular, 60 saniyelik soğuk başlangıç toleransı ve otomatik yeniden bağlanma, tekil sunucu önbellek yenileme ve silme/yeniden kurulumda `.git` klasör temizliği.
+- **Kararlı MCP Bağlantısı ve Temiz Yeniden Kurulum:** UTF-8 güvenli borular, ağır kazıma araçları için 240 saniye zaman aşımı, anında Kırmızı Durdurma (Stop) iptali, tekil sunucu önbellek yenileme ve silme/yeniden kurulumda `.git` klasör temizliği.
 - **Endüstri Standardı Otomatik Güncelleyici:** İndirme boyutu ve `MZ` yürütülebilir dosya doğrulaması, PyInstaller `_MEI` yol temizliği, PID çıkış bekleme döngüsü ve sıfır DLL çakışmasıyla temiz yeniden başlatma.
 
 ---
@@ -161,15 +168,15 @@ python alp.py --tui  # Terminal Arayüzü (WSL / SSH / Linux için oterm tarzı 
 
 ---
 
-### 📦 Seçenek 2: Derlenmiş Endüstri Standardı Kurulum Paketleri (v2.0)
+### 📦 Seçenek 2: Derlenmiş Endüstri Standardı Kurulum Paketleri (v2.5)
 
 ### Windows (`.exe` Kurulum Sihirbazı)
-1. **[Sürüm v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)** sayfasından **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Setup_Win64.exe)** dosyasını indirin.
+1. **[Sürüm v2.5](https://github.com/netizen4-bit2/alpai/releases/tag/v2.5)** sayfasından **[`ALP_Setup_Win64.exe`](https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Setup_Win64.exe)** dosyasını indirin.
 2. Inno Setup kurulum sihirbazını çalıştırarak kurulumu tamamlayın (Turkuaz Göktürk `𐰀` simgeli Masaüstü ve Başlat Menüsü kısayolları otomatik oluşturulur).
-3. *(Yerel Model Kullanımı İçin - İsteğe Bağlı)* [Ollama](https://ollama.com/)'nın Windows üzerinde veya WSL içinde açık olduğundan emin olun (`ollama serve`).
+3. *(İsteğe Bağlı)* Yerel modeller için [Ollama](https://ollama.com/) çalıştırın veya yerel kurulum olmadan **Ayarlar → `LLM Connections (6)` → `Google Colab GPU`** ile ücretsiz bulut T4/L4 GPU'ya bağlanın.
 
 ### macOS (`.dmg` Disk İmajı)
-1. **[Sürüm v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)** sayfasından **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Mac_Installer.dmg)** dosyasını indirin.
+1. **[Sürüm v2.5](https://github.com/netizen4-bit2/alpai/releases/tag/v2.5)** sayfasından **[`ALP_Mac_Installer.dmg`](https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Mac_Installer.dmg)** dosyasını indirin.
 2. İndirilen `.dmg` dosyasını açın ve **ALP Terminal** (`ALP_Terminal_Mac.app`) simgesini **Applications (Uygulamalar)** klasörüne sürükleyin.
 3. **İlk Çalıştırma ve Apple Gatekeeper Onayı:**
    ALP Terminal, Apple'ın yıllık ücretli ticari geliştirici sertifikasına tabi olmayan bağımsız bir açık kaynak projesi olarak derlendiği için macOS Gatekeeper ilk açılışta *"ALP_Terminal_Mac kötü amaçlı yazılımlara karşı kontrol edilemediği için açılamıyor"* uyarısı verebilir. Bu onay **yalnızca ilk çalıştırmada bir defaya mahsus** aşağıdaki pratik yöntemlerden biriyle verilir:
@@ -183,7 +190,7 @@ python alp.py --tui  # Terminal Arayüzü (WSL / SSH / Linux için oterm tarzı 
 
 ### Ubuntu / Debian Linux Masaüstü Arayüzü (`.deb` Paketi — `alp-gui`)
 Windows ve macOS sürümleriyle **birebir aynı masaüstü arayüzünü** sunar (yerel GTK/WebKit2GTK motoru, uygulama menüsü kısayolu ve dahili `alp` terminal arayüzü):
-1. **[Sürüm v2.0](https://github.com/netizen4-bit2/alpai/releases/tag/v2.0)** sayfasından **[`ALP_Terminal_Ubuntu_GUI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_Ubuntu_GUI.deb)** dosyasını indirin.
+1. **[Sürüm v2.5](https://github.com/netizen4-bit2/alpai/releases/tag/v2.5)** sayfasından **[`ALP_Terminal_Ubuntu_GUI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_Ubuntu_GUI.deb)** dosyasını indirin.
 2. `apt` ile kurun (gerekli GTK/WebKit2GTK kütüphanelerini otomatik kurar):
    ```bash
    sudo apt update
@@ -197,9 +204,9 @@ Windows ve macOS sürümleriyle **birebir aynı masaüstü arayüzünü** sunar 
 
 ### WSL, Linux Sanal Makineleri ve Sunucular (`.deb` Paketi — `alp` TUI)
 `pywebview`, GTK veya X11/Wayland gerektirmeyen, **`oterm` tarzı hafif etkileşimli terminal sürümü**. ALP'nin **tüm yeteneklerine %100 sahiptir**: 5 yapay zeka sağlayıcısı (yerel WSL Ollama, Gemini, Groq, OpenRouter, Özel API), Lazy-Start FastMCP araçları ve tek tıkla kurucu, Ajan Yetenekleri (`SKILL.md`), 4 Sütunlu Kantitatif Analiz Motoru, Güvenlik Kapısı (`Ask First` / `Turbo` / `Full Run`) ve yerel belge ekleme (`.pdf`, `.docx`, `.csv`).
-1. **WSL (Ubuntu/Debian)** veya Linux sanal makine terminalinde **[`ALP_Terminal_WSL_CLI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_WSL_CLI.deb)** paketini indirip kurun:
+1. **WSL (Ubuntu/Debian)** veya Linux sanal makine terminalinde **[`ALP_Terminal_WSL_CLI.deb`](https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb)** paketini indirip kurun:
    ```bash
-   wget https://github.com/netizen4-bit2/alpai/releases/download/v2.0/ALP_Terminal_WSL_CLI.deb
+   wget https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb
    sudo apt install ./ALP_Terminal_WSL_CLI.deb
    ```
 2. WSL veya SSH terminalinizden doğrudan başlatın:
@@ -225,6 +232,7 @@ ALP Terminal, **yerel Ollama modellerini** %100 çevrimdışı çalıştırmanı
 | Sağlayıcı | Mod / Protokol | API Anahtarı Portalı | Format / Ön Ek |
 | :--- | :--- | :--- | :--- |
 | **Ollama (Yerel Modeller)** | %100 Çevrimdışı (`localhost:11434` / WSL) | [ollama.com](https://ollama.com/) | Anahtar gerekmez |
+| **Google Colab GPU (Ücretsiz T4 / L4)** | Model-Bağımsız Hugging Face GGUF (Gradio FRP Tüneli) | [ALP Colab Defteri](colab/ALP_Colab_Brain.ipynb) | Otomatik tek kullanımlık gizli anahtar |
 | **Google AI Studio (Gemini)** | Bulut API (Ücretsiz Kota Rotasyonu) | [Google AI Studio API Keys](https://aistudio.google.com/app/apikey) | `AIzaSy...` |
 | **DeepSeek** | OpenAI Uyumlu API | [DeepSeek Platform](https://platform.deepseek.com/) | `sk-...` |
 | **Groq (GroqCloud)** | OpenAI Uyumlu (200+ tok/s) | [Groq Console Keys](https://console.groq.com/keys) | `gsk_...` |

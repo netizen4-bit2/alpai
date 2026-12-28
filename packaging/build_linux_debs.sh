@@ -4,7 +4,7 @@
 #   2. dist/ALP_Terminal_WSL_CLI.deb     (Headless WSL / Linux VM / SSH oterm-style TUI only)
 set -euo pipefail
 
-VERSION="${1:-2.0}"
+VERSION="${1:-2.5}"
 VERSION="${VERSION#v}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_DIR="${ROOT_DIR}/dist"
@@ -41,6 +41,7 @@ cp "${ROOT_DIR}/alp_tui.py" "${WSL_LIB}/alp_tui.py"
 cp "${ROOT_DIR}/alp_browser_pane.py" "${WSL_LIB}/alp_browser_pane.py"
 cp "${ROOT_DIR}/alp_browser_engine.py" "${WSL_LIB}/alp_browser_engine.py"
 cp "${ROOT_DIR}/alp_profile_migrator.py" "${WSL_LIB}/alp_profile_migrator.py"
+cp "${ROOT_DIR}/alp_colab_bridge.py" "${WSL_LIB}/alp_colab_bridge.py"
 cp "${ROOT_DIR}/LICENSE" "${WSL_LIB}/LICENSE"
 if [ -f "${ROOT_DIR}/assets/alp.png" ]; then
     cp "${ROOT_DIR}/assets/alp.png" "${WSL_LIB}/assets/alp.png"
@@ -102,6 +103,7 @@ cp "${ROOT_DIR}/alp_tui.py" "${GUI_LIB}/alp_tui.py"
 cp "${ROOT_DIR}/alp_browser_pane.py" "${GUI_LIB}/alp_browser_pane.py"
 cp "${ROOT_DIR}/alp_browser_engine.py" "${GUI_LIB}/alp_browser_engine.py"
 cp "${ROOT_DIR}/alp_profile_migrator.py" "${GUI_LIB}/alp_profile_migrator.py"
+cp "${ROOT_DIR}/alp_colab_bridge.py" "${GUI_LIB}/alp_colab_bridge.py"
 cp "${ROOT_DIR}/LICENSE" "${GUI_LIB}/LICENSE"
 cp "${ROOT_DIR}/assets/"* "${GUI_LIB}/assets/" 2>/dev/null || true
 

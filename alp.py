@@ -64,7 +64,7 @@ except ImportError:
 # 1. CONSTANTS, PERSISTENT PATHS & COLOR PALETTE
 # ---------------------------------------------------------------------------
 
-APP_VERSION = "v2.0"
+APP_VERSION = "v2.5"
 UPDATE_REPOS = [
     "netizen4-bit2/alpai",
     "netizen4-bit/alpai",
@@ -89,6 +89,31 @@ except Exception as _bp_err:
     AlpBrowserAgentEngine = None
     NativeChromiumBrowserPane = None
     HAS_BROWSER_PILOT = False
+
+try:
+    from alp_colab_bridge import (
+        AlpColabAutomation,
+        fetch_hf_author_models,
+        fetch_hf_repo_ggufs,
+        check_colab_health,
+        hot_swap_colab_model,
+        scan_open_colab_tab,
+        DEFAULT_HF_AUTHOR,
+        DEFAULT_HF_REPO,
+        DEFAULT_GGUF_QUANT,
+    )
+    HAS_COLAB_BRIDGE = True
+except Exception as _cb_err:
+    print(f"[ALP Pilot] Colab bridge unavailable: {_cb_err}")
+    AlpColabAutomation = None
+    fetch_hf_author_models = None
+    fetch_hf_repo_ggufs = None
+    check_colab_health = None
+    hot_swap_colab_model = None
+    DEFAULT_HF_AUTHOR = "netizen4-bit"
+    DEFAULT_HF_REPO = "netizen4-bit/Chat-bit-1.7B-Quant"
+    DEFAULT_GGUF_QUANT = "Q8_0"
+    HAS_COLAB_BRIDGE = False
 
 CONFIG_PATH = BASE_DIR / "config.json"
 CONVERSATIONS_PATH = BASE_DIR / "conversations.json"
@@ -378,6 +403,22 @@ PROVIDER_DEFAULTS = {
         "models": [
             "alp-brain:latest",
             "qwen2.5:3b"
+        ],
+        "discovered_models": []
+    },
+    "colab": {
+        "enabled": True,
+        "name": "Colab GPU (Free T4)",
+        "api_key": "",
+        "base_url": "",
+        "hf_author": "netizen4-bit",
+        "hf_repo": "netizen4-bit/Chat-bit-1.7B-Quant",
+        "gguf_quant": "Q8_0",
+        "selected_model": "hf.co/netizen4-bit/Chat-bit-1.7B-Quant:Q8_0",
+        "current_model": "hf.co/netizen4-bit/Chat-bit-1.7B-Quant:Q8_0",
+        "models": [
+            "hf.co/netizen4-bit/Chat-bit-1.7B-Quant:Q8_0",
+            "hf.co/netizen4-bit/Chat-bit-1.7B-Quant:Q4_K_M"
         ],
         "discovered_models": []
     }
@@ -1841,7 +1882,7 @@ class OpenAICompatibleClient:
             self.config_mgr.update_provider(self.provider_key, discovered_models=models)
         return models
 
-    def generate_content(self, history: list[dict], system_prompt: str, on_failover=None, on_resp=None, on_token=None, tools=None) -> tuple[str, str]:
+    def generate_content(self, history: list[dict], system_prompt: str, on_failover=None, on_resp=None, on_token=None, tools=None, max_tokens: int = 16384, should_stop=None) -> tuple[str, str]:
         p_cfg = self.config_mgr.get_provider(self.provider_key)
         api_key = (p_cfg.get("api_key", "") or p_cfg.get("token", "")).strip()
         base_url = (p_cfg.get("base_url", "") or p_cfg.get("endpoint", "")).strip().rstrip("/")
@@ -1918,7 +1959,7 @@ class OpenAICompatibleClient:
                 "model": model,
                 "messages": messages,
                 "temperature": 0.6,
-                "max_tokens": 16384,
+                "max_tokens": int(max_tokens or 16384),
                 "stream": bool(on_token)
             }
             if tools:
@@ -1936,6 +1977,8 @@ class OpenAICompatibleClient:
                         accumulated = []
                         tool_call_chunks = []
                         for raw_line in resp:
+                            if should_stop and should_stop():
+                                break
                             line = raw_line.decode("utf-8", errors="ignore").strip()
                             if not line or not line.startswith("data: "):
                                 continue
@@ -1953,7 +1996,18 @@ class OpenAICompatibleClient:
                             content = delta.get("content", "")
                             if content:
                                 accumulated.append(content)
+                                if should_stop and should_stop():
+                                    break
                                 on_token(content)
+                                # Automatic repetition-loop circuit breaker (stops runaway hallucination tables)
+                                if len(accumulated) > 40 and len(accumulated) % 12 == 0:
+                                    tail = "".join(accumulated[-140:])
+                                    if len(tail) >= 360:
+                                        seg = tail[-70:]
+                                        if tail.count(seg) >= 3:
+                                            accumulated.append("\n\n[Stopped: repetition loop detected]")
+                                            on_token("\n\n[Stopped: repetition loop detected]")
+                                            break
                             if "tool_calls" in delta:
                                 tool_call_chunks.extend(delta["tool_calls"])
                             if "usage" in chunk and chunk["usage"]:
@@ -2129,12 +2183,17 @@ class LLMManager:
             "claude-3-5-sonnet-latest",
             "qwen-max"
         ])
+        self.colab_client = OpenAICompatibleClient("colab", "Colab GPU", config_mgr, [
+            "hf.co/netizen4-bit/Chat-bit-1.7B-Quant:Q8_0",
+            "hf.co/netizen4-bit/Chat-bit-1.7B-Quant:Q4_K_M"
+        ])
         self.clients = {
             "gemini": self.gemini_client,
             "groq": self.groq_client,
             "openrouter": self.openrouter_client,
             "custom": self.custom_client,
-            "local": self.local_client
+            "local": self.local_client,
+            "colab": self.colab_client
         }
 
     def get_client(self, provider_key: str):
@@ -2326,8 +2385,8 @@ class MCPClientProcess:
             pass
 
     def call_tool(self, tool_name: str, arguments: dict, timeout: float = 60.0) -> str:
-        if timeout == 60.0 and any(kw in tool_name.lower() for kw in ("google_maps", "browser", "playwright")):
-            timeout = 90.0
+        if timeout == 60.0 and any(kw in tool_name.lower() for kw in ("google_maps", "browser", "playwright", "crawl", "find_distributors", "enrich")):
+            timeout = 240.0
         if isinstance(arguments, dict) and hasattr(self, "tools") and self.tools:
             for t in self.tools:
                 if t.get("name") == tool_name:
@@ -4113,11 +4172,10 @@ class MCPManager:
                 return f"[Notice: Domain '{d}' is invalid or not found. Skipping OSINT reconnaissance.]"
 
         res_out = client.call_tool(tool_name, sanitized_args)
-        # Auto-heal: if subprocess died or pipe broke mid-call, respawn server once and retry
+        # Auto-heal ONLY if subprocess actually died or pipe broke (never double-run slow timeouts!)
         if isinstance(res_out, str) and (
             not getattr(client, "is_alive", True)
             or (client.process and client.process.poll() is not None)
-            or "no response" in res_out.lower()
             or "write error" in res_out.lower()
         ):
             with self._lock:
@@ -5213,6 +5271,7 @@ HTML_UI = r"""<!DOCTYPE html>
     /* Main Terminal Workspace */
     #mainWorkspace {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -5225,35 +5284,48 @@ HTML_UI = r"""<!DOCTYPE html>
     .top-header {
       height: 52px;
       min-height: 52px;
-      padding: 0 16px;
+      padding: 0 12px;
+      gap: 8px;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: #FFFFFF;
+      min-width: 0;
+      overflow: hidden;
     }
     .top-header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
     }
     #btnSidebarToggle {
       display: none;
+      flex-shrink: 0;
     }
     .current-conv-title {
       font-size: 14px;
       font-weight: 600;
       color: var(--text-primary);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .top-header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
+      min-width: 0;
     }
     .status-pill {
       height: 28px;
-      padding: 0 10px;
+      padding: 0 9px;
       border-radius: 14px;
       background: var(--bg-main);
       border: 1px solid var(--border-color);
@@ -5262,13 +5334,24 @@ HTML_UI = r"""<!DOCTYPE html>
       color: var(--text-secondary);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .status-pill:hover {
       background: var(--bg-hover);
       border-color: #D4D4D8;
+    }
+    #topBrainText {
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .top-header-right .icon-btn-subtle {
+      flex-shrink: 0;
     }
 
     /* Chat Stream Area */
@@ -5602,17 +5685,24 @@ HTML_UI = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       margin-top: 2px;
+      min-width: 0;
+      width: 100%;
     }
     .toolbar-left {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
     }
     .toolbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .toolbar-pill {
@@ -5627,8 +5717,23 @@ HTML_UI = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      min-width: 0;
+      flex-shrink: 0;
       cursor: pointer;
       transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    #btnModelPill {
+      flex-shrink: 1;
+      max-width: 260px;
+    }
+    #modelPillText {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
+      min-width: 0;
     }
     .toolbar-pill:hover {
       background: var(--bg-hover);
@@ -5734,8 +5839,8 @@ HTML_UI = r"""<!DOCTYPE html>
       border: 1px solid var(--border-color);
       border-radius: 16px;
       box-shadow: var(--shadow-dropdown);
-      width: 90%;
-      max-width: 680px;
+      width: min(94vw, 680px);
+      max-width: 94vw;
       max-height: 85vh;
       display: flex;
       flex-direction: column;
@@ -5754,10 +5859,86 @@ HTML_UI = r"""<!DOCTYPE html>
     }
     .settings-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 4px;
-      padding: 8px 20px;
+      padding: 8px 16px;
       border-bottom: 1px solid var(--border-color);
       background: var(--bg-main);
+    }
+
+    /* Responsive Narrow-Pane Layout (when Right Browser Pane is dragged wide) */
+    @media (max-width: 820px) {
+      #sidebar:not(.collapsed) {
+        width: 175px !important;
+        min-width: 150px;
+      }
+      .top-header {
+        padding: 0 8px;
+        gap: 4px;
+      }
+      .status-pill {
+        padding: 0 7px;
+        font-size: 11px;
+        gap: 4px;
+      }
+      #topBrainText {
+        max-width: 72px;
+      }
+      .composer-container {
+        padding: 8px 10px 12px 10px;
+      }
+      #btnModelPill {
+        max-width: 150px;
+      }
+    }
+    @media (max-width: 680px) {
+      #sidebar:not(.collapsed) {
+        width: 150px !important;
+        min-width: 135px;
+      }
+      .current-conv-title {
+        display: none;
+      }
+      #btnToolsPill .icon-inline > span,
+      #btnSkillsPill .icon-inline > span,
+      #btnBrowserPill .icon-inline > span {
+        display: none;
+      }
+      .top-header-right {
+        gap: 4px;
+      }
+      .status-pill {
+        padding: 0 6px;
+      }
+      #topBrainText {
+        max-width: 58px;
+      }
+      #btnModelPill {
+        max-width: 115px;
+      }
+      #btnSafetyPill #safetyText {
+        max-width: 56px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #chatStream {
+        padding: 16px 10px;
+      }
+    }
+    @media (max-width: 540px) {
+      #sidebar:not(.collapsed) {
+        display: none;
+      }
+      #sidebarResizer {
+        display: none;
+      }
+      #btnSidebarToggle {
+        display: flex !important;
+      }
+      #btnModelPill {
+        max-width: 140px;
+      }
     }
     .tab-btn {
       padding: 6px 14px;
@@ -6190,7 +6371,7 @@ HTML_UI = r"""<!DOCTYPE html>
 
       <!-- Tab Buttons -->
       <div class="settings-tabs">
-        <button id="tabBtnLlm" class="tab-btn active" onclick="alpApp.switchSettingsTab('llm')"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span>LLM Connections (5)</span></button>
+        <button id="tabBtnLlm" class="tab-btn active" onclick="alpApp.switchSettingsTab('llm')"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span>LLM Connections (6)</span></button>
         <button id="tabBtnMcp" class="tab-btn" onclick="alpApp.switchSettingsTab('mcp')"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span>Active MCP Servers</span></button>
         <button id="tabBtnSkills" class="tab-btn" onclick="alpApp.switchSettingsTab('skills')"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Skills Manager</span></button>
         <button id="tabBtnBrowser" class="tab-btn" onclick="alpApp.switchSettingsTab('browser')"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Browser &amp; Profile</span></button>
@@ -6328,6 +6509,49 @@ HTML_UI = r"""<!DOCTYPE html>
               <span id="statusLocal" style="font-size:12px; color:var(--text-muted);">Status: Ready</span>
             </div>
             <div id="localModelsList" style="font-size:12px; color:var(--text-secondary); margin-top:4px;"></div>
+          </div>
+
+          <!-- Card 6: Google Colab Free T4 GPU (Hugging Face GGUF Auto-Launcher) -->
+          <div class="setting-card">
+            <div class="setting-card-title">
+              <label class="enable-toggle">
+                <input type="checkbox" id="chkColabEnable" onchange="alpApp.onToggleProvider('colab', this.checked)">
+                <span class="icon-inline"><svg class="ui-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Google Colab GPU (Free T4 / Hugging Face GGUF)</span></span>
+              </label>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">
+              Runs your Hugging Face GGUF models on Google Colab's free T4 GPU — zero local download, automatic connection via ALP's built-in browser.
+            </div>
+            <div class="form-group">
+              <label>Hugging Face Author (auto-discovers your published models):</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="inputColabAuthor" class="form-input" style="flex:1;" value="netizen4-bit" placeholder="netizen4-bit">
+                <button class="btn-verify" style="white-space:nowrap;" onclick="alpApp.refreshColabHfModels()">↻ Refresh Models</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Select Model (or type any Hugging Face GGUF repo below):</label>
+              <select id="selectColabModelRepo" class="form-input" onchange="alpApp.onColabRepoDropdownChanged(this.value)">
+                <option value="netizen4-bit/Chat-bit-1.7B-Quant">netizen4-bit/Chat-bit-1.7B-Quant (Default 1.7B)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Hugging Face Repo ID (manual override allowed):</label>
+              <input type="text" id="inputColabRepo" class="form-input" value="netizen4-bit/Chat-bit-1.7B-Quant" onchange="alpApp.onColabManualRepoChanged(this.value)">
+            </div>
+            <div class="form-group">
+              <label>GGUF Quantization (with T4 15GB VRAM fit check):</label>
+              <select id="selectColabQuant" class="form-input" onchange="alpApp.saveColabConfig()">
+                <option value="Q8_0">Q8_0 — High Quality (~1.5 GB • Fits Free T4)</option>
+                <option value="Q4_K_M">Q4_K_M — Ultra Fast (~0.9 GB • Fits Free T4)</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button class="btn-primary" onclick="alpApp.launchColabGpu()">▶ Launch &amp; Connect Colab GPU</button>
+              <button class="btn-verify" onclick="alpApp.swapColabModel()">Hot-Swap Model</button>
+              <button class="btn-verify" onclick="alpApp.checkColabHealth()">Check Health</button>
+            </div>
+            <div id="statusColab" style="font-size:12px; color:var(--text-secondary); margin-top:6px; font-weight:600;">Status: Standby (click Launch &amp; Connect Colab GPU)</div>
           </div>
         </div>
 
@@ -6751,7 +6975,8 @@ HTML_UI = r"""<!DOCTYPE html>
           groq: 'GroqCloud',
           openrouter: 'OpenRouter',
           custom: 'Custom API',
-          local: 'WSL Local'
+          local: 'WSL Local',
+          colab: 'Colab GPU'
         };
         const pDisplay = pNames[activeP] || activeP;
 
@@ -6762,6 +6987,11 @@ HTML_UI = r"""<!DOCTYPE html>
           const sizeGb = meta.size_gb ? ` (${meta.size_gb} GB)` : '';
           brainPill = `Local: ${activeM || 'Ollama'}${sizeGb}`;
           providerIcon = ALP_ICONS.monitor;
+        } else if (activeP === 'colab') {
+          const colabM = (st.all_providers?.colab?.hf_repo || st.all_providers?.colab?.current_model || 'Chat-bit-1.7B-Quant').split('/').pop();
+          const colabLive = st.colab_connected ? ' (T4 Live)' : ' (Launch in Settings)';
+          brainPill = `Colab GPU: ${colabM}${colabLive}`;
+          providerIcon = ALP_ICONS.zap;
         } else if (activeP === 'gemini') {
           brainPill = 'Google Gemini';
           providerIcon = ALP_ICONS.cloud;
@@ -7192,6 +7422,11 @@ HTML_UI = r"""<!DOCTYPE html>
                 const custM = this.state.all_providers?.custom?.selected_model || this.state.all_providers?.custom?.current_model || 'Custom Model';
                 subtitle = `Custom Model: ${custM}`;
               }
+              else if (p.key === 'colab') {
+                icon = ALP_ICONS.zap;
+                const cRepo = this.state.all_providers?.colab?.hf_repo || 'netizen4-bit/Chat-bit-1.7B-Quant';
+                subtitle = this.state.colab_connected ? `T4 GPU Live: ${cRepo}` : `Free T4 GPU (${cRepo}) — Click Launch in Settings`;
+              }
 
               item.className = 'dropdown-item' + (isSelected ? ' active' : '');
               item.innerHTML = `
@@ -7448,6 +7683,20 @@ HTML_UI = r"""<!DOCTYPE html>
           document.getElementById('chkLocalEnable').checked = pCfg.local.enabled !== false;
           document.getElementById('inputLocalEp').value = pCfg.local.endpoint || 'http://localhost:11434';
         }
+        // Colab GPU
+        if (pCfg.colab) {
+          const chkC = document.getElementById('chkColabEnable');
+          if (chkC) chkC.checked = pCfg.colab.enabled !== false;
+          const inpA = document.getElementById('inputColabAuthor');
+          if (inpA) inpA.value = pCfg.colab.hf_author || 'netizen4-bit';
+          const inpR = document.getElementById('inputColabRepo');
+          if (inpR) inpR.value = pCfg.colab.hf_repo || 'netizen4-bit/Chat-bit-1.7B-Quant';
+          const stC = document.getElementById('statusColab');
+          if (stC) {
+            stC.innerText = this.state.colab_status_text || (this.state.colab_connected ? 'Status: Connected (Colab T4 GPU)' : 'Status: Standby (click Launch & Connect Colab GPU)');
+          }
+          this.refreshColabHfModels(true);
+        }
 
         // Local models metadata
         const mList = document.getElementById('localModelsList');
@@ -7490,6 +7739,118 @@ HTML_UI = r"""<!DOCTYPE html>
       saveLocalConfig() {
         const ep = document.getElementById('inputLocalEp').value.trim();
         window.pywebview.api.save_provider_config('local', { endpoint: ep });
+      }
+
+      saveColabConfig() {
+        const author = (document.getElementById('inputColabAuthor')?.value || 'netizen4-bit').trim();
+        const repo = (document.getElementById('inputColabRepo')?.value || 'netizen4-bit/Chat-bit-1.7B-Quant').trim();
+        const quant = (document.getElementById('selectColabQuant')?.value || 'Q8_0').trim();
+        window.pywebview.api.save_provider_config('colab', { hf_author: author, hf_repo: repo, gguf_quant: quant });
+      }
+
+      onColabStatus(phase, msg) {
+        const st = document.getElementById('statusColab');
+        if (st) {
+          st.innerText = 'Status: ' + msg;
+          st.style.color = phase === 'connected' ? '#15803D' : (phase === 'error' ? '#DC2626' : 'var(--text-primary)');
+        }
+      }
+
+      refreshColabHfModels(silent = false) {
+        if (!window.pywebview || !window.pywebview.api || !window.pywebview.api.colab_list_hf_models) return;
+        const author = (document.getElementById('inputColabAuthor')?.value || 'netizen4-bit').trim();
+        const curRepo = (document.getElementById('inputColabRepo')?.value || 'netizen4-bit/Chat-bit-1.7B-Quant').trim();
+        if (!silent) this.onColabStatus('loading', `Fetching public models from huggingface.co/${author}...`);
+        window.pywebview.api.colab_list_hf_models(author).then(models => {
+          const sel = document.getElementById('selectColabModelRepo');
+          if (sel && Array.isArray(models) && models.length) {
+            sel.innerHTML = '';
+            let hasCur = false;
+            models.forEach(m => {
+              const opt = document.createElement('option');
+              opt.value = m.id;
+              opt.textContent = m.id + (m.id === 'netizen4-bit/Chat-bit-1.7B-Quant' ? ' (Default 1.7B)' : '');
+              if (m.id === curRepo) { opt.selected = true; hasCur = true; }
+              sel.appendChild(opt);
+            });
+            if (!hasCur && curRepo) {
+              const opt = document.createElement('option');
+              opt.value = curRepo;
+              opt.textContent = curRepo + ' (Custom)';
+              opt.selected = true;
+              sel.insertBefore(opt, sel.firstChild);
+            }
+          }
+          if (!silent) this.onColabStatus('ready', `Loaded ${(models || []).length} Hugging Face model(s) from ${author}.`);
+          this.refreshColabRepoGgufs(curRepo);
+        });
+      }
+
+      onColabRepoDropdownChanged(repoId) {
+        const inp = document.getElementById('inputColabRepo');
+        if (inp) inp.value = repoId;
+        this.saveColabConfig();
+        this.refreshColabRepoGgufs(repoId);
+      }
+
+      onColabManualRepoChanged(repoId) {
+        this.saveColabConfig();
+        this.refreshColabRepoGgufs(repoId);
+      }
+
+      refreshColabRepoGgufs(repoId) {
+        if (!window.pywebview || !window.pywebview.api || !window.pywebview.api.colab_list_repo_ggufs) return;
+        const savedQ = this.state.all_providers?.colab?.gguf_quant || 'Q8_0';
+        window.pywebview.api.colab_list_repo_ggufs(repoId).then(ggufs => {
+          const sel = document.getElementById('selectColabQuant');
+          if (!sel) return;
+          if (Array.isArray(ggufs) && ggufs.length) {
+            sel.innerHTML = '';
+            ggufs.forEach(g => {
+              const opt = document.createElement('option');
+              opt.value = g.quant;
+              opt.textContent = g.label;
+              if (g.quant === savedQ) opt.selected = true;
+              sel.appendChild(opt);
+            });
+          }
+        });
+      }
+
+      launchColabGpu() {
+        this.saveColabConfig();
+        const repo = (document.getElementById('inputColabRepo')?.value || 'netizen4-bit/Chat-bit-1.7B-Quant').trim();
+        const quant = (document.getElementById('selectColabQuant')?.value || 'Q8_0').trim();
+        this.onColabStatus('opening', 'Opening Google Colab in ALP right browser pane...');
+        this.closeModals();
+        window.pywebview.api.colab_launch_and_connect(repo, quant);
+      }
+
+      swapColabModel() {
+        this.saveColabConfig();
+        const repo = (document.getElementById('inputColabRepo')?.value || 'netizen4-bit/Chat-bit-1.7B-Quant').trim();
+        const quant = (document.getElementById('selectColabQuant')?.value || 'Q8_0').trim();
+        this.onColabStatus('swapping', `Hot-swapping Colab GPU to ${repo}:${quant}...`);
+        window.pywebview.api.colab_swap_model(repo, quant).then(res => {
+          if (res && res.ok) {
+            this.onColabStatus('connected', `Active Colab GPU model switched to: ${res.model}`);
+            window.pywebview.api.get_state().then(st => this.syncState(st));
+          } else {
+            this.onColabStatus('error', (res && res.error) || 'Colab GPU not connected yet — click Launch first.');
+          }
+        });
+      }
+
+      checkColabHealth() {
+        this.onColabStatus('checking', 'Checking Colab GPU tunnel health...');
+        window.pywebview.api.colab_check_health().then(res => {
+          if (res && res.ok) {
+            this.onColabStatus('connected', `Connected (${res.gpu || 'T4 GPU'} • ${res.model || 'Ready'})`);
+          } else {
+            this.onColabStatus('error', 'Disconnected — click Launch & Connect Colab GPU to reconnect.');
+          }
+          window.pywebview.api.get_state().then(st => this.syncState(st));
+        });
       }
 
       renderMcpServers() {
@@ -8045,10 +8406,24 @@ class AlpJsApi:
                     ensure_pane_open=lambda: self._browser_pane.toggle_pane(True) if not self._browser_pane.is_visible() else None,
                     open_tab_cb=lambda u: self._browser_pane.open_url(u, new_tab=True),
                     get_active_url_cb=self._browser_pane.get_active_url,
+                    is_tab_shielded_cb=self._browser_pane.is_active_tab_shielded,
                 )
                 self._mcp_mgr.set_browser_engine(self._browser_engine)
             except Exception as _binit_err:
                 print(f"[ALP Pilot] Failed initializing browser pilot: {_binit_err}")
+
+        # Initialize Google Colab GPU Automation & 30s Health Monitor
+        self._colab_connected = False
+        self._colab_status_text = "Status: Standby (click Launch & Connect Colab GPU)"
+        self._colab_auto = None
+        if HAS_COLAB_BRIDGE and self._browser_pane is not None:
+            self._colab_auto = AlpColabAutomation(
+                get_cdp_url=self._browser_pane.get_cdp_url,
+                open_url_cb=lambda u, nt: self._browser_pane.open_url(u, new_tab=nt),
+                on_status=self._on_colab_status_update,
+                on_connected=self._on_colab_connected,
+            )
+            threading.Thread(target=self._colab_health_loop, daemon=True).start()
 
         # Connect configured MCP servers immediately so tools are active on launch
         try:
@@ -8183,7 +8558,7 @@ class AlpJsApi:
 
             # 1. all_providers config for Settings modal
             all_providers = {}
-            for pk in ["gemini", "groq", "openrouter", "custom", "local"]:
+            for pk in ["gemini", "groq", "openrouter", "custom", "local", "colab"]:
                 p_data = self._cfg.get_provider(pk)
                 m_list = p_data.get("discovered_models", []) or p_data.get("models", [])
                 all_providers[pk] = {
@@ -8192,6 +8567,9 @@ class AlpJsApi:
                     "base_url": p_data.get("base_url", "") or p_data.get("endpoint", ""),
                     "selected_model": p_data.get("selected_model", ""),
                     "current_model": p_data.get("current_model", ""),
+                    "hf_author": p_data.get("hf_author", DEFAULT_HF_AUTHOR),
+                    "hf_repo": p_data.get("hf_repo", DEFAULT_HF_REPO),
+                    "gguf_quant": p_data.get("gguf_quant", DEFAULT_GGUF_QUANT),
                     "models": m_list
                 }
 
@@ -8274,9 +8652,11 @@ class AlpJsApi:
 
             active_conv = self._conv_mgr.get_active()
 
-            # 6. tools_catalog
+            # 6. tools_catalog (exclude built-in alp-browser-engine so MCP Tools badge stays clean & noise-free)
             tools_list = []
             for t_name, (s_name, t_def) in self._mcp_mgr.tools_catalog.items():
+                if s_name == "alp-browser-engine":
+                    continue
                 t_meta = tools_cfg.get(t_name, {})
                 tools_list.append({
                     "name": t_name,
@@ -8304,7 +8684,143 @@ class AlpJsApi:
                 "pending_action": self._pending_action,
                 "attached_files": [f["name"] for f in self._active_turn_attachments],
                 "browser_pane_open": bool(self._browser_pane and self._browser_pane.is_visible()),
+                "colab_connected": bool(getattr(self, "_colab_connected", False)),
+                "colab_status_text": getattr(self, "_colab_status_text", ""),
             }
+
+    def _on_colab_status_update(self, phase, msg):
+        self._colab_status_text = f"Status: {msg}"
+        if phase == "connected":
+            self._colab_connected = True
+        elif phase in ("error", "timeout"):
+            self._colab_connected = False
+        self._eval_js(
+            f"if (window.alpApp) {{ alpApp.onColabStatus({json.dumps(phase)}, {json.dumps(msg)}); alpApp.appendSystemLog({json.dumps('[Colab GPU] ' + msg)}); }}"
+        )
+
+    def _on_colab_connected(self, info):
+        self._colab_connected = True
+        self._cfg.update_provider(
+            "colab",
+            enabled=True,
+            base_url=info.get("base_url", ""),
+            api_key=info.get("api_key", ""),
+            selected_model=info.get("model", ""),
+            current_model=info.get("model", ""),
+            hf_repo=info.get("hf_repo", DEFAULT_HF_REPO),
+            gguf_quant=info.get("gguf_quant", DEFAULT_GGUF_QUANT),
+            discovered_models=[info.get("model", "")],
+        )
+        self._cfg.set_active_provider("colab")
+        self._push_state()
+
+    def _sync_colab_from_browser_tab(self):
+        """Auto-syncs Colab tunnel URL & secret key from an already-open Colab tab (even if run manually)."""
+        if not HAS_COLAB_BRIDGE or not self._browser_pane:
+            return False
+        cdp = self._browser_pane.get_cdp_url()
+        if not cdp:
+            return False
+        found = scan_open_colab_tab(cdp)
+        if not found or not found.get("base_url"):
+            return False
+        cur_url = self._cfg.get_provider("colab").get("base_url", "")
+        health = check_colab_health(found["base_url"], timeout=4.0)
+        if not health.get("ok"):
+            return False
+        if found["base_url"] != cur_url or not self._colab_connected:
+            self._colab_connected = True
+            self._colab_status_text = f"Status: Connected ({health.get('gpu','Colab GPU')} • {found['model']})"
+            self._cfg.update_provider(
+                "colab",
+                enabled=True,
+                base_url=found["base_url"],
+                api_key=found["api_key"],
+                selected_model=found["model"],
+                current_model=found["model"],
+                discovered_models=[found["model"]],
+            )
+            self._push_state()
+            return True
+        return True
+
+    def _colab_health_loop(self):
+        while True:
+            time.sleep(20)
+            try:
+                p_cfg = self._cfg.get_provider("colab")
+                burl = p_cfg.get("base_url", "")
+                if burl and self._colab_connected:
+                    res = check_colab_health(burl, timeout=4.0)
+                    if res.get("ok"):
+                        continue
+                # If disconnected or URL went stale, silently scan open Colab tab for a fresh tunnel!
+                if self._sync_colab_from_browser_tab():
+                    continue
+                if self._colab_connected:
+                    self._colab_connected = False
+                    self._colab_status_text = "Status: Disconnected (Colab idle timeout — click Launch to reconnect)"
+                    self._eval_js(
+                        "if (window.alpApp) { alpApp.onColabStatus('error', 'Colab GPU disconnected. Click Launch in Settings to reconnect.'); }"
+                    )
+                    self._push_state()
+            except Exception:
+                pass
+
+    def colab_list_hf_models(self, author=None):
+        if not HAS_COLAB_BRIDGE or not fetch_hf_author_models:
+            return []
+        return fetch_hf_author_models(author or DEFAULT_HF_AUTHOR)
+
+    def colab_list_repo_ggufs(self, repo_id):
+        if not HAS_COLAB_BRIDGE or not fetch_hf_repo_ggufs:
+            return []
+        return fetch_hf_repo_ggufs(repo_id or DEFAULT_HF_REPO)
+
+    def colab_launch_and_connect(self, hf_repo=None, gguf_quant=None):
+        if not self._colab_auto:
+            return {"ok": False, "error": "Colab bridge unavailable"}
+        p_cfg = self._cfg.get_provider("colab")
+        repo = (hf_repo or p_cfg.get("hf_repo") or DEFAULT_HF_REPO).strip()
+        quant = (gguf_quant or p_cfg.get("gguf_quant") or DEFAULT_GGUF_QUANT).strip()
+        self._colab_auto.launch(hf_repo=repo, gguf_quant=quant)
+        return {"ok": True}
+
+    def colab_swap_model(self, hf_repo, gguf_quant):
+        if not HAS_COLAB_BRIDGE or not hot_swap_colab_model:
+            return {"ok": False, "error": "Colab bridge unavailable"}
+        p_cfg = self._cfg.get_provider("colab")
+        res = hot_swap_colab_model(
+            p_cfg.get("base_url", ""),
+            p_cfg.get("api_key", ""),
+            str(hf_repo or DEFAULT_HF_REPO),
+            str(gguf_quant or DEFAULT_GGUF_QUANT),
+        )
+        if res.get("ok") and res.get("model"):
+            self._cfg.update_provider(
+                "colab",
+                selected_model=res["model"],
+                current_model=res["model"],
+                hf_repo=str(hf_repo or DEFAULT_HF_REPO),
+                gguf_quant=str(gguf_quant or DEFAULT_GGUF_QUANT),
+                discovered_models=[res["model"]],
+            )
+            self._push_state()
+        return res
+
+    def colab_check_health(self):
+        if not HAS_COLAB_BRIDGE or not check_colab_health:
+            return {"ok": False}
+        self._sync_colab_from_browser_tab()
+        p_cfg = self._cfg.get_provider("colab")
+        res = check_colab_health(p_cfg.get("base_url", ""))
+        self._colab_connected = bool(res.get("ok"))
+        if self._colab_connected:
+            self._colab_status_text = f"Status: Connected ({res.get('gpu','Colab GPU')} • {res.get('model','')})"
+        else:
+            self._colab_status_text = "Status: Disconnected (click Launch & Connect Colab GPU)"
+        self._push_state()
+        return res
 
     def _attach_browser_pane(self, start_open=True):
         if self._browser_pane is not None and self._window is not None:
@@ -8456,7 +8972,7 @@ class AlpJsApi:
             else:
                 return {"success": False, "message": res.get("error") or "Failed to connect to Ollama", "models": []}
 
-        elif provider in ("groq", "openrouter", "custom"):
+        elif provider in ("groq", "openrouter", "custom", "colab"):
             p_cfg = self._cfg.get_provider(provider)
             api_key = (config_data.get("api_key") if config_data else None) or p_cfg.get("api_key", "")
             if provider == "groq":
@@ -9091,13 +9607,20 @@ if exist "%DEFAULT_EXE%" (
         return {"status": "started"}
 
     def stop_turn(self):
-        """Requests graceful stop of current turn."""
+        """Requests immediate stop of current turn, closing active HTTP stream and subprocess."""
         self._stop_requested = True
         if self._active_proc:
             try:
                 self._active_proc.kill()
             except Exception:
                 pass
+        http_resp = getattr(self, "_active_http_resp", None)
+        if http_resp is not None:
+            try:
+                http_resp.close()
+            except Exception:
+                pass
+            self._active_http_resp = None
         self._is_running = False
         self._push_state()
         self._eval_js("if (window.alpApp) { alpApp.finishTurn(); alpApp.enablePromptInput(); alpApp.appendSystemLog('[Alp] Stopped by user.'); }")
@@ -9149,7 +9672,17 @@ if exist "%DEFAULT_EXE%" (
                 self._push_state()
                 return
 
-        is_compact = active_provider in ("local", "groq", "openrouter")
+        # Size-aware Colab prompt selection:
+        # Small Colab models (<=4B, e.g. Chat-bit-1.7B-Quant) use compact prompt + /no_think for reliable tool calling;
+        # Larger Colab models (7B+, e.g. ChatBit-7B-Quant / 14B / 16B) get the full rich prompt automatically.
+        is_small_colab = False
+        if active_provider == "colab":
+            c_cfg = self._cfg.get_provider("colab")
+            c_model_str = f"{c_cfg.get('current_model','')} {c_cfg.get('hf_repo','')}".lower()
+            if re.search(r'(?:^|[-_/\s:])(?:0\.5|1|1\.5|1\.7|2|3|4)b(?:$|[-_/\s:.])', c_model_str):
+                is_small_colab = True
+
+        is_compact = active_provider in ("local", "groq", "openrouter") or is_small_colab
         latest_user_prompt = ""
         for turn in reversed(self._agent.conversation):
             if turn.get("role") == "user":
@@ -9321,14 +9854,14 @@ if exist "%DEFAULT_EXE%" (
                 )
 
             else:
-                # OpenAI-compatible: groq, openrouter, custom
+                # OpenAI-compatible: groq, openrouter, custom, colab
                 client = self._llm_mgr.get_client(active_provider)
                 in_think = False
                 think_buf = ""
 
                 def token_cb(token):
                     nonlocal in_think, think_buf
-                    if not token:
+                    if not token or self._stop_requested:
                         return
                     if "<think>" in token or in_think:
                         if "<think>" in token:
@@ -9355,13 +9888,40 @@ if exist "%DEFAULT_EXE%" (
                     msg = f"[Alp] {client.provider_name} model `{prev_m}` rate-limited ({reason}). Auto-rotating to: `{new_m}`..."
                     self._eval_js(f"if (window.alpApp) alpApp.appendSystemLog({json.dumps(msg)});")
 
-                response_text, used_model = client.generate_content(
-                    sanitized_history,
-                    system_prompt,
-                    on_token=token_cb,
-                    on_failover=on_failover_cb,
-                    on_resp=lambda r: setattr(self, "_active_http_resp", r)
-                )
+                send_history = sanitized_history[-6:] if is_small_colab else sanitized_history
+                send_sys = system_prompt
+                send_max_tokens = 2048 if is_small_colab else 16384
+                if is_small_colab:
+                    is_deep = any(w in latest_user_prompt.lower() for w in (
+                        "analyze", "strategy", "compare", "position", "advice", "score", "why", "evaluate", "forecast"
+                    ))
+                    if not is_deep:
+                        send_sys += "\n\n/no_think"
+
+                try:
+                    response_text, used_model = client.generate_content(
+                        send_history,
+                        send_sys,
+                        on_token=token_cb,
+                        on_failover=on_failover_cb,
+                        on_resp=lambda r: setattr(self, "_active_http_resp", r),
+                        max_tokens=send_max_tokens,
+                        should_stop=lambda: self._stop_requested,
+                    )
+                except Exception as colab_err:
+                    # Self-heal stale Colab URL: scan open Colab tab once and retry seamlessly!
+                    if active_provider == "colab" and not self._stop_requested and self._sync_colab_from_browser_tab():
+                        response_text, used_model = client.generate_content(
+                            send_history,
+                            send_sys,
+                            on_token=token_cb,
+                            on_failover=on_failover_cb,
+                            on_resp=lambda r: setattr(self, "_active_http_resp", r),
+                            max_tokens=send_max_tokens,
+                            should_stop=lambda: self._stop_requested,
+                        )
+                    else:
+                        raise colab_err
 
             self._active_turn_attachments.clear()
 

@@ -177,11 +177,13 @@ class AlpBrowserAgentEngine:
         ensure_pane_open: Callable[[], None] | None = None,
         open_tab_cb: Callable[[str], None] | None = None,
         get_active_url_cb: Callable[[], str] | None = None,
+        is_tab_shielded_cb: Callable[[], tuple[bool, str]] | None = None,
     ):
         self._get_cdp_url = get_cdp_url
         self._ensure_pane_open = ensure_pane_open
         self._open_tab_cb = open_tab_cb
         self._get_active_url_cb = get_active_url_cb
+        self._is_tab_shielded_cb = is_tab_shielded_cb
 
     def get_status(self) -> dict[str, Any]:
         cdp_url = self._get_cdp_url()
@@ -436,6 +438,19 @@ class AlpBrowserAgentEngine:
                 pg = self._pick_target_page(browser)
                 if pg is None:
                     return "[Error: No active browser tab found]"
+
+                # Per-Tab AI Shield Lock: protects Gmail, banking, passwords & Colab from LLM access
+                if self._is_tab_shielded_cb is not None:
+                    try:
+                        shielded, s_url = self._is_tab_shielded_cb()
+                        if shielded:
+                            return (
+                                f"[AI Shield Active: LLM access to the active tab ({s_url}) is BLOCKED to protect your "
+                                f"private session and credentials. Ask the user to click 'Shield ON' in the browser "
+                                f"toolbar if they intentionally want to allow AI access to this specific tab.]"
+                            )
+                    except Exception:
+                        pass
 
                 if tool_name == "browser_read_page":
                     mode = (args.get("mode") or "markdown").strip().lower()
