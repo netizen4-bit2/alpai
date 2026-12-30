@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.netizen4-bit2/scholardirect-mcp",
+  "title": "ScholarDirect-MCP",
+  "version": "1.0.0",
+  "description": "Local open-source MCP server for verified academic literature search (OpenAlex, Crossref, DergiPark, TR Dizin), deterministic APA 7th citations, World Bank datasets, and local statistical modeling.",
+  "websiteUrl": "https://netizen4-bit2.github.io/alpai/",
+  "repository": {
+    "url": "https://github.com/netizen4-bit2/scholardirect-mcp",
+    "source": "github"
+  },
+  "serverInfo": {
+    "name": "scholardirect",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "stdio"
+  }
+}

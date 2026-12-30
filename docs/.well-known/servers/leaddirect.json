@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.netizen4-bit2/leaddirect-mcp",
+  "title": "LeadDirect-MCP",
+  "version": "1.2.0",
+  "description": "Local open-source MCP server for B2B distributor discovery, Google Maps B2B search, OSINT domain recon (crt.sh, DNS MX, Schema.org), and zero-bounce SMTP email verification.",
+  "websiteUrl": "https://netizen4-bit2.github.io/alpai/",
+  "repository": {
+    "url": "https://github.com/netizen4-bit2/leaddirect-mcp",
+    "source": "github"
+  },
+  "serverInfo": {
+    "name": "leaddirect",
+    "version": "1.2.0"
+  },
+  "transport": {
+    "type": "stdio"
+  }
+}

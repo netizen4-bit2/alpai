@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.netizen4-bit2/jobsdirect-mcp",
+  "title": "JobsDirect-MCP",
+  "version": "2.0.0",
+  "description": "Local open-source MCP server for direct-ATS job search, deterministic 4-tier ATS fit scoring, truthful Word (.docx) resume tailoring, LinkedIn Boolean alignment, and hiring-contact verification.",
+  "websiteUrl": "https://netizen4-bit2.github.io/alpai/blog/jobsdirect-mcp-ats-resume-tailoring-fastmcp.html",
+  "repository": {
+    "url": "https://github.com/netizen4-bit2/jobsdirect-mcp",
+    "source": "github"
+  },
+  "serverInfo": {
+    "name": "jobsdirect",
+    "version": "2.0.0"
+  },
+  "transport": {
+    "type": "stdio"
+  }
+}

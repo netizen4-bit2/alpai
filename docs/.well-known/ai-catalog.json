@@ -11,7 +11,7 @@
       "identifier": "urn:ai:netizen4-bit2:mcp:leaddirect",
       "displayName": "LeadDirect-MCP",
       "type": "application/mcp-server+json",
-      "url": "https://github.com/netizen4-bit2/leaddirect-mcp",
+      "url": "https://netizen4-bit2.github.io/alpai/.well-known/servers/leaddirect.json",
       "description": "Local open-source MCP server for B2B distributor discovery, Google Maps B2B search, OSINT domain recon (crt.sh, DNS MX, Schema.org), and zero-bounce SMTP email verification.",
       "representativeQueries": [
         "Find B2B distributors and wholesalers for a product category",
@@ -22,7 +22,7 @@
       "identifier": "urn:ai:netizen4-bit2:mcp:jobsdirect",
       "displayName": "JobsDirect-MCP",
       "type": "application/mcp-server+json",
-      "url": "https://github.com/netizen4-bit2/jobsdirect-mcp",
+      "url": "https://netizen4-bit2.github.io/alpai/.well-known/servers/jobsdirect.json",
       "description": "Local open-source MCP server for direct-ATS job search, deterministic 4-tier ATS fit scoring, truthful Word (.docx) resume tailoring, LinkedIn Boolean alignment, and hiring-contact verification.",
       "representativeQueries": [
         "Search remote roles on direct ATS boards and score resume fit",
@@ -33,7 +33,7 @@
       "identifier": "urn:ai:netizen4-bit2:mcp:scholardirect",
       "displayName": "ScholarDirect-MCP",
       "type": "application/mcp-server+json",
-      "url": "https://github.com/netizen4-bit2/scholardirect-mcp",
+      "url": "https://netizen4-bit2.github.io/alpai/.well-known/servers/scholardirect.json",
       "description": "Local open-source MCP server for verified academic literature search (OpenAlex, Crossref, DergiPark, TR Dizin), deterministic APA 7th citations, World Bank datasets, and local statistical modeling.",
       "representativeQueries": [
         "Search peer-reviewed papers with verified DOIs and format APA 7 references",
@@ -44,7 +44,7 @@
       "identifier": "urn:ai:netizen4-bit2:mcp:ems-nexus",
       "displayName": "ems-nexus (ISO 14001:2026 MCP)",
       "type": "application/mcp-server+json",
-      "url": "https://github.com/netizen4-bit2/iso-14001-2026",
+      "url": "https://netizen4-bit2.github.io/alpai/.well-known/servers/ems-nexus.json",
       "description": "Local open-source MCP server and browser workstation for ISO 14001:2026 GAP analysis, 5x5/Kinney environmental risk scoring, Scope 1-3 CO2e estimation, and Stage-1 certification body dossiers.",
       "representativeQueries": [
         "Score an ISO 14001:2026 GAP assessment across Clauses 4-10",

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.netizen4-bit2/iso-14001-2026",
+  "title": "ems-nexus (ISO 14001:2026 MCP)",
+  "version": "1.0.0",
+  "description": "Local open-source MCP server and browser workstation for ISO 14001:2026 GAP analysis, 5x5/Kinney environmental risk scoring, Scope 1-3 CO2e estimation, and Stage-1 certification body dossiers.",
+  "websiteUrl": "https://netizen4-bit2.github.io/iso-14001-2026/",
+  "repository": {
+    "url": "https://github.com/netizen4-bit2/iso-14001-2026",
+    "source": "github"
+  },
+  "serverInfo": {
+    "name": "ems-nexus",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "stdio"
+  }
+}
