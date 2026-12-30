@@ -2,7 +2,7 @@
 
 [English](README.md) | **Türkçe**
 
-Windows, macOS, Ubuntu Linux ve WSL için bağımsız, açık kaynaklı yerel ajan masaüstü uygulaması ve FastMCP istemcisi. Yerel Ollama modellerini, isteğe bağlı Google Colab GPU (Hugging Face GGUF) veya kendi API anahtarlarınızı sıfır telemetri ile çalıştırın.
+Ollama, Google Colab GPU, kendi API anahtarlarınız, dahili tarayıcı ve MCP araçlarını tek yerde toplayan ücretsiz ve açık kaynaklı masaüstü uygulaması. Windows, macOS, Ubuntu Linux ve WSL üzerinde hesap ve takip olmadan çalışır.
 
 Web Sitesi: [netizen4-bit2.github.io/alpai](https://netizen4-bit2.github.io/alpai/) · Güncel Sürüm: [v2.5](https://github.com/netizen4-bit2/alpai/releases/tag/v2.5) · Lisans: [Apache 2.0](LICENSE)
 
@@ -10,11 +10,11 @@ Web Sitesi: [netizen4-bit2.github.io/alpai](https://netizen4-bit2.github.io/alpa
 
 ## ALP Neden Var
 
-Ajan tabanlı uygulamaların tekil programların ve giderek işletim sistemlerinin yerini aldığı bir döneme giriyoruz. Günlük iş akışlarının tamamı tek bir çalışma alanında birleşiyor.
+Yapay zekâ uygulamaları artık tek tek programların, hatta işletim sisteminin yerini almaya başladı. Günlük işlerin çoğu tek bir pencereden dönüyor.
 
-Asıl sorun bu çalışma alanını kimin kontrol ettiği. Bugün yaygın kullanılan ajan uygulamaları büyük teknoloji şirketleri tarafından, onların kuralları ve gözetimi altında sunuluyor; kullanıcıya bağımsızlık ve gizlilik için alan bırakmıyor. Mevcut üçüncü parti alternatiflerin çoğu ise kurulumu zor veya günlük kullanım için yeterince güvenli değil.
+Sorun şu: Bu araçların neredeyse tamamı büyük şirketlerin elinde, onların kurallarıyla ve gözetimi altında çalışıyor. Kullanıcıya ne gizlilik kalıyor ne de bağımsızlık. Diğer üçüncü parti uygulamaların çoğu ise ya kurulumu çok zor ya da gerçek işler için yeterince güvenli değil.
 
-**ALP (Agentic Local Processing), gizlilik ve kullanıcı özgürlüğünü merkeze alan tamamen bağımsız, açık kaynaklı bir ajan masaüstü uygulamasıdır.** Kendi bilgisayarınızda yerel olarak çalışır; yerel veya kendi API anahtarınızla bağladığınız modellerle araçlarınızı, dosyalarınızı ve iş akışlarınızı yalnızca sizin kontrolünüzde tutar.
+**ALP (Agentic Local Processing), gizlilik ve özgürlüğü merkeze alan, tamamen bağımsız ve açık kaynaklı bir masaüstü uygulamasıdır.** Kendi bilgisayarınızda çalışır; yerel modellerle ya da kendi API anahtarlarınızla bağlanır; dosyalarınız ve iş akışlarınız sadece sizde kalır.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **English** | [Türkçe](README.tr.md)
 
-An independent, open-source agentic desktop application and FastMCP client for Windows, macOS, Ubuntu Linux, and WSL. Run local Ollama models, optional Google Colab GPU (Hugging Face GGUF), or bring-your-own-key APIs with zero telemetry.
+A free, open-source desktop app for local Ollama models, Google Colab GPUs, your own API keys, a built-in browser, and MCP tools. Runs on Windows, macOS, Ubuntu Linux, and WSL with no accounts and no tracking.
 
 Website: [netizen4-bit2.github.io/alpai](https://netizen4-bit2.github.io/alpai/) · Latest Release: [v2.5](https://github.com/netizen4-bit2/alpai/releases/tag/v2.5) · License: [Apache 2.0](LICENSE)
 
@@ -10,11 +10,11 @@ Website: [netizen4-bit2.github.io/alpai](https://netizen4-bit2.github.io/alpai/)
 
 ## Why ALP Exists
 
-We are entering an era where agentic applications are replacing standalone apps—and increasingly, parts of the operating system itself. Daily work is converging into a single agentic workspace.
+AI agents are starting to replace standalone apps—and parts of the operating system itself. More of our daily work now happens inside a single window.
 
-The problem is who controls that workspace. Today's mainstream agentic platforms are built by large technology companies, operating under their rules and observation, leaving little room for independence or privacy. At the same time, most third-party alternatives are difficult to set up or not secure enough for real work.
+The problem is who controls that window. Most agent apps are built by big tech companies, run under their rules, and watch what you do. That leaves little room for privacy or independence. Most third-party tools, on the other hand, are hard to set up or not safe enough for real work.
 
-**ALP (Agentic Local Processing) is an independent, open-source agentic desktop application built around privacy and user liberty.** It runs locally on your machine, connects to local or bring-your-own-key models, and keeps your tools, files, and workflows under your own control.
+**ALP (Agentic Local Processing) is a fully independent, open-source desktop app built for privacy and freedom.** It runs on your own machine, works with local models or your own API keys, and keeps your files and workflows under your control.
 
 ---
 
