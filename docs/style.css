@@ -1,19 +1,19 @@
 :root {
-  --bg: #090a0c;
-  --bg-alt: #0f1115;
-  --card: #111318;
-  --card-hover: #161920;
-  --border: #22262e;
-  --border-strong: #323844;
-  --text: #eceff4;
-  --muted: #8f96a3;
-  --accent: #e5e7eb;
-  --accent-hover: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.05);
-  --blue: #d1d5db;
-  --blue-soft: rgba(255, 255, 255, 0.05);
-  --green: #d1d5db;
-  --green-soft: rgba(255, 255, 255, 0.05);
+  --bg: #ffffff;
+  --bg-alt: #f8f9fb;
+  --card: #ffffff;
+  --card-hover: #f3f4f6;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #111827;
+  --accent-hover: #000000;
+  --accent-soft: #f3f4f6;
+  --blue: #111827;
+  --blue-soft: #f3f4f6;
+  --green: #111827;
+  --green-soft: #f3f4f6;
   --radius: 8px;
 }
 
@@ -35,7 +35,14 @@ code, pre {
 }
 code {
   font-size: 0.88em;
-  color: #d8dde6;
+  color: #1f2937;
+  background: #f3f4f6;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+pre code, .copy-row code {
+  background: transparent;
+  padding: 0;
 }
 
 .wrap {
@@ -49,7 +56,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(9, 10, 12, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -107,17 +114,17 @@ code {
 }
 .btn:hover {
   background: var(--card-hover);
-  border-color: #4b5563;
+  border-color: #9ca3af;
 }
 .btn.primary {
-  background: #f3f4f6;
-  border-color: #f3f4f6;
-  color: #090a0c;
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
   font-weight: 600;
 }
 .btn.primary:hover {
-  background: #ffffff;
-  border-color: #ffffff;
+  background: #1f2937;
+  border-color: #1f2937;
 }
 .btn.blue {
   background: var(--card);
@@ -230,7 +237,7 @@ code {
 .thesis-box p {
   margin: 0 0 16px;
   font-size: 1.02rem;
-  color: #cfd5df;
+  color: #374151;
   line-height: 1.75;
 }
 .thesis-box p:last-child {
@@ -300,13 +307,13 @@ code {
 
 /* Code blocks */
 .code-box {
-  background: var(--bg);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 12px 14px;
   font-size: 0.82rem;
   overflow-x: auto;
-  color: #d8dde6;
+  color: #1f2937;
   margin: 4px 0;
   line-height: 1.55;
 }
@@ -315,7 +322,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: var(--bg);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 7px 10px;
