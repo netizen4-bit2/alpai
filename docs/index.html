@@ -7,87 +7,83 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2.5">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2.5">
   <link rel="apple-touch-icon" href="favicon.png?v=2.5">
-  <title>ALP Terminal v2.5 — Open-Source Local AI Agent, Free Colab GPU Brain, Built-In Chromium Browser &amp; FastMCP Client</title>
-  <meta name="description" content="Free, open-source, zero-telemetry AI agent with 1-click model-agnostic Google Colab T4/L4 GPU connection (Hugging Face GGUF), built-in resizable Chromium browser (Playwright + Crawl4AI + Per-Tab AI Shield), and FastMCP client for Windows (.exe), macOS (.dmg), Ubuntu Linux GUI (.deb), and WSL (.deb).">
-  <meta name="keywords" content="ALP Terminal, Google Colab GPU LLM, Hugging Face GGUF Colab, Gradio tunnel Ollama, built-in Chromium AI browser, Playwright AI agent, Crawl4AI desktop app, AI Shield browser privacy, MCP client, FastMCP, local AI desktop app, Ollama GUI, oterm alternative, WSL AI agent, Ubuntu .deb AI app, Claude Desktop alternative, open-source AI agent, zero telemetry, sovereign AI">
+  <title>ALP Terminal v2.5 — Independent, Open-Source Agentic Desktop Application</title>
+  <meta name="description" content="ALP Terminal is an independent, open-source agentic desktop application built around privacy and user liberty. Run local Ollama models, Colab GPU (Hugging Face GGUF), or BYOK APIs with a built-in Chromium browser, per-tab AI Shield, and FastMCP client for Windows, macOS, Ubuntu, and WSL.">
+  <meta name="keywords" content="ALP Terminal, open-source agentic application, local AI desktop app, FastMCP client, Model Context Protocol, Ollama desktop client, Google Colab GPU GGUF, Chromium AI Shield, Playwright Crawl4AI, Ubuntu deb AI app, WSL CLI AI agent, zero telemetry">
   <meta name="author" content="netizen4-bit2">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://netizen4-bit2.github.io/alpai/">
 
-  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://netizen4-bit2.github.io/alpai/">
-  <meta property="og:title" content="ALP Terminal v2.5 — Local AI Agent, Free Colab GPU Brain (Hugging Face GGUF) &amp; Built-In Chromium Browser">
-  <meta property="og:description" content="Run any Hugging Face GGUF model on Google Colab T4/L4 GPU in 1 click, browse with Per-Tab AI Shield + Playwright &amp; Crawl4AI, and connect FastMCP tools on Windows, macOS, Ubuntu &amp; WSL.">
+  <meta property="og:title" content="ALP Terminal v2.5 — Independent, Open-Source Agentic Desktop Application">
+  <meta property="og:description" content="An independent, open-source agentic workspace built for privacy and user liberty. Local Ollama, Colab GPU GGUF, BYOK APIs, built-in Chromium with per-tab AI Shield, and FastMCP.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ALP Terminal v2.5 — Local AI Agent + Free Colab GPU (HF GGUF) + Built-In Chromium Browser">
-  <meta name="twitter:description" content="Open-source Claude Desktop &amp; oterm alternative with 1-click Google Colab T4/L4 GPU Hugging Face GGUF runner, resizable Chromium browser with AI Shield, Playwright + Crawl4AI &amp; 1-click FastMCP.">
+  <meta name="twitter:title" content="ALP Terminal v2.5 — Independent, Open-Source Agentic Desktop Application">
+  <meta name="twitter:description" content="Open-source local agentic workspace with Ollama, Colab GPU GGUF, BYOK APIs, built-in Chromium + AI Shield, and FastMCP. Apache 2.0, zero telemetry.">
 
-  <!-- Schema.org Structured Data for Google Search & AI Engines (GEO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ALP (Agentic Local Processing) Terminal",
-    "alternateName": "ALP AI Agentic Terminal",
-    "url": "https://netizen4-bit2.github.io/alpai/",
-    "downloadUrl": "https://github.com/netizen4-bit2/alpai/releases/tag/v2.5",
-    "softwareVersion": "2.5",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Windows 10/11, macOS, Ubuntu Linux, Debian Linux, WSL2",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "license": "https://www.apache.org/licenses/LICENSE-2.0",
-    "codeRepository": "https://github.com/netizen4-bit2/alpai",
-    "description": "Open-source, zero-telemetry desktop AI agent with 1-click model-agnostic Google Colab T4/L4 GPU runner (Hugging Face GGUF + Gradio FRP tunnel), built-in resizable Chromium browser with Per-Tab AI Shield, Playwright + Crawl4AI CDP engine, safe Chrome/Edge/Firefox profile migration, and oterm-style WSL/Linux CLI.",
-    "featureList": [
-      "1-Click Model-Agnostic Google Colab GPU Brain (T4 / L4) running any public Hugging Face GGUF model with VRAM fit check, hot-swap, and auto-sync",
-      "Built-in resizable multi-tab Chromium browser with Per-Tab AI Shield lock, persistent Gmail/account sessions, and native password autosave",
-      "Playwright + Crawl4AI live CDP automation engine with prompt-injection isolation",
-      "1-click Chrome, Edge, Brave, and Firefox bookmarks & history import plus DPAPI-encrypted CSV password vault",
-      "Size-aware prompt engine (compact for 1B-4B models, full rich prompt for 7B+ models) and repetition-loop circuit breaker",
-      "100% offline local Ollama support and BYOK cloud LLMs (Google Gemini, DeepSeek, Groq, OpenRouter)",
-      "1-Click FastMCP Auto-Installer with self-healing reconnect, 240s scraping timeout, and instant Stop abort",
-      "Native Ubuntu Desktop GUI (.deb via alp-gui) and headless WSL/VM oterm-style TUI (.deb via alp)"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "How do I install ALP Terminal Desktop GUI on Ubuntu or Debian Linux?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Download ALP_Terminal_Ubuntu_GUI.deb from GitHub Release v2.5 and run: sudo apt update && sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb. Then launch ALP Terminal from the Applications menu or run alp-gui in your terminal."
-        }
+        "@type": "SoftwareApplication",
+        "name": "ALP (Agentic Local Processing) Terminal",
+        "alternateName": "ALP Terminal",
+        "url": "https://netizen4-bit2.github.io/alpai/",
+        "downloadUrl": "https://github.com/netizen4-bit2/alpai/releases/tag/v2.5",
+        "softwareVersion": "2.5",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10/11, macOS, Ubuntu Linux, Debian Linux, WSL2",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "codeRepository": "https://github.com/netizen4-bit2/alpai",
+        "description": "Independent, open-source, zero-telemetry agentic desktop application and FastMCP client supporting local Ollama models, Google Colab T4/L4 GPU Hugging Face GGUF models, BYOK cloud APIs, a built-in Chromium browser with per-tab AI Shield, and native Windows, macOS, Ubuntu GUI, and WSL CLI packages.",
+        "featureList": [
+          "Local Ollama and bring-your-own-key support (Gemini, DeepSeek, Groq, OpenRouter)",
+          "Model-agnostic Google Colab T4/L4 GPU runner for public Hugging Face GGUF models",
+          "Built-in multi-tab Chromium browser with per-tab AI Shield, Playwright, and Crawl4AI",
+          "Built-in FastMCP installer for GitHub repositories, uvx, and npx",
+          "Lazy-start LRU MCP process pool with local schema caching",
+          "Native installers for Windows (.exe), macOS (.dmg), Ubuntu GUI (.deb), and WSL CLI (.deb)"
+        ]
       },
       {
-        "@type": "Question",
-        "name": "How do I run ALP Terminal inside WSL or a headless Linux Virtual Machine without a desktop GUI?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Download ALP_Terminal_WSL_CLI.deb and run: sudo apt install ./ALP_Terminal_WSL_CLI.deb, then type alp. It launches an oterm-style interactive Textual terminal UI with zero pywebview or GTK dependencies while retaining all 6 LLM brains, FastMCP 1-click installer, Skills Manager, Safety Gate, and 4-Pillar Quant Engine."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does ALP Terminal v2.5 connect to free Google Colab GPUs for Hugging Face GGUF models?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Open Settings -> LLM Connections (6) -> Google Colab GPU, pick any Hugging Face GGUF model (default: netizen4-bit/Chat-bit-1.7B-Quant, or type any public repo), and click Launch & Connect Colab GPU. ALP opens colab/ALP_Colab_Brain.ipynb inside its built-in browser, starts Ollama CUDA + a token-protected Gradio FRP tunnel (*.gradio.live) with GPU pre-warm, and connects automatically—supporting 1-click model hot-swap and self-healing auto-sync."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes ALP Terminal different from mainstream agentic platforms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ALP is an independent, Apache 2.0 open-source desktop application with zero telemetry. Unlike vendor-controlled cloud agent platforms, ALP runs locally on your machine, lets you choose local Ollama, Colab GPU, or BYOK models, and keeps your conversations, keys, and files under your own control."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install ALP Terminal on Ubuntu Linux or WSL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download ALP_Terminal_Ubuntu_GUI.deb for Ubuntu/Debian desktop (launches via alp-gui) or ALP_Terminal_WSL_CLI.deb for headless WSL2/Linux servers (launches via alp) from Release v2.5, then run sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Per-Tab AI Shield work in ALP's built-in browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Per-Tab AI Shield lets you lock sensitive browser tabs such as email, banking, or account logins so the AI agent cannot read or interact with them, while allowing Playwright and Crawl4AI automation only on tabs you permit."
+            }
+          }
+        ]
       }
     ]
   }
@@ -97,12 +93,12 @@
 </head>
 <body>
 
-  <!-- Navigation -->
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#top" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v2.5</span></a>
+      <a href="#top" class="brand">ALP Terminal <span class="brand-version">v2.5</span></a>
       <nav class="nav" aria-label="Primary Navigation">
-        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#why" data-i18n="nav_why">Why ALP</a>
+        <a href="#architecture" data-i18n="nav_features">Architecture</a>
         <a href="#ecosystem" data-i18n="nav_ecosystem">MCP Tools</a>
         <a href="#providers" data-i18n="nav_providers">Models</a>
         <a href="#download" data-i18n="nav_download">Download</a>
@@ -111,184 +107,197 @@
       </nav>
       <div class="top-actions">
         <button class="icon-btn" id="btnLang" title="English / Türkçe">TR</button>
-        <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
-        <a href="#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v2.5</a>
+        <a href="#download" class="btn primary sm" data-i18n="cta_download_short">Download v2.5</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <main id="top">
     <section class="hero">
       <div class="wrap">
-        <div class="pill-row">
-          <span class="pill" data-i18n="pill_1">⚡ Open-Source · Apache 2.0</span>
-          <span class="pill green" data-i18n="pill_2">🚀 Free Colab T4/L4 GPU · HF GGUF</span>
-          <span class="pill blue" data-i18n="pill_3">🌐 Built-in Chromium + AI Shield + Playwright</span>
-        </div>
+        <span class="eyebrow" data-i18n="eyebrow">Open Source · Apache 2.0 · Zero Telemetry</span>
 
-        <h1 data-i18n="hero_title">Run AI Agents Locally or on Colab GPU.<br><span>Live Browser + Zero Telemetry.</span></h1>
+        <h1 data-i18n="hero_title">An independent agentic workspace, running under your control.</h1>
         <p class="lead" data-i18n="hero_lead">
-          An open-source alternative to Claude Desktop, oterm, and cloud agents — now with a <strong>1-click model-agnostic Google Colab GPU Brain (any Hugging Face GGUF)</strong> and a <strong>built-in resizable Chromium browser powered by Playwright, Crawl4AI &amp; Per-Tab AI Shield</strong>. Connect offline Ollama, Colab T4/L4 GPU, or BYOK APIs to 1-click FastMCP tools.
+          ALP Terminal is a local desktop client combining Ollama, optional Colab GPU (Hugging Face GGUF), bring-your-own-key APIs, a built-in Chromium browser with per-tab AI Shield, and Model Context Protocol (MCP) tools.
         </p>
 
         <div class="hero-cta">
-          <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Setup_Win64.exe" data-i18n="cta_win">⬇ Windows (.exe)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Mac_Installer.dmg" data-i18n="cta_mac">⬇ macOS (.dmg)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_Ubuntu_GUI.deb" data-i18n="cta_linux">⬇ Ubuntu GUI (.deb)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb" data-i18n="cta_wsl">⬇ WSL / VM CLI (.deb)</a>
-          <a class="btn" href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener" data-i18n="cta_gh">⭐ GitHub Repo</a>
-          <a class="btn blue" href="sponsor.html" data-i18n="cta_sponsor">💖 Support Project</a>
+          <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Setup_Win64.exe" data-i18n="cta_win">Windows (.exe)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Mac_Installer.dmg" data-i18n="cta_mac">macOS (.dmg)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_Ubuntu_GUI.deb" data-i18n="cta_linux">Ubuntu GUI (.deb)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb" data-i18n="cta_wsl">WSL / VM CLI (.deb)</a>
+          <a class="btn" href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener" data-i18n="cta_gh">Source on GitHub</a>
         </div>
 
         <div class="stats">
-          <div class="stat"><b>0%</b><span data-i18n="stat_1">Telemetry &amp; cloud tracking</span></div>
-          <div class="stat"><b>&lt; 0.05s</b><span data-i18n="stat_2">Instant start with Lazy-Start MCP</span></div>
-          <div class="stat"><b data-i18n="stat_3_val">1-Click</b><span data-i18n="stat_3">GitHub &amp; uvx MCP installer</span></div>
-          <div class="stat"><b>Win · Mac · Ubuntu · WSL</b><span data-i18n="stat_4">Desktop GUI + oterm-style TUI</span></div>
+          <div class="stat"><b>Zero telemetry</b><span data-i18n="stat_1">Keys, logs, and files stay local</span></div>
+          <div class="stat"><b>Built-in Chromium</b><span data-i18n="stat_2">Per-tab AI Shield + Playwright</span></div>
+          <div class="stat"><b>6 model backends</b><span data-i18n="stat_3">Ollama, Colab GPU, and BYOK APIs</span></div>
+          <div class="stat"><b>Win · Mac · Linux</b><span data-i18n="stat_4">Desktop GUI, WSL CLI, and source</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Core Features -->
-    <section id="features" class="section">
+    <!-- Core Thesis / Why ALP -->
+    <section id="why" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="feat_title">Why ALP Terminal?</h2>
-          <p data-i18n="feat_sub">Built for developers, researchers, and teams who want practical local AI automation without heavy Docker setups or cloud lock-in.</p>
+          <h2 data-i18n="why_title">Why ALP exists</h2>
+        </div>
+        <div class="thesis-box">
+          <p data-i18n="thesis_1">
+            We are entering an era where agentic applications are replacing standalone apps—and increasingly, parts of the operating system itself. Daily work is converging into a single agentic workspace.
+          </p>
+          <p data-i18n="thesis_2">
+            The problem is who controls that workspace. Today's mainstream agentic platforms are built by large technology companies, operating under their rules and observation, leaving little room for independence or privacy. At the same time, most third-party alternatives are difficult to set up or not secure enough for real work.
+          </p>
+          <p data-i18n="thesis_3">
+            <strong>ALP is an independent, open-source agentic desktop application built around privacy and user liberty.</strong> It runs locally on your machine, connects to local or bring-your-own-key models, and keeps your tools, files, and workflows under your own control.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Architecture -->
+    <section id="architecture" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="feat_title">Architecture</h2>
+          <p data-i18n="feat_sub">Designed to be straightforward to install, inspectable in source code, and predictable in daily work.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <h3 data-i18n="f_colab_h">🚀 1-Click Free Google Colab GPU Brain</h3>
-            <p data-i18n="f_colab_p">Run any public Hugging Face GGUF model on Colab's T4 (15GB) or L4 (24GB) GPU — zero local GPU required. Auto-discovers models with VRAM fit badges, connects over a token-protected Gradio FRP tunnel, supports 1-click Hot-Swap &amp; self-healing auto-sync.</p>
+            <h3 data-i18n="f_browser_h">Built-in Chromium and AI Shield</h3>
+            <p data-i18n="f_browser_p">A multi-tab Chromium pane sits beside the terminal. Per-tab <code>AI Shield</code> locks private tabs (mail, banking, logins) from agent access while allowing Playwright and Crawl4AI on permitted tabs.</p>
           </article>
           <article class="card">
-            <h3 data-i18n="f0_h">🌐 Resizable Chromium + AI Shield + Playwright</h3>
-            <p data-i18n="f0_p">A real multi-tab Chromium browser right next to your terminal with Per-Tab <code>Shield ON</code> protection (auto-locking Gmail, Colab, banking &amp; vaults from AI), plus Playwright &amp; Crawl4AI over live CDP.</p>
+            <h3 data-i18n="f_colab_h">Colab GPU Runner (HF GGUF)</h3>
+            <p data-i18n="f_colab_p">When local GPU memory is limited, connect a public Hugging Face GGUF model on Google Colab T4/L4 over a token-protected tunnel with VRAM fit checks and model switching.</p>
           </article>
           <article class="card">
-            <h3 data-i18n="f0b_h">🔑 Safe Profile Transfer &amp; Encrypted Vault</h3>
-            <p data-i18n="f0b_p">Import Bookmarks &amp; History from Chrome, Edge, Brave, or Firefox in 1 click, plus safe 2-step Password CSV import into a local DPAPI-encrypted vault (never exposed to AI prompts).</p>
+            <h3 data-i18n="f1_h">Built-in FastMCP Installer</h3>
+            <p data-i18n="f1_p">Add MCP servers by pasting a GitHub repository URL, <code>uvx</code>, or <code>npx</code> command instead of editing JSON configuration files manually.</p>
           </article>
           <article class="card">
-            <h3 data-i18n="f1_h">🔌 1-Click Self-Healing MCP Installer</h3>
-            <p data-i18n="f1_p">Paste a GitHub repo link, <code>uvx</code>, or <code>npx</code> command to connect MCP servers in seconds — with 240s scraping timeout, instant Stop abort, clean reinstalls, and zero idle RAM via Lazy-Start.</p>
+            <h3 data-i18n="f2_h">Lazy-Start MCP Pool</h3>
+            <p data-i18n="f2_p">Tool schemas are cached locally. Background MCP processes start only when invoked and are capped at 5 active servers via LRU eviction.</p>
           </article>
           <article class="card">
-            <h3 data-i18n="f3_h">🧠 Size-Aware Local Ollama + Cloud APIs</h3>
-            <p data-i18n="f3_p">Automatically sends compact prompts to 1B–4B models and full rich prompts to 7B+ models across Ollama, Colab GPU, Gemini, DeepSeek, Groq, and OpenRouter.</p>
+            <h3 data-i18n="f5_h">Local Document Parsing</h3>
+            <p data-i18n="f5_p">Attach <code>.pdf</code>, <code>.docx</code>, <code>.csv</code>, <code>.txt</code>, and <code>.md</code> files directly. Text extraction runs in local memory without third-party document services.</p>
           </article>
           <article class="card">
-            <h3 data-i18n="f6_h">🛡️ Inspectable Open Source &amp; Quant Engine</h3>
-            <p data-i18n="f6_p">Apache 2.0 Python source with <code>SKILL.md</code> playbooks, local <code>.pdf/.docx/.csv</code> reading, 4-Pillar Quant Analytics Engine, and a DLL-safe auto-updater.</p>
+            <h3 data-i18n="f6_h">Auditable Open Source</h3>
+            <p data-i18n="f6_p">Published under Apache 2.0 with readable Python source (<code>alp.py</code>) and native desktop/TUI frontends. Inspect the code or run it directly from source.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Verified MCP Ecosystem -->
+    <!-- MCP Ecosystem -->
     <section id="ecosystem" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="eco_title">Ready-to-Use MCP Tools for ALP</h2>
-          <p data-i18n="eco_sub">Copy any repository link below and paste it into ALP's <strong>MCP Auto-Installer</strong> to add B2B prospecting, academic research, or job-search automation in seconds.</p>
+          <h2 data-i18n="eco_title">Compatible MCP Tools</h2>
+          <p data-i18n="eco_sub">Paste any repository URL below into ALP's MCP installer to connect local workflow tools.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <div class="pill-row"><span class="pill" data-i18n="e1_tag">🎯 B2B &amp; OSINT</span><span class="pill green">MIT</span></div>
+            <div class="pill-row"><span class="pill" data-i18n="e1_tag">B2B &amp; OSINT</span><span class="pill">MIT</span></div>
             <h3>LeadDirect-MCP</h3>
-            <p data-i18n="e1_p">Finds B2B distributors and decision-maker contacts locally without paid SaaS tools. Runs targeted search queries, domain &amp; MX checks, and SMTP email verification right on your machine.</p>
+            <p data-i18n="e1_p">Local B2B distributor discovery, domain MX checks, Schema.org extraction, and SMTP email verification without recurring data subscriptions.</p>
             <div class="copy-row">
               <code>https://github.com/netizen4-bit2/leaddirect-mcp</code>
               <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/leaddirect-mcp" data-i18n="btn_copy">Copy</button>
             </div>
             <div class="card-footer">
-              <a class="btn sm primary" href="https://github.com/netizen4-bit2/leaddirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">View Repo →</a>
+              <a class="btn sm" href="https://github.com/netizen4-bit2/leaddirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">Repository →</a>
             </div>
           </article>
 
           <article class="card">
-            <div class="pill-row"><span class="pill blue" data-i18n="e2_tag">🎓 Academic Research</span><span class="pill green">MIT</span></div>
+            <div class="pill-row"><span class="pill" data-i18n="e2_tag">Academic Research</span><span class="pill">MIT</span></div>
             <h3>ScholarDirect-MCP</h3>
-            <p data-i18n="e2_p">Searches real peer-reviewed papers from OpenAlex, Crossref, DergiPark, TR Dizin, and World Bank data. Prevents fake citations with verified DOIs, bibliometric analysis, and APA-7 formatting.</p>
+            <p data-i18n="e2_p">Queries peer-reviewed literature from OpenAlex, Crossref, DergiPark, TR Dizin, and World Bank datasets with DOI verification and APA-7 formatting.</p>
             <div class="copy-row">
               <code>https://github.com/netizen4-bit2/scholardirect-mcp</code>
               <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/scholardirect-mcp" data-i18n="btn_copy">Copy</button>
             </div>
             <div class="card-footer">
-              <a class="btn sm primary" href="https://github.com/netizen4-bit2/scholardirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">View Repo →</a>
+              <a class="btn sm" href="https://github.com/netizen4-bit2/scholardirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">Repository →</a>
             </div>
           </article>
 
           <article class="card">
-            <div class="pill-row"><span class="pill" data-i18n="e3_tag">💼 Career &amp; ATS</span><span class="pill green">MIT</span></div>
+            <div class="pill-row"><span class="pill" data-i18n="e3_tag">Career &amp; ATS</span><span class="pill">MIT</span></div>
             <h3>JobsDirect-MCP</h3>
-            <p data-i18n="e3_p">Searches remote and direct-ATS job boards, scores your resume fit across 4 tiers, tailors honest STAR resumes exported to Word (<code>.docx</code>), and helps verify hiring contacts.</p>
+            <p data-i18n="e3_p">Direct-ATS job search, deterministic 4-tier job-fit scoring, truthful Word (<code>.docx</code>) resume tailoring, and hiring-contact verification.</p>
             <div class="copy-row">
               <code>https://github.com/netizen4-bit2/jobsdirect-mcp</code>
               <button class="icon-btn copy-btn" data-copy="https://github.com/netizen4-bit2/jobsdirect-mcp" data-i18n="btn_copy">Copy</button>
             </div>
             <div class="card-footer">
-              <a class="btn sm primary" href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">View Repo →</a>
+              <a class="btn sm" href="https://github.com/netizen4-bit2/jobsdirect-mcp" target="_blank" rel="noopener" data-i18n="btn_repo">Repository →</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Supported LLMs & Comparison -->
+    <!-- Supported Models & Comparison -->
     <section id="providers" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="prov_title">Supported Models &amp; Providers</h2>
-          <p data-i18n="prov_sub">Switch freely between offline local models and your own cloud API keys without reconfiguring your tools or losing chat history.</p>
+          <h2 data-i18n="prov_title">Supported Models and Comparison</h2>
+          <p data-i18n="prov_sub">Switch between local Ollama, Colab GPU, and your own cloud API keys without reconfiguring tools.</p>
         </div>
 
-        <div class="provider-grid" style="margin-bottom: 32px;">
-          <div class="provider-chip">🚀 Google Colab GPU <small data-i18n="p_colab">Free T4 / L4 • Any HF GGUF</small></div>
-          <div class="provider-chip">🦙 Ollama <small data-i18n="p_ollama">100% Offline Local / WSL</small></div>
-          <div class="provider-chip">✨ Google Gemini <small data-i18n="p_gemini">Free-tier Auto Rotation</small></div>
-          <div class="provider-chip">🐋 DeepSeek <small data-i18n="p_deepseek">OpenAI-Compatible API</small></div>
-          <div class="provider-chip">⚡ GroqCloud <small data-i18n="p_groq">200+ tok/s Fast Inference</small></div>
-          <div class="provider-chip">🔀 OpenRouter <small data-i18n="p_or">100+ Models (Claude, GPT, Llama)</small></div>
+        <div class="provider-grid" style="margin-bottom: 28px;">
+          <div class="provider-chip">Ollama <small data-i18n="p_ollama">Offline local / WSL</small></div>
+          <div class="provider-chip">Colab GPU <small data-i18n="p_colab">T4 / L4 · HF GGUF</small></div>
+          <div class="provider-chip">Google Gemini <small data-i18n="p_gemini">API key / rotation</small></div>
+          <div class="provider-chip">DeepSeek <small data-i18n="p_deepseek">OpenAI-compatible API</small></div>
+          <div class="provider-chip">GroqCloud <small data-i18n="p_groq">OpenAI-compatible API</small></div>
+          <div class="provider-chip">OpenRouter <small data-i18n="p_or">Multi-model API</small></div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th data-i18n="th_1">Feature</th>
-                <th data-i18n="th_2">Claude Desktop / Cloud Agents</th>
+                <th data-i18n="th_1">Aspect</th>
+                <th data-i18n="th_2">Proprietary Cloud Agents</th>
                 <th data-i18n="th_3">ALP Terminal v2.5</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong data-i18n="r1_c1">Privacy &amp; Telemetry</strong></td>
-                <td data-i18n="r1_c2">Cloud logs &amp; vendor telemetry</td>
-                <td><strong data-i18n="r1_c3">Zero telemetry. 100% local JSON storage.</strong></td>
+                <td><strong data-i18n="r1_c1">Privacy and telemetry</strong></td>
+                <td data-i18n="r1_c2">Vendor logging and platform rules</td>
+                <td><strong data-i18n="r1_c3">Zero telemetry; local storage</strong></td>
               </tr>
               <tr>
-                <td><strong data-i18n="r2_c1">Model Choice</strong></td>
-                <td data-i18n="r2_c2">Locked to one provider / paid plan</td>
-                <td><strong data-i18n="r2_c3">Local Ollama + Gemini + DeepSeek + Groq + OpenRouter</strong></td>
+                <td><strong data-i18n="r2_c1">Model independence</strong></td>
+                <td data-i18n="r2_c2">Tied to one provider or subscription</td>
+                <td><strong data-i18n="r2_c3">Local Ollama + Colab GPU + BYOK APIs</strong></td>
               </tr>
               <tr>
-                <td><strong data-i18n="r3_c1">Adding MCP Tools</strong></td>
-                <td data-i18n="r3_c2">Manual JSON editing &amp; app restarts</td>
-                <td><strong data-i18n="r3_c3">1-Click Installer (GitHub / uvx / npx)</strong></td>
+                <td><strong data-i18n="r3_c1">Browser automation</strong></td>
+                <td data-i18n="r3_c2">External extensions or cloud browsers</td>
+                <td><strong data-i18n="r3_c3">Built-in Chromium + Per-Tab AI Shield + Playwright</strong></td>
               </tr>
               <tr>
-                <td><strong data-i18n="r4_c1">150+ Tool Scaling</strong></td>
-                <td data-i18n="r4_c2">High RAM usage &amp; prompt bloat</td>
-                <td><strong data-i18n="r4_c3">Dynamic tool filter + Lazy-Start pool (max 5 active)</strong></td>
+                <td><strong data-i18n="r4_c1">MCP configuration</strong></td>
+                <td data-i18n="r4_c2">Manual JSON editing and restarts</td>
+                <td><strong data-i18n="r4_c3">Built-in installer + lazy-start pool (max 5 active)</strong></td>
               </tr>
               <tr>
-                <td><strong data-i18n="r5_c1">Live Browser Automation</strong></td>
-                <td data-i18n="r5_c2">Cloud headless bots blocked by Gmail/logins</td>
-                <td><strong data-i18n="r5_c3">Built-in Chromium + Playwright + Crawl4AI over live CDP</strong></td>
+                <td><strong data-i18n="r5_c1">Platforms</strong></td>
+                <td data-i18n="r5_c2">Often restricted to desktop or web</td>
+                <td><strong data-i18n="r5_c3">Windows, macOS, Ubuntu GUI (.deb), WSL CLI (.deb)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -301,58 +310,53 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="dl_title">Download ALP Terminal v2.5</h2>
-          <p data-i18n="dl_sub">Industry-standard installers for Windows, macOS, Ubuntu Linux Desktop GUI, and headless WSL / Linux Virtual Machine terminals.</p>
+          <p data-i18n="dl_sub">Install the native package for your system, or run directly from Python source.</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-2" style="margin-bottom: 16px;">
           <div class="card">
-            <h3>🪟 Windows (64-bit .exe)</h3>
-            <p data-i18n="dl_win_p">Standard Inno Setup wizard with Desktop &amp; Start Menu shortcuts. Includes built-in resizable Edge Chromium browser pane + Per-Tab AI Shield + 1-Click Colab GPU Brain.</p>
+            <h3>Windows (64-bit)</h3>
+            <p data-i18n="dl_win_p">Inno Setup installer with native Edge Chromium pane, AI Shield, and Colab GPU bridge.</p>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Setup_Win64.exe">⬇ ALP_Setup_Win64.exe</a>
+              <a class="btn primary sm" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Setup_Win64.exe">ALP_Setup_Win64.exe</a>
             </div>
           </div>
 
           <div class="card">
-            <h3>🍎 macOS (.dmg)</h3>
-            <p data-i18n="dl_mac_p">Drag-and-drop native WebKit app with persistent Chromium CDP sidecar + 1-Click Colab GPU Brain. On first launch: right-click → Open, or run <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code>.</p>
+            <h3>macOS (.dmg)</h3>
+            <p data-i18n="dl_mac_p">Native WebKit app with Chromium CDP sidecar. On first launch, right-click and choose Open, or run <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code>.</p>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Mac_Installer.dmg">⬇ ALP_Mac_Installer.dmg</a>
+              <a class="btn primary sm" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Mac_Installer.dmg">ALP_Mac_Installer.dmg</a>
             </div>
           </div>
 
           <div class="card">
-            <h3 data-i18n="dl_ubuntu_h">🐧 Ubuntu / Debian Desktop GUI (.deb)</h3>
-            <p data-i18n="dl_ubuntu_p">Identical pywebview desktop GUI (<code>alp-gui</code>) with Applications launcher icon, Colab GPU &amp; Chromium CDP bridge + built-in <code>alp</code> terminal UI.</p>
-            <pre class="code-box">sudo apt update
-sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb
-alp-gui</pre>
+            <h3 data-i18n="dl_ubuntu_h">Ubuntu / Debian Desktop GUI (.deb)</h3>
+            <p data-i18n="dl_ubuntu_p">Desktop GUI (<code>alp-gui</code>) with Applications launcher, Chromium CDP bridge, and built-in <code>alp</code> terminal UI.</p>
+            <pre class="code-box">sudo apt install ./ALP_Terminal_Ubuntu_GUI.deb</pre>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_Ubuntu_GUI.deb">⬇ ALP_Terminal_Ubuntu_GUI.deb</a>
+              <a class="btn primary sm" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_Ubuntu_GUI.deb">ALP_Terminal_Ubuntu_GUI.deb</a>
             </div>
           </div>
 
           <div class="card">
-            <h3 data-i18n="dl_wsl_h">💻 WSL &amp; Linux VM Terminal (.deb — oterm-style)</h3>
-            <p data-i18n="dl_wsl_p">Zero-GUI, zero-pywebview Textual TUI for WSL2, Ubuntu Server, VMs &amp; SSH with 100% of ALP's brains (incl. Colab GPU), Playwright/Crawl4AI tools, FastMCP installer, Skills, Safety Gate &amp; Quant engine.</p>
-            <pre class="code-box">wget https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb
-sudo apt install ./ALP_Terminal_WSL_CLI.deb
-alp</pre>
+            <h3 data-i18n="dl_wsl_h">WSL / Linux Server CLI (.deb)</h3>
+            <p data-i18n="dl_wsl_p">Headless Textual terminal UI (<code>alp</code>) for WSL2, VMs, and SSH without GUI dependencies.</p>
+            <pre class="code-box">sudo apt install ./ALP_Terminal_WSL_CLI.deb</pre>
             <div class="card-footer">
-              <a class="btn primary" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb">⬇ ALP_Terminal_WSL_CLI.deb</a>
+              <a class="btn primary sm" href="https://github.com/netizen4-bit2/alpai/releases/download/v2.5/ALP_Terminal_WSL_CLI.deb">ALP_Terminal_WSL_CLI.deb</a>
             </div>
           </div>
+        </div>
 
-          <div class="card">
-            <h3 data-i18n="dl_src_h">🐍 Python Source (Win / Mac / Linux)</h3>
-            <pre class="code-box">git clone https://github.com/netizen4-bit2/alpai.git
+        <div class="card">
+          <h3 data-i18n="dl_src_h">Python Source (Windows / macOS / Linux)</h3>
+          <pre class="code-box">git clone https://github.com/netizen4-bit2/alpai.git
 cd alpai
 pip install -r requirements.txt
-python alp.py        # Desktop GUI
-python alp.py --tui  # Terminal UI</pre>
-            <div class="card-footer">
-              <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v2.5" target="_blank" rel="noopener" data-i18n="dl_notes">v2.5 Release Page →</a>
-            </div>
+python alp.py</pre>
+          <div class="card-footer">
+            <a class="btn sm" href="https://github.com/netizen4-bit2/alpai/releases/tag/v2.5" target="_blank" rel="noopener" data-i18n="dl_notes">Release v2.5 Notes →</a>
           </div>
         </div>
       </div>
@@ -362,15 +366,14 @@ python alp.py --tui  # Terminal UI</pre>
     <section id="sponsor" class="section" style="border-bottom:none;">
       <div class="wrap">
         <div class="sponsor-box">
-          <div class="pill-row"><span class="pill blue" data-i18n="sp_pill1">💖 Community Funded</span><span class="pill" data-i18n="sp_pill2">Apache 2.0 &amp; MIT Open Source</span></div>
-          <h2 data-i18n="sp_title">Support Free, Local-First AI Tools</h2>
+          <h2 data-i18n="sp_title">Support Independent Development</h2>
           <p data-i18n="sp_p">
-            ALP Terminal, LeadDirect-MCP, ScholarDirect-MCP, and JobsDirect-MCP are developed independently and kept 100% free with no paywalls or tracking. Your support helps fund updates, macOS/Windows builds, and new open MCP tools.
+            ALP Terminal and its companion MCP repositories are independently maintained and distributed free under Apache 2.0 and MIT licenses. Community backing helps fund ongoing maintenance and cross-platform builds.
           </p>
           <div class="hero-cta" style="margin-bottom:0;">
-            <a class="btn blue" href="https://opencollective.com/alpai" target="_blank" rel="noopener" data-i18n="sp_oc">🌐 Sponsor on Open Collective (Card / Invoice)</a>
-            <a class="btn primary" href="https://www.patreon.com/netizen4_bit" target="_blank" rel="noopener" data-i18n="sp_pat">💖 Support on Patreon</a>
-            <a class="btn" href="sponsor.html" data-i18n="sp_more">📄 Sponsorship Details →</a>
+            <a class="btn primary sm" href="https://opencollective.com/alpai" target="_blank" rel="noopener" data-i18n="sp_oc">Open Collective</a>
+            <a class="btn sm" href="https://www.patreon.com/netizen4_bit" target="_blank" rel="noopener" data-i18n="sp_pat">Patreon</a>
+            <a class="btn sm" href="sponsor.html" data-i18n="sp_more">Sponsorship Details →</a>
           </div>
         </div>
       </div>
@@ -379,7 +382,7 @@ python alp.py --tui  # Terminal UI</pre>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div data-i18n="footer_copy">© 2026 <strong>netizen4-bit2</strong> · ALP Terminal is licensed under Apache License 2.0.</div>
+      <div data-i18n="footer_copy">© 2026 netizen4-bit2 · Apache License 2.0</div>
       <div class="footer-links">
         <a href="https://github.com/netizen4-bit2/alpai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/netizen4-bit2/leaddirect-mcp" target="_blank" rel="noopener">LeadDirect</a>
@@ -393,111 +396,97 @@ python alp.py --tui  # Terminal UI</pre>
   </footer>
 
   <script>
-    // Theme toggle
-    const btnTheme = document.getElementById('btnTheme');
-    if (localStorage.getItem('alp_site_theme') === 'light') {
-      document.body.classList.add('light');
-      btnTheme.textContent = '🌙';
-    }
-    btnTheme.addEventListener('click', () => {
-      const isLight = document.body.classList.toggle('light');
-      btnTheme.textContent = isLight ? '🌙' : '☀️';
-      localStorage.setItem('alp_site_theme', isLight ? 'light' : 'dark');
-    });
-
-    // Complete, natural Turkish dictionary
     const TR = {
-      nav_features: 'Özellikler',
+      nav_why: 'Neden ALP',
+      nav_features: 'Mimari',
       nav_ecosystem: 'MCP Araçları',
       nav_providers: 'Modeller',
       nav_download: 'İndir',
       nav_blog: 'Blog',
-      nav_sponsor: 'Destek Ol',
-      cta_download_short: '⬇ v2.5 İndir',
-      pill_1: '⚡ Açık Kaynak · Apache 2.0',
-      pill_2: '🚀 Ücretsiz Colab T4/L4 GPU · HF GGUF',
-      pill_3: '🌐 Dahili Chromium + AI Shield + Playwright',
-      hero_title: 'Yapay Zekâyı Yerelde veya Colab GPU\'da Çalıştır.<br><span>Canlı Tarayıcı + Sıfır Telemetri.</span>',
-      hero_lead: 'Claude Desktop, oterm ve bulut ajanlarına karşı açık kaynaklı alternatif — artık <strong>tek tıkla model-bağımsız Google Colab GPU Motoru (herhangi bir Hugging Face GGUF)</strong> ve <strong>AI Shield korumalı boyutlandırılabilir dahili Chromium tarayıcıyla</strong>. Çevrimdışı Ollama, Colab T4/L4 GPU veya kendi API anahtarlarınızı MCP araçlarına tek tıkla bağlayın.',
-      cta_win: '⬇ Windows (.exe)',
-      cta_mac: '⬇ macOS (.dmg)',
-      cta_linux: '⬇ Ubuntu GUI (.deb)',
-      cta_wsl: '⬇ WSL / VM CLI (.deb)',
-      cta_gh: '⭐ GitHub Deposu',
-      cta_sponsor: '💖 Projeyi Destekle',
-      stat_1: 'Telemetri ve veri takibi',
-      stat_2: 'Lazy-Start MCP ile anında açılış',
-      stat_3_val: 'Tek Tıkla',
-      stat_3: 'GitHub ve uvx MCP kurulumu',
-      stat_4: 'Masaüstü GUI + oterm tarzı TUI',
-      feat_title: 'Neden ALP Terminal?',
-      feat_sub: 'Ağır Docker kurulumları ve bulut kısıtlamaları olmadan kendi bilgisayarında güvenli otomasyon kurmak isteyen geliştiriciler, araştırmacılar ve ekipler için.',
-      f_colab_h: '🚀 Tek Tıkla Ücretsiz Google Colab GPU Motoru',
-      f_colab_p: 'Yerel GPU olmadan herhangi bir açık Hugging Face GGUF modelini Colab T4 (15 GB) veya L4 (24 GB) GPU üzerinde çalıştırın. Modelleri VRAM uyum kontrolüyle otomatik listeler, gizli anahtarlı Gradio FRP tüneliyle bağlanır, Hot-Swap ve otomatik senkronizasyon sunar.',
-      f0_h: '🌐 Boyutlandırılabilir Chromium + AI Shield + Playwright',
-      f0_p: 'Terminalin hemen yanında gerçek çok sekmeli Chromium tarayıcı. Sekme bazlı <code>Shield ON</code> kilidi Gmail, Colab, bankacılık ve şifre kasalarını yapay zekâdan tamamen gizler; izin verdiğiniz sekmelerde Playwright ve Crawl4AI canlı çalışır.',
-      f0b_h: '🔑 Güvenli Profil Aktarımı ve Şifreli Kasa',
-      f0b_p: 'Chrome, Edge, Brave veya Firefox yer imleri ve geçmişini tek tıkla aktarın; şifrelerinizi güvenli 2 adımlı CSV içe aktarımıyla yerel DPAPI şifreli kasaya taşıyın (asla LLM istemlerine verilmez).',
-      f1_h: '🔌 Tek Tıkla Kendini Onaran MCP Kurucu',
-      f1_p: 'GitHub repo bağlantısını, <code>uvx</code> veya <code>npx</code> komutunu yapıştırın — 240 sn kazıma toleransı, anında Durdurma, temiz yeniden kurulum ve Lazy-Start sayesinde boşta sıfır RAM.',
-      f3_h: '🧠 Boyuta Duyarlı Ollama + Colab GPU + Bulut API',
-      f3_p: '1B–4B modellerde kompakt istem, 7B+ modellerde tam zengin istem gönderir; Ollama, Colab GPU, Gemini, DeepSeek, Groq veya OpenRouter arasında anında geçiş yapın.',
-      f6_h: '🛡️ İncelenebilir Açık Kaynak ve Kantitatif Motor',
-      f6_p: 'Apache 2.0 Python kaynak kodu, <code>SKILL.md</code> becerileri, yerel <code>.pdf/.docx/.csv</code> okuma, 4 Sütunlu Kantitatif Motor ve DLL hatasız güncelleyici.',
-      eco_title: 'ALP ile Çalışan Hazır MCP Araçları',
-      eco_sub: 'Aşağıdaki repo adreslerinden herhangi birini kopyalayıp ALP\'nin <strong>MCP Kurucu</strong> kutusuna yapıştırın; B2B müşteri bulma, akademik araştırma veya iş arama araçlarını hemen kullanmaya başlayın.',
-      e1_tag: '🎯 B2B & OSINT',
-      e1_p: 'Ücretli SaaS aboneliklerine gerek kalmadan yerel olarak B2B distribütör ve karar verici iletişim bilgilerini bulur. Arama dorkları, alan adı MX kontrolü ve SMTP e-posta doğrulamasını bilgisayarınızda çalıştırır.',
-      e2_tag: '🎓 Akademik Araştırma',
-      e2_p: 'OpenAlex, Crossref, DergiPark, TR Dizin ve Dünya Bankası verilerinden gerçek hakemli makale ve veri çeker. Doğrulanmış DOI kontrolü ile uydurma kaynakları engeller, bibliyometri ve APA-7 çıktısı üretir.',
-      e3_tag: '💼 Kariyer & ATS',
-      e3_p: 'Uzaktan çalışma ve şirket ATS ilanlarını tarar, özgeçmişinizi 4 aşamalı ATS uyum puanıyla değerlendirir, Word (<code>.docx</code>) formatında dürüst STAR CV hazırlar ve işe alım kişilerini doğrulamaya yardımcı olur.',
+      nav_sponsor: 'Destek',
+      cta_download_short: 'v2.5 İndir',
+      eyebrow: 'Açık Kaynak · Apache 2.0 · Sıfır Telemetri',
+      hero_title: 'Kontrolü sizde olan bağımsız ajan çalışma alanı.',
+      hero_lead: 'ALP Terminal; yerel Ollama, isteğe bağlı Colab GPU (Hugging Face GGUF), kendi API anahtarlarınız, sekme bazlı AI Shield korumalı dahili Chromium tarayıcı ve Model Context Protocol (MCP) araçlarını birleştiren yerel bir masaüstü istemcisidir.',
+      cta_win: 'Windows (.exe)',
+      cta_mac: 'macOS (.dmg)',
+      cta_linux: 'Ubuntu GUI (.deb)',
+      cta_wsl: 'WSL / VM CLI (.deb)',
+      cta_gh: 'GitHub Kaynak Kodu',
+      stat_1: 'Anahtarlar, kayıtlar ve dosyalar yerelde kalır',
+      stat_2: 'Sekme bazlı AI Shield + Playwright',
+      stat_3: 'Ollama, Colab GPU ve BYOK API desteği',
+      stat_4: 'Masaüstü GUI, WSL CLI ve kaynak kodu',
+      why_title: 'ALP neden var',
+      thesis_1: 'Ajan tabanlı uygulamaların tekil programların ve giderek işletim sistemlerinin yerini aldığı bir döneme giriyoruz. Günlük iş akışlarının tamamı tek bir çalışma alanında birleşiyor.',
+      thesis_2: 'Asıl sorun bu çalışma alanını kimin kontrol ettiği. Bugün yaygın kullanılan ajan uygulamaları büyük teknoloji şirketleri tarafından, onların kuralları ve gözetimi altında sunuluyor; kullanıcıya bağımsızlık ve gizlilik için alan bırakmıyor. Mevcut üçüncü parti alternatiflerin çoğu ise kurulumu zor veya günlük kullanım için yeterince güvenli değil.',
+      thesis_3: '<strong>ALP, gizlilik ve kullanıcı özgürlüğünü merkeze alan tamamen bağımsız, açık kaynaklı bir ajan masaüstü uygulamasıdır.</strong> Kendi bilgisayarınızda yerel olarak çalışır; yerel veya kendi API anahtarınızla bağladığınız modellerle araçlarınızı, dosyalarınızı ve iş akışlarınızı yalnızca sizin kontrolünüzde tutar.',
+      feat_title: 'Mimari',
+      feat_sub: 'Kurulumu sade, kaynak kodu incelenebilir ve günlük kullanımda öngörülebilir olacak şekilde tasarlandı.',
+      f_browser_h: 'Dahili Chromium ve AI Shield',
+      f_browser_p: 'Terminalin yanında çok sekmeli Chromium penceresi bulunur. Sekme bazlı <code>AI Shield</code>, hassas sekmeleri (e-posta, bankacılık, oturumlar) ajandan gizler; izin verdiğiniz sekmelerde Playwright ve Crawl4AI çalışır.',
+      f_colab_h: 'Colab GPU Çalıştırıcı (HF GGUF)',
+      f_colab_p: 'Yerel GPU belleği yetersiz olduğunda herkese açık Hugging Face GGUF modellerini anahtar korumalı tünel üzerinden Google Colab T4/L4 GPU ile bağlar.',
+      f1_h: 'Dahili FastMCP Kurucu',
+      f1_p: 'JSON yapılandırma dosyalarını elle düzenlemek yerine bir GitHub depo adresi, <code>uvx</code> veya <code>npx</code> komutu yapıştırarak MCP sunucuları ekleyin.',
+      f2_h: 'İhtiyaç Anında Çalışan MCP Havuzu',
+      f2_p: 'Araç şemaları yerelde önbelleğe alınır. Arka plan MCP süreçleri yalnızca çağrıldığında başlar ve LRU yönetimiyle en fazla 5 aktif sunucuyla sınırlandırılır.',
+      f5_h: 'Yerel Belge Okuma',
+      f5_p: '<code>.pdf</code>, <code>.docx</code>, <code>.csv</code>, <code>.txt</code> ve <code>.md</code> dosyalarını doğrudan ekleyin. Metin çıkarma harici servislere gönderilmeden yerel bellekte yapılır.',
+      f6_h: 'Denetlenebilir Açık Kaynak',
+      f6_p: 'Apache 2.0 lisansıyla okunabilir Python kaynak kodu (<code>alp.py</code>) ve yerel masaüstü/TUI arayüzleri sunar. Kodu inceleyebilir veya doğrudan kaynaktan çalıştırabilirsiniz.',
+      eco_title: 'Uyumlu MCP Araçları',
+      eco_sub: 'Yerel iş akışı araçlarını bağlamak için aşağıdaki depo adreslerinden birini ALP MCP kurucusuna yapıştırın.',
+      e1_tag: 'B2B ve OSINT',
+      e1_p: 'Ücretli veri abonelikleri olmadan yerel B2B distribütör keşfi, alan adı MX kontrolü, Schema.org çıkarımı ve SMTP e-posta doğrulama.',
+      e2_tag: 'Akademik Araştırma',
+      e2_p: 'OpenAlex, Crossref, DergiPark, TR Dizin ve Dünya Bankası verilerinden DOI doğrulamalı hakemli literatür taraması ve APA-7 formatlama.',
+      e3_tag: 'Kariyer ve ATS',
+      e3_p: 'Doğrudan ATS iş araması, 4 aşamalı deterministik uyum puanlaması, dürüst Word (<code>.docx</code>) CV uyarlama ve işe alım kişisi doğrulama.',
       btn_copy: 'Kopyala',
-      btn_repo: 'Depoyu İncele →',
-      prov_title: 'Desteklenen Modeller ve Sağlayıcılar',
-      prov_sub: 'Araç ayarlarınızı veya sohbet geçmişinizi kaybetmeden çevrimdışı yerel modeller ile kendi bulut API anahtarlarınız arasında anında geçiş yapın.',
-      p_colab: 'Ücretsiz T4 / L4 • Herhangi Bir HF GGUF',
-      p_ollama: '%100 Çevrimdışı Yerel / WSL',
-      p_gemini: 'Ücretsiz Kota Rotasyonu',
-      p_deepseek: 'OpenAI Uyumlu API',
-      p_groq: '200+ token/sn Hızlı Çıkarım',
-      p_or: '100+ Model (Claude, GPT, Llama)',
-      th_1: 'Özellik',
-      th_2: 'Claude Desktop / Bulut Ajanları',
+      btn_repo: 'Depo →',
+      prov_title: 'Desteklenen Modeller ve Karşılaştırma',
+      prov_sub: 'Araçlarınızı yeniden yapılandırmadan yerel Ollama, Colab GPU ve kendi bulut API anahtarlarınız arasında geçiş yapın.',
+      p_ollama: 'Çevrimdışı yerel / WSL',
+      p_colab: 'T4 / L4 · HF GGUF',
+      p_gemini: 'API anahtarı / rotasyon',
+      p_deepseek: 'OpenAI uyumlu API',
+      p_groq: 'OpenAI uyumlu API',
+      p_or: 'Çoklu model API',
+      th_1: 'Ölçüt',
+      th_2: 'Kapalı Bulut Ajanları',
       th_3: 'ALP Terminal v2.5',
-      r1_c1: 'Gizlilik ve Telemetri',
-      r1_c2: 'Bulut kayıtları ve kullanıcı takibi',
-      r1_c3: 'Sıfır telemetri. Tüm veriler yerel JSON dosyasında.',
-      r2_c1: 'Model Seçeneği',
-      r2_c2: 'Tek sağlayıcıya / ücretli plana bağlı',
-      r2_c3: 'Yerel Ollama + Gemini + DeepSeek + Groq + OpenRouter',
-      r3_c1: 'MCP Aracı Ekleme',
-      r3_c2: 'Elle JSON düzenleme ve yeniden başlatma',
-      r3_c3: 'Tek Tıkla Kurulum (GitHub / uvx / npx)',
-      r4_c1: '150+ Araç Ölçekleme',
-      r4_c2: 'Yüksek RAM kullanımı ve bağlam şişmesi',
-      r4_c3: 'Dinamik araç filtresi + Lazy-Start havuzu (maks. 5 süreç)',
-      r5_c1: 'Canlı Tarayıcı Otomasyonu',
-      r5_c2: 'Gmail ve gerçek oturumlarda engellenen bulut botları',
-      r5_c3: 'Canlı CDP üzerinde Dahili Chromium + Playwright + Crawl4AI',
+      r1_c1: 'Gizlilik ve telemetri',
+      r1_c2: 'Sağlayıcı kayıtları ve platform kuralları',
+      r1_c3: 'Sıfır telemetri; yerel depolama',
+      r2_c1: 'Model bağımsızlığı',
+      r2_c2: 'Tek sağlayıcıya veya aboneliğe bağlı',
+      r2_c3: 'Yerel Ollama + Colab GPU + BYOK API',
+      r3_c1: 'Tarayıcı otomasyonu',
+      r3_c2: 'Harici eklentiler veya bulut tarayıcılar',
+      r3_c3: 'Dahili Chromium + AI Shield + Playwright',
+      r4_c1: 'MCP yapılandırması',
+      r4_c2: 'Elle JSON düzenleme ve yeniden başlatma',
+      r4_c3: 'Dahili kurucu + ihtiyaç anında havuz (maks. 5)',
+      r5_c1: 'Platformlar',
+      r5_c2: 'Genellikle tek masaüstü veya web ile sınırlı',
+      r5_c3: 'Windows, macOS, Ubuntu GUI (.deb), WSL CLI (.deb)',
       dl_title: 'ALP Terminal v2.5 İndir',
-      dl_sub: 'Windows, macOS, Ubuntu Linux Masaüstü (GUI) ve WSL / Linux Sanal Makine terminali için endüstri standardı kurulum paketleri.',
-      dl_win_p: 'Masaüstü ve Başlat Menüsü kısayollarını otomatik oluşturan Inno Setup kurulum sihirbazı. Boyutlandırılabilir dahili Edge Chromium tarayıcı + AI Shield + Tek Tıkla Colab GPU Motorunu içerir.',
-      dl_mac_p: 'Kalıcı Chromium CDP köprülü ve Tek Tıkla Colab GPU destekli yerel WebKit uygulaması. İlk açılışta sağ tık → Aç seçin veya Terminal\'de <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code> çalıştırın.',
-      dl_ubuntu_h: '🐧 Ubuntu / Debian Masaüstü GUI (.deb)',
-      dl_ubuntu_p: 'Windows ve macOS ile birebir aynı masaüstü arayüzü (<code>alp-gui</code>), Uygulamalar menüsü simgesi, Colab GPU ve Chromium CDP köprüsü ile dahili <code>alp</code> terminal arayüzü.',
-      dl_wsl_h: '💻 WSL ve Linux Sanal Makine Terminali (.deb — oterm tarzı)',
-      dl_wsl_p: 'WSL2, Ubuntu Server, sanal makineler ve SSH için pywebview/GTK gerektirmeyen Textual terminal sürümü. 6 LLM sağlayıcısı (Colab GPU dahil), Playwright/Crawl4AI araçları, FastMCP kurucu, Yetenekler, Güvenlik Kapısı ve Kantitatif Motorun tamamını içerir.',
-      dl_src_h: '🐍 Python Kaynak Kodu (Win / Mac / Linux)',
-      dl_notes: 'v2.5 Sürüm Sayfası →',
-      sp_pill1: '💖 Topluluk Destekli',
-      sp_pill2: 'Apache 2.0 & MIT Açık Kaynak',
-      sp_title: 'Ücretsiz ve Yerel Yapay Zekâ Araçlarını Destekleyin',
-      sp_p: 'ALP Terminal, LeadDirect-MCP, ScholarDirect-MCP ve JobsDirect-MCP araçları bağımsız olarak geliştirilmekte ve ücretsiz sunulmaktadır. Desteğiniz yeni sürümleri, Windows/macOS derlemelerini ve yeni açık MCP araçlarını finanse eder.',
-      sp_oc: '🌐 Open Collective ile Destekle (Kart / Fatura)',
-      sp_pat: '💖 Patreon Üzerinden Destekle',
-      sp_more: '📄 Sponsorluk Detayları →',
-      footer_copy: '© 2026 <strong>netizen4-bit2</strong> · ALP Terminal, Apache Lisansı 2.0 ile dağıtılmaktadır.'
+      dl_sub: 'Sisteminiz için hazır kurulum paketini indirin veya doğrudan Python kaynak kodundan çalıştırın.',
+      dl_win_p: 'Yerel Edge Chromium penceresi, AI Shield ve Colab GPU köprüsü içeren Inno Setup kurulum sihirbazı.',
+      dl_mac_p: 'Chromium CDP destekli yerel WebKit uygulaması. İlk açılışta sağ tıklayıp Aç seçin veya <code>xattr -cr /Applications/ALP_Terminal_Mac.app</code> çalıştırın.',
+      dl_ubuntu_h: 'Ubuntu / Debian Masaüstü GUI (.deb)',
+      dl_ubuntu_p: 'Uygulamalar menüsü kısayolu, Chromium CDP köprüsü ve dahili <code>alp</code> terminal arayüzüyle masaüstü GUI (<code>alp-gui</code>).',
+      dl_wsl_h: 'WSL / Linux Sunucu CLI (.deb)',
+      dl_wsl_p: 'WSL2, sanal makineler ve SSH için GUI bağımlılığı olmayan Textual terminal arayüzü (<code>alp</code>).',
+      dl_src_h: 'Python Kaynak Kodu (Windows / macOS / Linux)',
+      dl_notes: 'v2.5 Sürüm Notları →',
+      sp_title: 'Bağımsız Geliştirmeyi Destekleyin',
+      sp_p: 'ALP Terminal ve eşlik eden MCP depoları bağımsız olarak geliştirilmekte ve Apache 2.0 / MIT lisanslarıyla ücretsiz sunulmaktadır. Topluluk desteği düzenli bakım ve çapraz platform derlemelerine katkı sağlar.',
+      sp_oc: 'Open Collective',
+      sp_pat: 'Patreon',
+      sp_more: 'Sponsorluk Detayları →',
+      footer_copy: '© 2026 netizen4-bit2 · Apache Lisansı 2.0'
     };
 
     const EN = {};
@@ -520,14 +509,13 @@ python alp.py --tui  # Terminal UI</pre>
     if (lang === 'tr') applyLang('tr');
     btnLang.addEventListener('click', () => applyLang(lang === 'en' ? 'tr' : 'en'));
 
-    // Copy buttons with localized feedback
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         navigator.clipboard.writeText(btn.dataset.copy).then(() => {
-          btn.textContent = lang === 'tr' ? 'Kopyalandı ✓' : 'Copied ✓';
+          btn.textContent = lang === 'tr' ? 'Kopyalandı' : 'Copied';
           setTimeout(() => {
             btn.textContent = lang === 'tr' ? 'Kopyala' : 'Copy';
-          }, 1600);
+          }, 1500);
         });
       });
     });

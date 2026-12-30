@@ -5,17 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="../favicon.png?v=2.5">
   <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico?v=2.5">
-  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=2.5">
   <link rel="apple-touch-icon" href="../favicon.png?v=2.5">
-  <title>Blog — ALP Terminal | Local AI Agents, FastMCP &amp; Open-Source Automation</title>
-  <meta name="description" content="Guides, comparisons, and tutorials on running local AI agents, FastMCP tools (JobsDirect-MCP, LeadDirect-MCP, ScholarDirect-MCP), Ollama offline workflows, and zero-telemetry desktop automation.">
+  <title>Blog — ALP Terminal</title>
+  <meta name="description" content="Technical notes and guides on local agentic workflows, FastMCP servers, and privacy-first desktop automation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://netizen4-bit2.github.io/alpai/blog/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://netizen4-bit2.github.io/alpai/blog/">
-  <meta property="og:title" content="ALP Terminal Blog — Local AI Agents &amp; FastMCP Guides">
-  <meta property="og:description" content="Practical tutorials on FastMCP, JobsDirect-MCP ATS resume automation, LeadDirect-MCP OSINT, and zero-telemetry local Ollama agents.">
+  <meta property="og:title" content="ALP Terminal Blog">
+  <meta property="og:description" content="Technical guides on FastMCP, JobsDirect-MCP, local Ollama agents, and zero-telemetry desktop workflows.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
 
@@ -25,7 +24,7 @@
     "@type": "Blog",
     "name": "ALP Terminal Blog",
     "url": "https://netizen4-bit2.github.io/alpai/blog/",
-    "description": "Guides and tutorials for ALP Terminal, FastMCP servers, local Ollama AI agents, and privacy-first automation.",
+    "description": "Technical guides for ALP Terminal, FastMCP servers, and local agentic workflows.",
     "publisher": {
       "@type": "Organization",
       "name": "ALP Terminal (netizen4-bit2)",
@@ -37,35 +36,32 @@
   <link rel="stylesheet" href="../style.css">
   <style>
     .blog-hero { padding: 64px 0 36px; border-bottom: 1px solid var(--border); }
-    .blog-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.15; margin: 14px 0 12px; }
-    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; padding: 40px 0 64px; }
-    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .post-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .post-meta { font-size: 0.84rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
-    .post-card h2 { margin: 0; font-size: 1.28rem; line-height: 1.3; }
-    .post-card p { margin: 0; color: var(--muted); font-size: 0.96rem; flex: 1; }
-    .post-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tag { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .tag.blue { background: var(--blue-soft); color: var(--blue); }
-    .tag.green { background: var(--green-soft); color: var(--green); }
+    .blog-hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 12px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; padding: 40px 0 64px; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .post-card:hover { border-color: var(--border-strong); }
+    .post-meta { font-size: 0.8rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+    .post-card h2 { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+    .post-card p { margin: 0; color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .post-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 0.74rem; padding: 3px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--muted); border: 1px solid var(--border); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="../index.html" class="brand"><span class="brand-dot"></span> ALP Terminal <span style="font-weight:500;color:var(--muted);font-size:0.82rem;">v2.5</span></a>
+      <a href="../index.html" class="brand">ALP Terminal <span class="brand-version">v2.5</span></a>
       <nav class="nav" aria-label="Primary Navigation">
-        <a href="../index.html#features" data-i18n="nav_features">Features</a>
+        <a href="../index.html#why" data-i18n="nav_why">Why ALP</a>
+        <a href="../index.html#architecture" data-i18n="nav_features">Architecture</a>
         <a href="../index.html#ecosystem" data-i18n="nav_ecosystem">MCP Tools</a>
-        <a href="../index.html#providers" data-i18n="nav_providers">Models</a>
         <a href="../index.html#download" data-i18n="nav_download">Download</a>
-        <a href="./" style="color:var(--text);font-weight:600;" data-i18n="nav_blog">Blog</a>
+        <a href="./" class="active" data-i18n="nav_blog">Blog</a>
         <a href="../sponsor.html" data-i18n="nav_sponsor">Sponsor</a>
       </nav>
       <div class="top-actions">
         <button class="icon-btn" id="btnLang" title="English / Türkçe">TR</button>
-        <button class="icon-btn" id="btnTheme" title="Light / Dark">☀️</button>
-        <a href="../index.html#download" class="btn primary sm" data-i18n="cta_download_short">⬇ Download v2.5</a>
+        <a href="../index.html#download" class="btn primary sm" data-i18n="cta_download_short">Download v2.5</a>
       </div>
     </div>
   </header>
@@ -73,10 +69,10 @@
   <main>
     <section class="blog-hero">
       <div class="wrap">
-        <span class="pill blue" data-i18n="blog_pill">📝 Engineering &amp; FastMCP Guides</span>
+        <span class="eyebrow" data-i18n="blog_pill">Engineering Notes &amp; Guides</span>
         <h1 data-i18n="blog_title">ALP Terminal Blog</h1>
-        <p class="lead" style="max-width:720px;margin:0;color:var(--muted);" data-i18n="blog_lead">
-          Deep-dive guides on running zero-telemetry local AI agents, building with FastMCP, and automating career, research, and B2B workflows privately on your own machine.
+        <p class="lead" style="max-width:680px;margin:0;color:var(--muted);" data-i18n="blog_lead">
+          Notes on running local agentic workflows, FastMCP servers, and privacy-focused desktop automation.
         </p>
       </div>
     </section>
@@ -86,9 +82,9 @@
         <!-- English Articles -->
         <article class="post-card" data-lang="en">
           <div class="post-meta">
-            <span>📅 December 26, 2026</span>
-            <span>⏱ 5 min read</span>
-            <span>🤖 AI Search · Agentic Workflows</span>
+            <span>December 26, 2026</span>
+            <span>5 min read</span>
+            <span>AI Search · Agentic Workflows</span>
           </div>
           <h2>
             <a href="why-75-percent-applications-disappear-ai-search-agentic-mcp.html">
@@ -96,23 +92,23 @@
             </a>
           </h2>
           <p>
-            AI Overviews cut organic clicks by up to 58%, and ATS filters silently drop qualified candidates. See how JobsDirect-MCP solves ghost jobs, deterministic fit scoring, LinkedIn Boolean visibility, and zero-bounce OSINT outreach locally.
+            How JobsDirect-MCP addresses ghost listings, multi-tier ATS screening, LinkedIn Boolean visibility, and local OSINT hiring-manager outreach.
           </p>
           <div class="post-tags">
             <span class="tag">JobsDirect-MCP</span>
-            <span class="tag blue">AI Search</span>
-            <span class="tag green">Agentic MCP</span>
+            <span class="tag">AI Search</span>
+            <span class="tag">Agentic MCP</span>
           </div>
           <div style="margin-top:6px;">
-            <a href="why-75-percent-applications-disappear-ai-search-agentic-mcp.html" class="btn primary sm">Read Article →</a>
+            <a href="why-75-percent-applications-disappear-ai-search-agentic-mcp.html" class="btn sm">Read Article →</a>
           </div>
         </article>
 
         <article class="post-card" data-lang="en">
           <div class="post-meta">
-            <span>📅 December 22, 2026</span>
-            <span>⏱ 7 min read</span>
-            <span>💼 FastMCP · Career Automation</span>
+            <span>December 22, 2026</span>
+            <span>7 min read</span>
+            <span>FastMCP · Career Automation</span>
           </div>
           <h2>
             <a href="jobsdirect-mcp-ats-resume-tailoring-fastmcp.html">
@@ -120,24 +116,24 @@
             </a>
           </h2>
           <p>
-            How to replace expensive cloud resume-builder subscriptions with a 100% local, zero-telemetry FastMCP workflow inside ALP Terminal—combining 4-Tier deterministic ATS scoring, truthful STAR .docx resumes, and direct hiring-manager outreach.
+            Replacing cloud resume-builder subscriptions with a local, zero-telemetry FastMCP workflow inside ALP Terminal—combining 4-tier ATS scoring, truthful .docx resumes, and direct outreach.
           </p>
           <div class="post-tags">
             <span class="tag">JobsDirect-MCP</span>
-            <span class="tag blue">FastMCP</span>
-            <span class="tag green">Zero Telemetry</span>
+            <span class="tag">FastMCP</span>
+            <span class="tag">Zero Telemetry</span>
           </div>
           <div style="margin-top:6px;">
-            <a href="jobsdirect-mcp-ats-resume-tailoring-fastmcp.html" class="btn primary sm">Read Article →</a>
+            <a href="jobsdirect-mcp-ats-resume-tailoring-fastmcp.html" class="btn sm">Read Article →</a>
           </div>
         </article>
 
-        <!-- Turkish Articles (shown only when TR language is active) -->
+        <!-- Turkish Articles -->
         <article class="post-card" data-lang="tr" style="display:none;">
           <div class="post-meta">
-            <span>📅 26 Aralık 2026</span>
-            <span>⏱ 5 dk okuma</span>
-            <span>🤖 Yapay Zekâ Araması · Yerel Ajanlar</span>
+            <span>26 Aralık 2026</span>
+            <span>5 dk okuma</span>
+            <span>Yapay Zekâ Araması · Yerel Ajanlar</span>
           </div>
           <h2>
             <a href="basvurularin-yuzde-75-yapay-zeka-aramasinda-neden-kayboluyor-jobsdirect-mcp.html">
@@ -145,23 +141,23 @@
             </a>
           </h2>
           <p>
-            Yapay Zekâ Özetleri organik tıklamaları %58'e kadar düşürürken ATS filtreleri güçlü adayları sessizce eliyor. JobsDirect-MCP'nin hayalet ilanlar, deterministik uyum puanlaması, LinkedIn Boolean görünürlüğü ve sıfır geri dönen OSINT ulaşımını yerel olarak nasıl çözdüğünü görün.
+            JobsDirect-MCP'nin hayalet ilanlar, 4 aşamalı ATS puanlaması, LinkedIn Boolean görünürlüğü ve yerel OSINT ulaşımı sorunlarını nasıl çözdüğü.
           </p>
           <div class="post-tags">
             <span class="tag">JobsDirect-MCP</span>
-            <span class="tag blue">Yapay Zekâ Araması</span>
-            <span class="tag green">Yerel Ajan</span>
+            <span class="tag">Yapay Zekâ Araması</span>
+            <span class="tag">Yerel Ajan</span>
           </div>
           <div style="margin-top:6px;">
-            <a href="basvurularin-yuzde-75-yapay-zeka-aramasinda-neden-kayboluyor-jobsdirect-mcp.html" class="btn primary sm">Yazıyı Oku →</a>
+            <a href="basvurularin-yuzde-75-yapay-zeka-aramasinda-neden-kayboluyor-jobsdirect-mcp.html" class="btn sm">Yazıyı Oku →</a>
           </div>
         </article>
 
         <article class="post-card" data-lang="tr" style="display:none;">
           <div class="post-meta">
-            <span>📅 22 Aralık 2026</span>
-            <span>⏱ 7 dk okuma</span>
-            <span>💼 FastMCP · Kariyer Otomasyonu</span>
+            <span>22 Aralık 2026</span>
+            <span>7 dk okuma</span>
+            <span>FastMCP · Kariyer Otomasyonu</span>
           </div>
           <h2>
             <a href="jobsdirect-mcp-yerel-ats-cv-ozellestirme-fastmcp.html">
@@ -169,15 +165,15 @@
             </a>
           </h2>
           <p>
-            Ücretli bulut CV aboneliklerini ALP Terminal içinde %100 yerel ve sıfır telemetrili FastMCP iş akışıyla değiştirin — 4 aşamalı deterministik ATS puanlama, dürüst STAR .docx CV ve doğrudan işe alım kişisi ulaşımı.
+            Bulut CV aboneliklerini ALP Terminal içinde yerel ve sıfır telemetrili FastMCP iş akışıyla değiştirme: 4 aşamalı deterministik ATS puanlama, dürüst .docx CV ve doğrudan iletişim doğrulama.
           </p>
           <div class="post-tags">
             <span class="tag">JobsDirect-MCP</span>
-            <span class="tag blue">FastMCP</span>
-            <span class="tag green">Sıfır Telemetri</span>
+            <span class="tag">FastMCP</span>
+            <span class="tag">Sıfır Telemetri</span>
           </div>
           <div style="margin-top:6px;">
-            <a href="jobsdirect-mcp-yerel-ats-cv-ozellestirme-fastmcp.html" class="btn primary sm">Yazıyı Oku →</a>
+            <a href="jobsdirect-mcp-yerel-ats-cv-ozellestirme-fastmcp.html" class="btn sm">Yazıyı Oku →</a>
           </div>
         </article>
       </div>
@@ -186,7 +182,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div data-i18n="footer_copy">© 2026 <strong>netizen4-bit2</strong> · ALP Terminal is licensed under Apache License 2.0.</div>
+      <div data-i18n="footer_copy">© 2026 netizen4-bit2 · Apache License 2.0</div>
       <div class="footer-links">
         <a href="../index.html" data-i18n="foot_home">Home</a>
         <a href="./" data-i18n="nav_blog">Blog</a>
@@ -198,29 +194,18 @@
   </footer>
 
   <script>
-    const btnTheme = document.getElementById('btnTheme');
-    if (localStorage.getItem('alp_site_theme') === 'light') {
-      document.body.classList.add('light');
-      btnTheme.textContent = '🌙';
-    }
-    btnTheme.addEventListener('click', () => {
-      const isLight = document.body.classList.toggle('light');
-      btnTheme.textContent = isLight ? '🌙' : '☀️';
-      localStorage.setItem('alp_site_theme', isLight ? 'light' : 'dark');
-    });
-
     const TR = {
-      nav_features: 'Özellikler',
+      nav_why: 'Neden ALP',
+      nav_features: 'Mimari',
       nav_ecosystem: 'MCP Araçları',
-      nav_providers: 'Modeller',
       nav_download: 'İndir',
       nav_blog: 'Blog',
-      nav_sponsor: 'Destek Ol',
-      cta_download_short: '⬇ v2.5 İndir',
-      blog_pill: '📝 Mühendislik ve FastMCP Rehberleri',
+      nav_sponsor: 'Destek',
+      cta_download_short: 'v2.5 İndir',
+      blog_pill: 'Teknik Notlar ve Rehberler',
       blog_title: 'ALP Terminal Blog',
-      blog_lead: 'Sıfır telemetrili yerel yapay zekâ ajanları çalıştırma, FastMCP ile geliştirme ve kariyer, araştırma ve B2B iş akışlarını kendi bilgisayarınızda gizlilikle otomatikleştirme rehberleri.',
-      footer_copy: '© 2026 <strong>netizen4-bit2</strong> · ALP Terminal, Apache Lisansı 2.0 ile dağıtılmaktadır.',
+      blog_lead: 'Yerel ajan iş akışları, FastMCP sunucuları ve gizlilik odaklı masaüstü otomasyonu üzerine notlar.',
+      footer_copy: '© 2026 netizen4-bit2 · Apache Lisansı 2.0',
       foot_home: 'Ana Sayfa'
     };
 
